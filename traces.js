@@ -350,6 +350,7 @@ function mountTrace(element, traces) {
     const lists = frame.lists.map(([label,items])=>`<details class="trace-list"><summary>${escapeHtml(label)} (${items.length})</summary>
       ${items.length ? `<ul>${items.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '<p>None</p>'}</details>`).join('');
     content.innerHTML = `<h5>${escapeHtml(frame.title)}</h5><p>${escapeHtml(frame.explanation)}</p>${table}${lists}`;
+    frame.decorate?.(content);
   }
   function switchTrace() {
     const trace = traces[Number(modes.value)];
