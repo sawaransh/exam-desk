@@ -5,12 +5,14 @@ const course = document.body.dataset.finderSubject || 'ucs420';
 const isCao = course === 'ucs510';
 const courseRoutes = {
   ucs420:{papers:'exam-papers.html',lectures:'lectures.html',label:'Cognitive Computing'},
+  ucs503:{papers:'ucs503-exam-papers.html',lectures:'ucs503-lectures.html',label:'UCS 503',storage:'ucs503'},
   ucs510:{papers:'cao-exam-papers.html',lectures:'cao-lectures.html',label:'UCS 510'},
   ucs548:{papers:'ds-exam-papers.html',lectures:'ds-lectures.html',label:'UCS 548',storage:'ds'},
   uml501:{papers:'ml-exam-papers.html',lectures:'ml-lectures.html',label:'UML 501',storage:'ml'},
   utd004:{papers:'c2c-exam-papers.html',lectures:'c2c-lectures.html',label:'UTD 004',storage:'c2c'}
 };
 function questionCourse(id) {
+  if (id.startsWith('ucs503-')) return 'ucs503';
   if (id.startsWith('cao-')) return 'ucs510';
   if (id.startsWith('ds-')) return 'ucs548';
   if (id.startsWith('ml-')) return 'uml501';
