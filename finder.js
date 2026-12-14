@@ -45,7 +45,7 @@
 
   function loadIndex(code) {
     if (!indexes.has(code)) {
-      const version = code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
+      const version = code === 'ucs503' ? 'ucs503-diagrams' : code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
       const pending = fetch(`search-index/${code}.json?v=${version}`).then(response=>{
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json();

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Browse UML, DFD and other key visuals from the UCS 503 Software Engineering lectures.">
+<title>Diagram index · UCS 503 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=ucs503">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="study-backup.js?v=ucs503-diagrams"></script>
+<script defer src="ucs503-lecture-catalog.js"></script>
+<script defer src="ucs503-diagram-catalog.js"></script>
+<script defer src="diagram-library.js?v=ucs503-diagrams"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+<script defer src="drive-config.js?v=oauth-live"></script>
+<script defer src="drive-sync.js?v=ucs503-diagrams"></script>
+<script defer src="finder.js?v=ucs503-diagrams"></script>
+</head>
+<body class="diagram-page" data-finder-subject="ucs503" data-subject="ucs503">
+<a class="skip" href="#diagram-heading">Skip to diagram index</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
+  <nav class="subject-switch" aria-label="Subjects"><a href="diagrams.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing"><span class="subject-prefix">UCS </span>420</a><a href="erm-diagrams.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI"><span class="subject-prefix">UCS </span>421</a><a href="ucs503-diagrams.html" aria-label="UCS 503 · Software Engineering" title="Software Engineering" aria-current="true"><span class="subject-prefix">UCS </span>503</a><a href="cao-diagrams.html" aria-label="UCS 510 · Computer Architecture and Organization" title="Computer Architecture and Organization"><span class="subject-prefix">UCS </span>510</a><a href="c2c-diagrams.html" title="C2C" aria-label="UTD 004 · C2C"><span class="subject-prefix">UTD </span>004</a><a href="ml-diagrams.html" title="Machine Learning" aria-label="UML 501 · Machine Learning"><span class="subject-prefix">UML </span>501</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="ucs503-lectures.html">Lectures</a><a href="ucs503-diagrams.html" aria-current="page">Diagram Index</a><a href="ucs503-syllabus.html">Syllabus</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
+  <div class="header-tools">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+    <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
+      <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
+    </a>
+    <span class="sr" id="drive-announcement" role="status"></span>
+  </div>
+
+</div></header>
+<main class="diagram-library">
+  <header class="hero diagram-hero">
+    <div class="hero-content">
+      <h1 id="diagram-heading" tabindex="-1">Software Engineering diagram index</h1>
+      <p>UML, DFDs and other key Software Engineering visuals in unit order.</p>
+    </div>
+    <div class="diagram-backup">
+      <button type="button" class="secondary backup-button" id="diagram-backup">Save data locally</button>
+      <p class="backup-status" id="diagram-backup-status" role="status"></p>
+    </div>
+  </header>
+  <section class="diagram-workspace" aria-label="Browse lecture diagrams">
+    <div class="diagram-filters">
+      <label>Search diagrams <input type="search" id="diagram-search" placeholder="Try UML or DFD"></label>
+      <label for="diagram-lecture">Unit <select id="diagram-lecture"><option value="">All units</option></select></label>
+      <label for="diagram-type">Visual type <select id="diagram-type"><option value="">All types</option></select></label>
+      <button type="button" class="secondary" id="diagram-starred" aria-pressed="false"><span aria-hidden="true">★</span> Starred only</button>
+    </div>
+    <div class="diagram-results">
+      <div class="diagram-result-status">
+        <p id="diagram-count" role="status"></p>
+        <button class="secondary" type="button" id="diagram-reset" hidden>Clear filters</button>
+      </div>
+      <details id="cao-pins" class="cao-pins"><summary>Starred diagrams (<span id="cao-pin-count">0</span>)</summary><ul></ul></details>
+      <div class="diagram-view-switch" role="group" aria-label="Diagram layout">
+        <button type="button" data-diagram-view="large" aria-pressed="true">Large</button>
+        <button type="button" data-diagram-view="compact" aria-pressed="false">Compact</button>
+        <button type="button" data-diagram-view="list" aria-pressed="false">List + Preview</button>
+      </div>
+    </div>
+    <div id="diagram-grid" class="diagram-grid" role="region" aria-label="Diagram results" tabindex="0"></div>
+    <div id="diagram-split" class="diagram-split" hidden>
+      <div id="diagram-list" class="diagram-list panel" role="region" aria-label="Diagram list" tabindex="0"></div>
+      <div id="diagram-detail" class="diagram-detail" role="region" aria-label="Selected diagram preview" tabindex="0" aria-live="polite"></div>
+    </div>
+    <p class="diagram-empty panel" id="diagram-empty" hidden></p>
+  </section>
+</main>
+<template id="diagram-card">
+  <article class="diagram-card panel">
+    <a class="diagram-preview" target="_blank" rel="noopener">
+      <img loading="lazy" decoding="async" alt="">
+    </a>
+    <div class="diagram-card-body">
+      <div class="diagram-card-top">
+        <p class="diagram-card-meta"><span class="diagram-type"></span><span class="diagram-source"></span></p>
+        <button type="button" class="diagram-star" aria-pressed="false"><span aria-hidden="true"></span></button>
+      </div>
+      <h2></h2>
+      <p class="diagram-context"></p>
+      <a class="diagram-open" target="_blank" rel="noopener">Open original slide <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    </div>
+  </article>
+</template>
+<template id="diagram-list-row">
+  <div class="diagram-list-row">
+    <button type="button" class="diagram-pick" aria-pressed="false">
+      <strong></strong>
+      <span class="diagram-source"></span>
+    </button>
+    <button type="button" class="diagram-star" aria-pressed="false"><span aria-hidden="true"></span></button>
+  </div>
+</template>
+</body>
+</html>

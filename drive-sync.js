@@ -34,6 +34,7 @@
     done:'Completed exam questions',
     remarks:'Exam question remarks',
     diagramStars:'UCS 420 diagram stars',
+    ucs503DiagramStars:'UCS 503 diagram stars',
     mlDiagramStars:'UML 501 diagram stars',
     c2cDiagramStars:'C2C diagram stars',
     caoDiagramStars:'UCS 510 diagram stars',

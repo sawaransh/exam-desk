@@ -123,6 +123,7 @@ const studyDataKeys = {
   done: 'cognitive-exam-desk.done.v1',
   remarks: 'cognitive-exam-desk.remarks.v1',
   diagramStars: 'cognitive-exam-desk.diagram-stars.v1',
+  ucs503DiagramStars: 'cognitive-exam-desk.ucs503-diagram-stars.v1',
   mlDiagramStars: 'cognitive-exam-desk.ml-diagram-stars.v1',
   c2cDiagramStars: 'cognitive-exam-desk.c2c-diagram-stars.v1',
   caoDiagramStars: 'cognitive-exam-desk.cao-diagram-stars.v1',

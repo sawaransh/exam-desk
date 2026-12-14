@@ -18,6 +18,7 @@ const courses = [
   {code:'utd004',papers:'c2c-papers.js',paperPage:'c2c-exam-papers.html',diagrams:'c2c-diagram-catalog.js',catalog:'c2c-lecture-catalog.js',viewer:'c2c-lectures.html',syllabus:'c2c-syllabus.html'},
   {code:'ucs420',catalog:'lecture-catalog.js',viewer:'lectures.html',diagrams:'diagram-catalog.js'},
   {code:'ucs421',catalog:'erm-lecture-catalog.js',viewer:'erm-lectures.html',diagrams:'erm-diagram-catalog.js',syllabus:'erm-syllabus.html'},
+  {code:'ucs503',catalog:'ucs503-lecture-catalog.js',viewer:'ucs503-lectures.html',diagrams:'ucs503-diagram-catalog.js',syllabus:'ucs503-syllabus.html'},
   {code:'ucs510',catalog:'cao-lecture-catalog.js',viewer:'cao-lectures.html',diagrams:'cao-diagram-catalog.js',syllabus:'cao-syllabus.html'}
 ];
 const folder = 'search-index';
@@ -74,7 +75,7 @@ for (const course of courses) {
   }
   if (course.syllabus && existsSync(course.syllabus)) {
     const html = read(course.syllabus);
-    for (const [,exam,units] of html.matchAll(/<ol class="erm-units"(?: data-exam="([^"]+)")?>([\s\S]*?)<\/ol>/g)) {
+    for (const [,exam,units] of html.matchAll(/<ol class="erm-units(?: ucs503-units)?"(?: data-exam="([^"]+)")?>([\s\S]*?)<\/ol>/g)) {
       for (const [i,unit] of [...units.matchAll(/<li(?: id="([^"]+)")?>\s*<h3>([^<]+)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].entries()) {
         const [,id,title,description] = unit;
         const topic = exam ? exam + ' · Topic ' + (i+1) : 'Topic ' + (i+1);
