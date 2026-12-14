@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<meta name="description" content="Browse the six units of UCS 503 Software Engineering lectures.">
+<title>Lectures · UCS 503 · Exam Desk</title>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=ucs503">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script defer src="ucs503-lecture-catalog.js"></script>
+<script defer src="lecture-viewer.js?v=ucs503"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+<script defer src="study-backup.js?v=uml501-diagrams"></script>
+<script defer src="drive-config.js?v=oauth-live"></script>
+<script defer src="drive-sync.js?v=uml501-diagrams"></script>
+<script defer src="finder.js?v=ucs503"></script>
+</head>
+<body class="lecture-page" data-finder-subject="ucs503" data-subject="ucs503">
+<a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
+<header class="top"><div class="top-inner">
+  <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
+  <nav class="subject-switch" aria-label="Subjects"><a href="lectures.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing"><span class="subject-prefix">UCS </span>420</a><a href="erm-lectures.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI"><span class="subject-prefix">UCS </span>421</a><a href="ucs503-lectures.html" aria-label="UCS 503 · Software Engineering" title="Software Engineering" aria-current="true"><span class="subject-prefix">UCS </span>503</a><a href="cao-lectures.html" aria-label="UCS 510 · Computer Architecture and Organization" title="Computer Architecture and Organization"><span class="subject-prefix">UCS </span>510</a><a href="c2c-lectures.html" aria-label="UTD 004 · C2C" title="C2C"><span class="subject-prefix">UTD </span>004</a><a href="ds-lectures.html" title="Data Science" aria-label="UCS 548 · Data Science"><span class="subject-prefix">UCS </span>548</a><a href="ml-lectures.html" title="Machine Learning" aria-label="UML 501 · Machine Learning"><span class="subject-prefix">UML </span>501</a></nav>
+  <nav class="site-tabs" aria-label="Study sections"><a href="ucs503-lectures.html" aria-current="page">Lectures</a><a href="ucs503-syllabus.html">Syllabus</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
+  <div class="header-tools">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
+    <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
+      <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
+    </a>
+    <span class="sr" id="drive-announcement" role="status"></span>
+  </div>
+
+</div></header>
+<main class="layout lecture-layout">
+  <aside class="sidebar lecture-library" aria-label="Software Engineering library">
+    <h2 id="library-title">Software Engineering library</h2>
+    <button class="secondary lecture-finder" type="button" data-open-finder data-finder-kind="slides" aria-haspopup="dialog">Find in slides</button>
+    <div class="lecture-nav-choice" role="group" aria-label="Lecture navigation">
+      <button class="secondary" id="browse-decks" type="button" aria-pressed="true" aria-controls="lecture-decks">Decks</button>
+      <button class="secondary" id="browse-slides" type="button" aria-pressed="false" aria-controls="lecture-thumbnails">Slides</button>
+    </div>
+    <div id="lecture-decks">
+      <label for="lecture-search" class="sr">Find a deck by title</label>
+      <input type="search" id="lecture-search" placeholder="Find a deck by title">
+      <select id="lecture-picker" class="mobile-only" aria-labelledby="library-title">
+        <option value="" disabled>Choose a matching deck</option>
+      </select>
+      <nav id="lecture-list" aria-labelledby="library-title"></nav>
+      <p id="no-lectures" hidden>No decks match your search.</p>
+    </div>
+    <nav id="lecture-thumbnails" class="lecture-thumbnails" aria-label="Slides in the current deck" hidden></nav>
+  </aside>
+  <section id="lecture-viewer" tabindex="-1" aria-labelledby="lecture-title">
+    <header class="hero lecture-hero"><div class="hero-content">
+      <div class="hero-meta"><span id="lecture-number"></span><span id="lecture-count"></span></div>
+      <h1 id="lecture-title">Lecture slides</h1>
+    </div></header>
+    <section id="slide-panel" class="panel slide-panel" aria-labelledby="slides-heading">
+      <h2 id="slides-heading" class="sr">Slide viewer</h2>
+      <div class="slide-tools">
+        <button class="secondary" type="button" id="slide-prev">Previous slide</button>
+        <span id="slide-status" role="status" aria-live="polite"></span>
+        <button class="secondary" type="button" id="slide-next">Next slide</button>
+        <form id="slide-jump">
+          <label for="slide-number">Go to</label>
+          <input id="slide-number" type="number" inputmode="numeric" min="1" step="1" required>
+          <button class="secondary" type="submit">Go</button>
+        </form>
+        <label class="slide-zoom" for="slide-zoom">Zoom <select id="slide-zoom"><option value="fit">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
+        <button class="secondary" id="fullscreen-pages" type="button" aria-controls="lecture-thumbnails" aria-expanded="true" hidden>Hide slides</button>
+        <button class="secondary" id="slide-fullscreen" type="button" aria-pressed="false">Full screen</button>
+      </div>
+      <div class="fullscreen-workspace">
+      <div class="slides-viewport" id="slides-viewport" role="region" aria-label="Lecture slide image" tabindex="0">
+        <img id="lecture-slide" sizes="(max-width: 740px) 94vw, (max-width: 900px) 90vw, 70vw" fetchpriority="high" decoding="async" alt="">
+        <p id="slide-error" role="status" hidden>The slide could not load. <button type="button" class="secondary" id="retry-slide">Retry</button></p>
+      </div>
+      </div>
+      <details class="lecture-transcript" id="lecture-transcript">
+        <summary>Read slide text</summary>
+        <p id="slide-text" aria-live="polite"></p>
+      </details>
+    </section>
+    <footer class="lecture-files">
+      <p id="lecture-source" class="footnote"></p>
+      <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+      <a id="lecture-original" class="secondary" download>Download PowerPoint</a>
+    </footer>
+  </section>
+</main>
+</body></html>

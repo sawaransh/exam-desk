@@ -350,8 +350,9 @@ function showDeck(deck, slide, fromClick=false) {
   }
   const original = byId('lecture-original');
   if (original) {
-    original.hidden = !deck.filename.endsWith('.pptx');
-    if (!original.hidden) original.href = 'lecture-originals/' + deck.id + '.pptx';
+    const presentation = deck.filename.match(/\.pptx?$/i);
+    original.hidden = !presentation;
+    if (presentation) original.href = 'lecture-originals/' + deck.id + presentation[0].toLowerCase();
   }
   setReadingMode();
   const resource = pageLabel(deck);
@@ -498,4 +499,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!isCao && subject !== 'c2c' && subject !== 'ds' && subject !== 'ml' && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!['cao', 'c2c', 'ds', 'ml', 'ucs503'].includes(subject) && !matchMedia('(max-width: 900px)').matches);

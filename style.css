@@ -2139,3 +2139,40 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 @media (min-width: 741px) and (max-width: 1350px) {
   .lecture-page[data-subject="c2c"] .site-tabs :is(a, .finder-open) { padding-inline: 8px; }
 }
+
+/* Keep the growing subject switch usable in narrow headers. */
+.subject-switch {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subject-switch > a { flex: none; }
+.ucs503-units { list-style: none; padding-inline-start: 0; }
+.ucs503-unit-links { margin-block: 8px 0; }
+.ucs503-unit-links a {
+  padding: 5px 9px;
+  border-radius: var(--pill);
+  background: var(--surface-low);
+}
+@media (min-width: 900px) {
+  .home-subjects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 741px) {
+  .top-inner:has(.subject-switch) .site-tabs :is(a, .finder-open) {
+    padding-inline: 5px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+@media (min-width: 741px) and (max-width: 940px) {
+  .top-inner:has(.subject-switch) { flex-wrap: wrap; gap: 0 8px; padding-block: 4px; }
+  .top-inner:has(.subject-switch) .header-tools { margin-left: auto; }
+  .top-inner:has(.subject-switch) .site-tabs { order: 1; flex: 1 0 100%; justify-content: center; }
+}
+@media (max-width: 1300px) {
+  .subject-switch .subject-prefix { display: none; }
+}
+@media (max-width: 740px) {
+  .subject-switch > a { min-width: 27px; padding-inline: 3px; }
+}
