@@ -2176,3 +2176,72 @@ a.review { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 740px) {
   .subject-switch > a { min-width: 27px; padding-inline: 3px; }
 }
+
+
+/* Compact lecture navigation and a draggable desktop divider. */
+.lecture-sidebar-resize { display: none; }
+.lecture-library { padding: 8px 6px; }
+.lecture-library #library-title { margin: 1px 7px 6px; line-height: 1.25; }
+.lecture-library .lecture-finder { min-height: 34px; margin-bottom: 5px; }
+.lecture-library .lecture-nav-choice { gap: 4px; margin: 0 3px 5px; }
+.lecture-library .lecture-nav-choice button { min-height: 34px; }
+.lecture-library #lecture-search {
+  width: calc(100% - 6px);
+  min-height: 34px;
+  margin: 0 3px 5px;
+  padding-block: 4px;
+}
+.lecture-library :is(#lecture-list, .lecture-group, .lecture-thumbnails) { gap: 2px; }
+.lecture-library .lecture-group + .lecture-group { margin-top: 4px; }
+.lecture-library .lecture-group h3 { margin: 5px 7px 3px; line-height: 1.25; }
+.lecture-library .lecture-link {
+  gap: 1px;
+  min-height: 36px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.lecture-library .lecture-link-meta { font-size: .72rem; line-height: 1.15; }
+.lecture-library .tab-name { font-size: .84rem; line-height: 1.22; }
+.lecture-library .slide-thumbnail {
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 6px;
+  padding: 3px 5px;
+  font-size: .8rem;
+}
+.lecture-library .slide-thumbnail img { width: 54px; height: 36px; }
+.lecture-library .rmd-source { min-height: 34px; margin-top: 5px; padding-block: 4px; }
+@media (max-width: 900px) {
+  .lecture-library #lecture-search { width: 100%; margin-inline: 0; }
+  .lecture-library :is(.lecture-finder, .lecture-nav-choice) { margin: 0; }
+}
+@media (min-width: 901px) {
+  .lecture-layout.has-lecture-resize {
+    grid-template-columns: clamp(176px, var(--lecture-sidebar-width, 228px), 40%) 20px minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .lecture-sidebar-resize {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    min-height: 44px;
+    cursor: col-resize;
+    touch-action: none;
+    border-radius: 8px;
+  }
+  .lecture-sidebar-resize::before {
+    content: "";
+    width: 3px;
+    height: 44px;
+    border-radius: var(--pill);
+    background: var(--outline);
+  }
+  .lecture-sidebar-resize:is(:hover, :focus-visible)::before,
+  .is-resizing-lecture .lecture-sidebar-resize::before { background: var(--primary); }
+  .lecture-sidebar-resize:focus-visible { outline: none; }
+  .lecture-sidebar-resize:focus-visible::before {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .is-resizing-lecture { user-select: none; cursor: col-resize; }
+}

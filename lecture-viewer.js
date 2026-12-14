@@ -395,6 +395,99 @@ function restoreLocation() {
   showDeck(deck,slide);
 }
 
+function setupLectureSidebarResize(sidebar) {
+  const layout = sidebar.parentElement;
+  const preference = 'exam-desk.lecture-sidebar-width.v1';
+  const minimum = 176;
+  const defaultWidth = 228;
+  const maximum = 440;
+  const desktop = matchMedia('(min-width: 901px)');
+  let width = defaultWidth;
+  let maxWidth = maximum;
+  let drag;
+
+  try {
+    const stored = Number(localStorage.getItem(preference));
+    if (stored >= minimum && stored <= maximum) width = stored;
+  } catch { /* Resizing works for the current page without browser storage. */ }
+
+  sidebar.id = 'lecture-sidebar';
+  const handle = document.createElement('div');
+  handle.className = 'lecture-sidebar-resize';
+  handle.tabIndex = 0;
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-label', 'Lecture sidebar width');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-controls', sidebar.id);
+  handle.setAttribute('aria-valuemin', String(minimum));
+  handle.title = 'Drag to resize. Double-click to reset.';
+  sidebar.after(handle);
+  layout.classList.add('has-lecture-resize');
+
+  function update() {
+    const current = Math.min(width, maxWidth);
+    layout.style.setProperty('--lecture-sidebar-width', current + 'px');
+    handle.setAttribute('aria-valuemax', String(maxWidth));
+    handle.setAttribute('aria-valuenow', String(current));
+    handle.setAttribute('aria-valuetext', current + ' pixels');
+  }
+
+  function setWidth(next) {
+    width = Math.round(Math.min(maxWidth, Math.max(minimum, next)));
+    update();
+  }
+
+  function save() {
+    try { localStorage.setItem(preference, String(width)); } catch {}
+  }
+
+  function finishDrag(event) {
+    if (drag?.pointer !== event.pointerId) return;
+    drag = undefined;
+    layout.classList.remove('is-resizing-lecture');
+    save();
+  }
+
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {pointer: event.pointerId, x: event.clientX, width: sidebar.offsetWidth};
+    handle.setPointerCapture(event.pointerId);
+    layout.classList.add('is-resizing-lecture');
+    event.preventDefault();
+  });
+  handle.addEventListener('pointermove', event => {
+    if (drag?.pointer === event.pointerId) setWidth(drag.width + event.clientX - drag.x);
+  });
+  handle.addEventListener('lostpointercapture', finishDrag);
+  handle.addEventListener('dblclick', () => {
+    setWidth(defaultWidth);
+    save();
+  });
+  handle.addEventListener('keydown', event => {
+    const step = event.shiftKey ? 32 : 8;
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft': next = sidebar.offsetWidth - step; break;
+      case 'ArrowRight': next = sidebar.offsetWidth + step; break;
+      case 'Home': next = minimum; break;
+      case 'End': next = maxWidth; break;
+      default: return;
+    }
+    event.preventDefault();
+    setWidth(next);
+    save();
+  });
+
+  new ResizeObserver(([entry]) => {
+    if (!desktop.matches) return;
+    maxWidth = Math.max(minimum, Math.min(maximum, Math.floor(entry.contentRect.width * .4)));
+    update();
+  }).observe(layout);
+  update();
+}
+
+setupLectureSidebarResize(thumbnailHome);
+
 const deckList = byId('lecture-list');
 const deckGroups = new Map();
 for (const deck of lectureCatalog) {
