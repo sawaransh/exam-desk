@@ -135,6 +135,7 @@ const lectureViewerPath = window.examAssets
 function showProgress() {
   const rows = paperRows();
   const completed = rows.filter(q => done.has(q.id)).length;
+  byId('progress').style.setProperty('--complete',(rows.length ? completed/rows.length*100 : 0)+'%');
   byId('progress').textContent = `${completed} / ${rows.length} done`;
 }
 
@@ -238,7 +239,16 @@ function showWeights() {
     </div>`;
 }
 
+function updateReaderStar() {
+  const button = byId('reader-star');
+  if (!button || !viewer.question) return;
+  const on = saved.has(viewer.question.id);
+  button.textContent = on ? '★ Saved' : '☆ Save';
+  button.setAttribute('aria-pressed',String(on));
+}
+
 function showRows() {
+  updateReaderStar();
   const scoped = paperRows();
   const terms = normalize(joinedHyphens(state.query)).split(' ').filter(Boolean);
   const matched = scoped.filter(q => {
@@ -257,6 +267,7 @@ function showRows() {
     marks:(a,b) => a.marks-b.marks
   };
   matched.sort((a,b) => state.direction * compare[state.sort](a,b) || compare.number(a,b));
+  state.matches = matched;
   const sortValue = `${state.sort}:${state.direction}`;
   byId('mobile-sort').value = sortValue;
   document.querySelectorAll('th[data-key]').forEach(th => {
@@ -333,8 +344,10 @@ function showViewerPane(pane) {
   if (pane === 'scan') requestAnimationFrame(alignScan);
 }
 
-function openViewer(paper, question=null) {
+function openViewer(paper, question=null, sequence=null) {
   viewer.paper = paper;
+  viewer.sequence = sequence || (question && state.matches.includes(question)
+    ? state.matches.slice() : questions.filter(q=>q.paper.id===paper.id));
   const options = questions.filter(q => q.paper.id === paper.id).map(q => option(q.id,`${questionLabel(q)} · ${q.subtopic}`));
   byId('jump').innerHTML = option('','Paper overview') + options.join('');
   byId('viewer-title').textContent = paper.code+' · '+paper.name;
@@ -343,7 +356,7 @@ function openViewer(paper, question=null) {
   byId('pdf').download = paper.file;
   byId('zoom').value = '100';
   byId('scan').style.width = '100%';
-  byId('viewer').showModal();
+  if (!byId('viewer').open) byId('viewer').showModal();
   chooseQuestion(question);
 }
 
@@ -370,13 +383,25 @@ function renderLectureLinks(question) {
 
 function chooseQuestion(question) {
   viewer.question = question;
+  if (question && !viewer.sequence.includes(question)) viewer.sequence = questions.filter(q=>q.paper===question.paper);
+  const at = viewer.sequence.indexOf(question);
+  if (question) {
+    try {
+      localStorage.setItem('exam-desk.resume.v1',JSON.stringify({
+        page:courseRoutes[course].papers, question:question.id,
+        label:question.paper.code+' · '+questionLabel(question), title:question.subtopic, detail:question.paper.name
+      }));
+    } catch {}
+  }
   const solution = question && solutions[question.id];
   const traceFactory = question && traceFactories[question.id];
   byId('jump').value = question?.id || '';
   byId('transcript').innerHTML = question ? `
     <h3>${questionLabel(question)} · ${escapeHtml(question.subtopic)}</h3>
     <p><strong>${question.marks} marks · ${percent(question.marks,question.paper.max)} of exam · ${pageLabel(question)}</strong></p>
-    <label class="viewer-done"><input type="checkbox" class="done-box" id="viewer-done" ${done.has(question.id) ? 'checked' : ''}> Mark as done</label>
+    <div class="reader-tools"><label class="viewer-done"><input type="checkbox" class="done-box" id="viewer-done" ${done.has(question.id) ? 'checked' : ''}> Mark as done</label>
+      <button type="button" class="secondary" id="reader-star"></button>
+    </div>
     <p>${escapeHtml(question.prompt)}</p>
     ${question.contextPage || question.lastPage > question.page ? `<p class="answer-nav">
       <button class="secondary mobile-only" type="button" data-paper-page="${question.page}">Question scan</button>
@@ -407,6 +432,29 @@ function chooseQuestion(question) {
     <div id="reader-references">${renderLectureLinks(question)}</div>
     ${question.data ? `<p class="given">${escapeHtml(question.data)}</p>` : ''}
   ` : `<h3>Paper overview</h3><p>${escapeHtml(viewer.paper.rule)}</p><p>Select a question for a readable prompt, any transcribed data and lecture references.</p>`;
+  if (question) {
+    const bar = document.createElement('nav');
+    bar.className = 'question-stepper';
+    bar.setAttribute('aria-label','Question navigation');
+    bar.innerHTML = `<button type="button" class="secondary" ${at===0?'disabled':''}>← Previous</button>
+      <span>${at+1} / ${viewer.sequence.length}</span>
+      <button type="button" class="secondary" ${at+1===viewer.sequence.length?'disabled':''}>Next question →</button>`;
+    bar.addEventListener('click',event=>{
+      if (!event.target.matches('button')) return;
+      const next = viewer.sequence[at + (event.target===bar.firstElementChild?-1:1)];
+      if (!next) return;
+      if (next.paper===viewer.paper) chooseQuestion(next);
+      else openViewer(next.paper,next,viewer.sequence);
+      byId('transcript').querySelector('h3').focus({preventScroll:true});
+    });
+    byId('transcript').querySelector('h3').tabIndex = -1;
+    byId('transcript').prepend(bar);
+    updateReaderStar();
+    byId('reader-star').onclick = ()=>{
+      storeFlag(savedKey,saved,question.id,!saved.has(question.id));
+      showRows();
+    };
+  }
   showQuestionRemark();
   const transcript = byId('transcript');
   transcript.querySelectorAll('[data-paper-page]').forEach(button=>{

@@ -16,20 +16,22 @@
 <script defer src="study-backup.js?v=ucs503-diagrams"></script>
 <script defer src="cao-lecture-catalog.js"></script>
 <script defer src="cao-traces.js"></script>
-<script defer src="app.js?v=ucs503-papers"></script>
+<script defer src="app.js?v=desk1"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=ucs503-diagrams"></script>
 <script defer src="finder.js?v=ucs503-papers"></script>
+<link rel="stylesheet" href="desk.css?v=1">
+<script defer src="desk.js?v=1"></script>
 </head>
 <body data-finder-subject="ucs510">
 <a class="skip" href="#workspace">Skip to questions</a>
 <header class="top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
-  <nav class="subject-switch" aria-label="Subjects"><a href="exam-papers.html" aria-label="UCS 420 · Cognitive Computing" title="Cognitive Computing"><span class="subject-prefix">UCS </span>420</a><a href="erm-question-1.html" aria-label="UCS 421 · Ethics and Risk Mitigation in AI" title="Ethics and Risk Mitigation in AI"><span class="subject-prefix">UCS </span>421</a><a href="ucs503-exam-papers.html" aria-label="UCS 503 · Software Engineering" title="Software Engineering"><span class="subject-prefix">UCS </span>503</a><a href="cao-exam-papers.html" aria-label="UCS 510 · Computer Architecture and Organization" title="Computer Architecture and Organization" aria-current="true"><span class="subject-prefix">UCS </span>510</a><a href="ds-exam-papers.html" aria-label="UCS 548 · Data Science" title="Data Science"><span class="subject-prefix">UCS </span>548</a><a href="c2c-exam-papers.html" aria-label="UTD 004 · Campus 2 Corporate" title="Campus 2 Corporate"><span class="subject-prefix">UTD </span>004</a><a href="ml-exam-papers.html" aria-label="UML 501 · Machine Learning" title="Machine Learning"><span class="subject-prefix">UML </span>501</a></nav>
-  <button id="review" class="review" type="button" aria-pressed="false">☆ Saved <span id="saved-count">0</span></button>
-  <nav class="site-tabs" aria-label="Study sections"><a href="cao-exam-papers.html" aria-current="page">Exam Papers</a><a href="cao-lectures.html">Lectures</a><a href="cao-diagrams.html">Diagram Index</a><a href="cao-syllabus.html">Syllabus</a><button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button></nav>
-  <div class="header-tools">
+  <details class="course-menu"><summary aria-label="Switch subject, UCS 510">UCS 510<svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><nav aria-label="Subjects"><a href="exam-papers.html"><b>UCS 420</b>Cognitive Computing</a><a href="erm-question-1.html"><b>UCS 421</b>Ethics and Risk Mitigation in AI</a><a href="ucs503-exam-papers.html"><b>UCS 503</b>Software Engineering</a><a href="cao-exam-papers.html" aria-current="true"><b>UCS 510</b>Computer Architecture and Organization</a><a href="c2c-exam-papers.html"><b>UTD 004</b>Campus 2 Corporate</a><a href="ds-exam-papers.html"><b>UCS 548</b>Data Science</a><a href="ml-exam-papers.html"><b>UML 501</b>Machine Learning</a></nav></details>
+  <button id="review" class="review" type="button" aria-pressed="false"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l3.1 6.4 7 .9-5.1 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-.9z"/></svg><span class="save-caption">Saved</span> <span id="saved-count">0</span></button>
+  <nav class="site-tabs" aria-label="Study sections"><a href="cao-exam-papers.html" aria-current="page"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg><span><span class="long-tab">Exam </span>Papers</span></a><a href="cao-lectures.html"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg><span>Lectures</span></a><a href="cao-diagrams.html"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg><span>Diagram<span class="long-tab"> Index</span><span class="short-tab">s</span></span></a><a href="cao-syllabus.html"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></svg><span>Syllabus</span></a></nav>
+  <div class="header-tools"><button class="finder-open" type="button" data-open-finder aria-label="Search Exam Desk" aria-haspopup="dialog"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd></button>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
     <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
       <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
@@ -51,8 +53,8 @@
     </header>
     <dl class="stats">
       <div><dt>Exam maximum</dt><dd id="max-marks"></dd></div>
-      <div><dt>Indexed entries</dt><dd id="entries"></dd></div>
-      <div><dt>Marks across all listed entries</dt><dd id="listed-marks"></dd></div>
+      <div><dt>Questions</dt><dd id="entries"></dd></div>
+      <div><dt>Listed marks</dt><dd id="listed-marks"></dd></div>
       <div class="progress-stat"><dt>Practice progress</dt><dd id="progress" aria-live="polite"></dd></div>
     </dl>
     <section class="panel erm-saved-panel" id="erm-saved" aria-labelledby="erm-saved-title" hidden>

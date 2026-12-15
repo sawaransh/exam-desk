@@ -11,12 +11,14 @@
 <script defer src="drive-sync.js?v=ucs503-diagrams"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="finder.js?v=ucs503-papers"></script>
+<link rel="stylesheet" href="desk.css?v=1">
+<script defer src="desk.js?v=1"></script>
 </head>
 <body>
 <header class="top home-top"><div class="top-inner">
   <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
-  <div class="header-tools">
-    <button class="finder-open" type="button" data-open-finder aria-haspopup="dialog">Search</button>
+  <div class="header-tools"><button class="finder-open" type="button" data-open-finder aria-label="Search Exam Desk" aria-haspopup="dialog"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd></button>
+
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span class="theme-symbol" aria-hidden="true"></span></button>
     <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
       <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
@@ -28,7 +30,7 @@
   <header class="hero erm-hero"><div class="hero-content"><h1>Exam Desk privacy policy</h1></div></header>
   <section class="panel erm-question">
     <h2>What Exam Desk stores</h2>
-    <p>Exam Desk keeps saved questions, completion checks, remarks, diagram stars, and ERM answer drafts in your browser. You can use the site without connecting a Google account.</p>
+    <p>Exam Desk keeps saved questions, completion checks, remarks, diagram stars, and ERM answer drafts in your browser. The home page remembers the last question or lecture slide you opened on this device. That shortcut and your compact view preference stay on the device. You can use the site without connecting a Google account.</p>
     <h2>Google Drive backup</h2>
     <p>If you connect Drive, Exam Desk requests permission to read and write its own application data in your Google Drive. It uses this access to save, list, preview, and restore your study progress. The app does not request general access to your Drive documents. Course assets and PDFs are served by GitHub Pages.</p>
     <p>Study backups are stored in the connected account’s app-data area. Exam Desk does not operate a separate database for this data or use Google data for advertising or profiling. The browser keeps a short-lived authorization token in the tab’s session storage and remembers your backup preference across sessions. Google processes Drive authorization and storage.</p>
