@@ -390,7 +390,7 @@ function chooseQuestion(question) {
       <button type="button" class="secondary backup-button" data-save-backup ${savingBackup ? 'disabled' : ''}>Save data locally</button>
       <p class="backup-status" role="status" data-backup-status></p>
     </details>
-    ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">${question.modelPage ? `<a href="model-solutions/dec${question.paper.id.slice(-2)}.pdf#page=${question.modelPage}" target="_blank" rel="noopener">Model solution PDF · ${question.modelPage === question.modelEnd ? 'page '+question.modelPage : 'pages '+question.modelPage+'–'+question.modelEnd} ↗</a>` : 'Worked answer prepared for practice'}</p>
+    ${solution ? `<details class="worked"><summary><span class="reveal">Reveal solution</span><span class="hide-solution">Hide solution</span></summary><div class="solution-body"><p class="solution-credit">${question.modelPage ? `<a href="model-solutions/${question.paper.modelFile || `dec${question.paper.id.slice(-2)}.pdf`}#page=${question.modelPage}" target="_blank" rel="noopener">Model solution PDF · ${question.modelPage === question.modelEnd ? 'page '+question.modelPage : 'pages '+question.modelPage+'–'+question.modelEnd} ↗</a>` : 'Worked answer prepared for practice'}</p>
       <nav class="answer-nav" aria-label="Solution sections">
         ${traceFactory ? '<button class="secondary" data-reader-target=".trace">Step-through simulation ↓</button>' : ''}
         ${questionLectureSlides[question.id]?.length || question.refs.length ? '<button class="secondary" data-reader-target="#reader-references">Lecture references ↓</button>' : ''}

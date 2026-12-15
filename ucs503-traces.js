@@ -116,13 +116,13 @@
       item.decorate = content=>highlight(content,name,nodes,arrows);
       steps.push(item);
     }
-    frame('Count the blocks',`Count each label once, including entry S and exit X. N = ${blocks.join(', ')} → ${n} blocks. ${note}`,blocks);
+    frame('Count the blocks',`Count each label once, including entry ${blocks[0]} and exit ${blocks.at(-1)}. N = ${blocks.join(', ')} → ${n} blocks. ${note}`,blocks);
     let total = 0;
     const counts = blocks.filter(a=>adjacency[a]).map(a=>{
       total += adjacency[a].length;
       return [a,[...adjacency[a]].map(b=>a+' → '+b).join(', '),total];
     });
-    frame('Count directed edges',`Count outgoing arrows once at their source. Include loop returns. X contributes zero. E = ${e}.`,blocks,edges,counts);
+    frame('Count directed edges',`Count outgoing arrows once at their source. Include loop returns. ${blocks.at(-1)} contributes zero. E = ${e}.`,blocks,edges,counts);
     frame('Method 1 · Edges and nodes',`For one connected control-flow graph, V(G) = E − N + 2 = ${e} − ${n} + 2 = ${v}.`,blocks,edges);
     decisions.forEach((a,i)=>{
       const branches = edges.filter(edge=>edge.startsWith(a+'->'));
@@ -141,22 +141,115 @@
     return {name:'Cyclomatic complexity',steps};
   }
 
+  function walkRules() {
+    const steps = [step('Rule 1 · Rain or storm','The first column says No Go. The remaining conditions are blank because they cannot change this result.')];
+    for (const sky of ['Sunny','Cloudy']) {
+      for (const time of ['Morning','Not morning']) {
+        for (const day of ['Weekday','Weekend']) {
+          for (const busy of [true,false]) {
+            const action = busy ? 'No Go' : 'Go for walk';
+            const rule = steps.length + 1;
+            steps.push(step('Rule '+rule+' · '+sky+' · '+time+' · '+day+' · '+(busy?'Busy':'Idle'),
+              'Read column '+rule+' from top to bottom. The tick is in the “'+action+'” row.',
+              ['Condition','Value','Table entry'],[
+                ['Rainy or stormy','No','N'],['Sunny',sky,sky==='Sunny'?'Y':'N'],
+                ['Morning',time,time==='Morning'?'Y':'N'],['Weekday',day,day==='Weekday'?'Y':'N (WE)'],
+                ['Busy',busy?'Busy':'Idle',busy?'Y':'N'],['Action',action,'✓']
+              ]));
+          }
+        }
+      }
+    }
+    return {name:'Decision table · Walk recommendation',steps};
+  }
+
+  function partitions(name,rule,examples,tests) {
+    const rows = examples.map((value,i)=>['EC'+(i+1),value,i===0?'Valid':'Invalid']);
+    const steps = [step('Equivalence classes',rule,['Class','Representative','Expected'],rows)];
+    const labels = name==='PIN' ? ['Length 3','Length 4','Length 5','Length 4 with a non-digit'] :
+      ['Below minimum','At minimum','Above minimum','Below maximum','At maximum','Above maximum'];
+    const accepts = {
+      Age: v => Number.isInteger(v) && v>=18 && v<=60,
+      'Item Quantity': v => Number.isInteger(v) && v>=1 && v<=50,
+      DiscountRate: v => Number(v)>=0 && Number(v)<=30,
+      PIN: v => /^[0-9]{4}$/.test(v)
+    }[name];
+    const checked = [];
+    tests.forEach((value,i)=>{
+      const valid = accepts(value);
+      const result = valid ? 'Valid' : 'Invalid';
+      checked.push([labels[i], value, result]);
+      steps.push(step(labels[i]+' · '+value,rule+' '+value+' → '+result+'.',
+        ['Check','Input','Expected'],[...checked]));
+    });
+    return {name,steps};
+  }
+
+  function statePath(name,events) {
+    const visited = [];
+    const steps = [['Session on','Live stream on'],...events,['Session ends','Final state']].map(([event,to])=>{
+      const from = visited.at(-1)?.[2] || 'Initial state';
+      visited.push([from,event,to]);
+      return step(event,from+' → '+to+'. Follow the arrow marked ['+event+'].',
+        ['From','Event','To'],[...visited]);
+    });
+    return {name,steps};
+  }
+
+  function embeddedKey() {
+    const run = estimate(30000000,'Embedded');
+    run.steps.push(step('Match the answer key','The key shows 78.92 for the intermediate power. Keeping full precision gives approximately 78.928. Both lead to 197 months to the nearest month.',
+      ['Parameter','Calculation','Key value'],[
+        ['Effort','3.6 × 235,800.93','848,883 person-months'],
+        ['Development time','2.5 × 78.92','197 months'],
+        ['Years','197 ÷ 12','≈ 16.4 years']
+      ]));
+    return run;
+  }
+
+  function stringLogic() {
+    const graph = {
+      1:['2'],2:['3','5'],3:['18'],5:['6','8'],6:['18'],8:['9','11'],9:['18'],
+      11:['12','14'],12:['18'],14:['15','17'],15:['18'],17:['18'],18:[]
+    };
+    const tests = [
+      'An empty string prints the message on line 3.',
+      '“aba” has matching ends.',
+      '“ab” starts with a.',
+      '“ba” starts with b.',
+      'Structural path only. For length 1 the first and last characters match at line 5, so line 15 cannot execute.',
+      '“cd” reaches the general case.'
+    ];
+    const routes = [
+      ['1','2','3','18'],['1','2','5','6','18'],['1','2','5','8','9','18'],
+      ['1','2','5','8','11','12','18'],['1','2','5','8','11','14','15','18'],
+      ['1','2','5','8','11','14','17','18']
+    ];
+    return complexity('dec25',graph,routes.map((path,i)=>[path,tests[i]]),
+      'The numbers refer to source lines. Count the nodes drawn, including the structurally present path through line 15.');
+  }
+
   const traces = {
-    'dec25-2(a)':()=>[estimate(30000000,'Embedded')],
-    'dec25-2(b)':()=>[schedule({A:[4],B:[6],C:[5,'A'],D:[7,'AB'],E:[4,'C'],F:[6,'CD'],G:[3,'EF']})],
+    'dec25-2(a)':()=>[embeddedKey()],
+    'dec25-2(b)':()=>[schedule({A:[4],B:[6],C:[5,'A'],D:[7,'AB'],E:[4,'C'],F:[6,'CD'],G:[3,'EF']},'days')],
     'may25-3(a)':()=>[estimate(20000000,'Embedded')],
     'may25-3(b)':()=>[release()],
     'dec24-4(a)':()=>[estimate(32000,'Organic',15000)],
     'dec24-4(b)':()=>[schedule({A:[6],B:[4],C:[3,'A'],D:[4,'B'],E:[3,'B'],F:[10],G:[3,'EF'],H:[2,'CD']})],
     'may24-3':()=>[estimate(20000000,'Semi-detached'),release()],
-    'dec25-5(b)':()=>[complexity('string',{S:'A',A:'PB',B:'QC',C:'RD',D:'TE',E:'UV',P:'X',Q:'X',R:'X',T:'X',U:'X',V:'X',X:''},[
-      ['SAPX','An empty string takes the first return.'],
-      ['SABQX','“aba” has matching ends.'],
-      ['SABCRX','“ab” starts with a.'],
-      ['SABCDTX','“ba” starts with b.'],
-      ['SABCDEUX','Infeasible. A one-character string already matches at B.'],
-      ['SABCDEVX','“cd” reaches the general case.']
-    ],'Count the source graph even when a branch cannot execute.')],
+    'dec25-5(b)':()=>[stringLogic()],
+    'dec25-3(a)':()=>[walkRules()],
+    'dec25-4(a)':()=>[
+      statePath('Viewer joins and chats',[['User joins','Allow user / send notification'],['User chats','Allow user to chat']]),
+      statePath('Moderator and payment',[['Moderator joins','Allows moderator'],['Payment','Playback']]),
+      statePath('User leaves, moderator joins',[['User joins','Allow user / send notification'],['User leaves','Live stream on'],['Moderator joins','Allows moderator'],['View user chat','Allow user to chat']])
+    ],
+    'dec25-5(a)':()=>[
+      partitions('Age','Accept integers from 18 to 60 inclusive.',[30,15,70,'“abc” or 19.5'],[17,18,19,59,60,61]),
+      partitions('Item Quantity','Accept integers from 1 to 50 inclusive.',[25,0,60,'“xyz” or 3.5'],[0,1,2,49,50,51]),
+      partitions('DiscountRate','Accept 0.0 through 30.0 inclusive. Test in steps of 0.1.',['10.0','-1.0','35.0','“10%”'],['-0.1','0.0','0.1','29.9','30.0','30.1']),
+      partitions('PIN','Require exactly four digits.',['5678','12','98765','ab12 or “1 2a”'],['123','1234','12345','12a4'])
+    ],
     'may25-4(a)':()=>[complexity('triangle',{S:'A',A:'PB',B:'QC',C:'RT',P:'X',Q:'X',R:'X',T:'X',X:''},[
       ['SAPX','(1, 2, 3) fails the triangle inequality.'],
       ['SABQX','(3, 3, 3) is equilateral.'],
