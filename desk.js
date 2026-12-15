@@ -33,14 +33,15 @@
     density.type='button';
     density.id='density';
     density.className='secondary';
-    density.textContent='Compact';
-    density.title='Show question titles only';
+    density.setAttribute('aria-controls','rows');
     const compact=on=>{
       workspace.classList.toggle('dense',on);
-      density.setAttribute('aria-pressed',String(on));
+      density.textContent=on?'Show prompts':'Titles only';
+      density.title=on?'Show full questions in the list':'Show just the question titles';
     };
-    compact(false);
-    try {compact(localStorage.getItem('exam-desk.compact')==='yes');} catch {}
+    let titlesOnly=true;
+    try {titlesOnly=localStorage.getItem('exam-desk.compact')!=='no';} catch {}
+    compact(titlesOnly);
     density.onclick=()=>{
       const next=!workspace.classList.contains('dense');
       compact(next);

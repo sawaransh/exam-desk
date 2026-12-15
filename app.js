@@ -179,8 +179,6 @@ function showPaper() {
   const totals = chosen.map(p=>p.max);
   byId('max-marks').textContent = !totals.length ? '—' : paper ? paper.max+' marks' :
     Math.min(...totals) === Math.max(...totals) ? totals[0]+' per paper' : `${Math.min(...totals)}–${Math.max(...totals)} per paper`;
-  byId('entries').textContent = paperRows().length;
-  byId('listed-marks').textContent = total(paperRows()) + ' marks';
   byId('explorer-help').textContent = Object.keys(solutions).length ? 'Open a question to view the original scan, reveal the worked answer and see any related slides.' : 'Open a question to see the prompt and original scan, including any figures and tables.';
   showProgress();
   byId('paper-selection-toggle').textContent = `Choose papers · ${chosen.length} of ${papers.length}`;
@@ -303,11 +301,15 @@ function showRows() {
   byId('erm-saved').hidden = !state.savedOnly || !(savedErmCount || otherIds.length);
   byId('saved-count').textContent = saved.size + savedErmCount;
   byId('review').setAttribute('aria-pressed',state.savedOnly);
-  byId('results').textContent = `${matched.length} of ${scoped.length} entries · ${total(matched)} listed marks`;
+  const count = matched.length === scoped.length ? matched.length : `${matched.length} of ${scoped.length}`;
+  byId('results').textContent = `${count} ${scoped.length === 1 ? 'question' : 'questions'} · ${total(matched)} listed marks`;
   byId('mode').textContent = state.savedOnly ? 'Saved questions only' : '';
+  const multiple = currentSelection().size > 1;
+  const mixedCourses = new Set(scoped.map(q=>q.paper.code)).size > 1;
   byId('rows').innerHTML = matched.length ? matched.map(q => {
     const label = questionLabel(q);
-    const location = currentSelection().size > 1 ? q.paper.code+' · '+q.paper.name+' · '+pageLabel(q) : pageLabel(q);
+    const session = q.paper.name.replace(/^EST · /,'').replace('Summer EST · ','Summer ').replace('December','Dec').replace('July','Jul');
+    const location = [mixedCourses && q.paper.code, multiple && session, pageLabel(q)].filter(Boolean).join(' · ');
     const fullLabel = escapeHtml(label+', '+q.paper.code+' '+q.paper.name);
     return `<tr role="row" data-id="${q.id}" class="${done.has(q.id) ? 'is-done' : ''}">
       <td role="cell" class="q-cell"><button type="button" class="question" aria-label="Preview ${fullLabel}">${label}</button><span class="page-label">${escapeHtml(location)}</span></td>

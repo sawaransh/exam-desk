@@ -14,13 +14,14 @@
 <script defer src="ds-papers.js?v=solutions"></script>
 
 <script defer src="study-backup.js?v=ucs503-diagrams"></script>
-<script defer src="app.js?v=desk1"></script>
+<script defer src="app.js?v=paper-list"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=ucs503-diagrams"></script>
 <script defer src="finder.js?v=ucs503-papers"></script>
 <link rel="stylesheet" href="desk.css?v=1">
-<script defer src="desk.js?v=1"></script>
+<link rel="stylesheet" href="paper-list.css?v=1">
+<script defer src="desk.js?v=paper-list"></script>
 </head>
 <body data-finder-subject="ucs548">
 <a class="skip" href="#workspace">Skip to questions</a>
@@ -45,16 +46,15 @@
     <div id="papers" role="group" aria-label="Available papers"></div>
   </aside>
   <section id="workspace" tabindex="-1" aria-labelledby="paper-title">
-    <header class="hero">
-      <div class="hero-content"><div class="hero-meta"><span id="paper-code"></span><span id="paper-date"></span></div><h1 id="paper-title"></h1><p id="paper-rule"></p></div>
-      <button class="preview-button" id="preview" type="button">▤ &nbsp; Preview paper</button>
+    <header class="hero paper-summary">
+      <div class="paper-info">
+        <h1 id="paper-title"></h1>
+        <div class="hero-meta"><span id="paper-code"></span><span id="paper-date"></span><span class="exam-limit">Max <b id="max-marks"></b></span></div>
+        <p id="paper-rule"></p>
+      </div>
+      <div id="progress" aria-live="polite"></div>
+      <button class="preview-button" id="preview" type="button"><svg class="glyph" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Preview<span class="preview-caption">paper</span></button>
     </header>
-    <dl class="stats">
-      <div><dt>Exam maximum</dt><dd id="max-marks"></dd></div>
-      <div><dt>Questions</dt><dd id="entries"></dd></div>
-      <div><dt>Listed marks</dt><dd id="listed-marks"></dd></div>
-      <div class="progress-stat"><dt>Practice progress</dt><dd id="progress" aria-live="polite"></dd></div>
-    </dl>
     <section class="panel erm-saved-panel" id="erm-saved" aria-labelledby="erm-saved-title" hidden>
       <h2 id="erm-saved-title">Saved ERM questions</h2>
       <ul>
@@ -69,19 +69,20 @@
     </section>
     <section class="panel" aria-labelledby="table-title">
       <div class="panel-title">
-        <div><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div>
+        <div class="sr"><h2 id="table-title">Question explorer</h2><p id="explorer-help">Open a question to see the original page and its lecture references.</p></div>
+        <div class="results-line"><span id="results" role="status" aria-live="polite"></span><span id="mode"></span></div>
         <div class="panel-actions">
           <button id="weights-toggle" type="button" class="secondary" aria-expanded="false" aria-controls="weights">Topic weightage</button>
           <a class="secondary" href="drive-backup.html">Google Drive backup</a>
-          <button id="save-backup" type="button" class="secondary backup-button" data-save-backup>Save data locally</button>
+          <button id="save-backup" type="button" class="secondary backup-button" data-save-backup>Save locally</button>
         </div>
       </div>
       <p class="backup-status page-backup-status" role="status" data-backup-status></p>
       <div id="weights" class="weights" hidden></div>
       <div class="filters">
-        <label class="search"><span>Search questions</span><input type="search" id="search" placeholder="e.g. cache, DMA, Q2A"></label>
-        <label><span>Topic</span><select id="topic"></select></label>
-        <label><span>Progress</span><select id="completion"><option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option></select></label>
+        <label class="search"><span class="sr">Search questions</span><svg class="glyph" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="Search questions"></label>
+        <label><span class="sr">Topic</span><select id="topic"></select></label>
+        <label><span class="sr">Progress</span><select id="completion"><option value="">Any status</option><option value="todo">To do</option><option value="done">Done</option></select></label>
         <button id="reset" class="secondary reset" type="button">Reset</button>
       </div>
       <label class="mobile-sort mobile-only" for="mobile-sort">Sort questions
@@ -96,7 +97,6 @@
           <option value="subtopic:-1">Subtopic, Z to A</option>
         </select>
       </label>
-      <div class="results-line"><span id="results" role="status" aria-live="polite"></span><span id="mode"></span></div>
       <div class="table-scroll" role="region" aria-label="Question table" tabindex="0">
         <table class="question-table" role="table">
           <thead><tr><th scope="col" data-key="number"><button type="button">Question <span aria-hidden="true"></span></button></th><th scope="col" data-key="topics"><button type="button">Topic <span aria-hidden="true"></span></button></th><th scope="col" data-key="subtopic"><button type="button">Subtopic &amp; question <span aria-hidden="true"></span></button></th><th scope="col" data-key="marks"><button type="button">Marks <span aria-hidden="true"></span></button></th><th scope="col" class="done-heading">Done</th><th scope="col"><span class="sr">Save</span></th></tr></thead>
