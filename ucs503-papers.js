@@ -49,6 +49,85 @@ const papers = [
     "priority": "EST"
   }
 ];
+// Labels come from the printed papers. Each two-way list gives true, then false.
+// Keep the written paths and the simulation on the same graph.
+const cfgExamples = {
+  triangle: {
+    title: 'Triangle classification by source line',
+    graph: {'1':['6'],'6':['7','10'],'7':['22'],'10':['11','14'],'11':['22'],'14':['15','19'],'15':['22'],'19':['22'],'22':[]},
+    note: 'Treat each complete if or else-if as one decision. Node 1 covers lines 1–4. Every output goes to the return on line 22. For separate predicates within each condition, see the Lecture 18 version below.',
+    paths: [
+      ['1 6 7 22', '(1, 2, 3) is invalid because 1 + 2 = 3.'],
+      ['1 6 10 11 22', '(3, 3, 3) is equilateral. All sides are equal.'],
+      ['1 6 10 14 15 22', '(3, 3, 4) is isosceles. Exactly two sides are equal.'],
+      ['1 6 10 14 19 22', '(3, 4, 5) is scalene. All three sides differ.']
+    ]
+  },
+  conditions: {
+    title: 'Triangle classification with short-circuit evaluation',
+    graph: {
+      '1':['6a'],'6a':['7','6b'],'6b':['7','6c'],'6c':['7','10a'],'7':['22'],
+      '10a':['10b','14a'],'10b':['11','14a'],'11':['22'],
+      '14a':['15','14b'],'14b':['15','14c'],'14c':['15','19'],'15':['22'],'19':['22'],'22':[]
+    },
+    note: 'Follow Lecture 18, slide 13. Split lines 6, 10 and 14 into 3 + 2 + 3 comparisons. An OR stops at the first true result. An AND stops at the first false result.',
+    paths: [
+      ['1 6a 7 22', '(1, 2, 3) is invalid since a + b ≤ c.'],
+      ['1 6a 6b 7 22', '(1, 3, 2) is invalid since a + c ≤ b.'],
+      ['1 6a 6b 6c 7 22', '(3, 1, 2) is invalid since b + c ≤ a.'],
+      ['1 6a 6b 6c 10a 10b 11 22', '(3, 3, 3) is equilateral. Both comparisons on line 10 succeed.'],
+      ['1 6a 6b 6c 10a 10b 14a 15 22', '(3, 3, 4) is isosceles with a = b and b ≠ c.'],
+      ['1 6a 6b 6c 10a 14a 15 22', 'Structural only. This requires a ≠ b at 10a and a = b at 14a with no change to either side. No input can do this.'],
+      ['1 6a 6b 6c 10a 14a 14b 15 22', '(4, 3, 3) is isosceles with b = c.'],
+      ['1 6a 6b 6c 10a 14a 14b 14c 15 22', '(3, 4, 3) is isosceles with a = c.'],
+      ['1 6a 6b 6c 10a 14a 14b 14c 19 22', '(3, 4, 5) is scalene. No pair is equal.']
+    ]
+  },
+  module: {
+    title: 'Nested loops with an early return',
+    graph: {'1':['2'],'2':['3'],'3':['4','10'],'4':['5'],'5':['6','3'],'6':['8'],'8':['9','5'],'9':['11'],'10':['11'],'11':[]},
+    note: 'Node 6 combines lines 6–7. The false branch at 5 increments i and goes back to 3. Lines 9 and 10 both lead to node 11, a common exit added to the graph.',
+    paths: [
+      ['1 2 3 10 11', 'n = 0 skips the outer loop and returns 0.'],
+      ['1 2 3 4 5 3 10 11', 'Structural only. On entry j = i ≥ 1, so the first test at 5 cannot be false for any n.'],
+      ['1 2 3 4 5 6 8 5 3 10 11', 'n = 1 adds 1, decrements j to 0 and returns 1 normally.'],
+      ['1 2 3 4 5 6 8 5 3 4 5 6 8 5 6 8 5 3 4 5 6 8 5 6 8 5 6 8 5 3 4 5 6 8 9 11', 'n = 4 reaches 10 after i = 3. The first addition at i = 4 makes 14, so line 9 returns 14.']
+    ]
+  },
+  nested: {
+    title: 'Sum over even and odd indices',
+    graph: {'1':['3'],'3':['4'],'4':['5'],'5':['7','20'],'7':['9','17'],'9':['11','5'],'11':['12','9'],'12':['9'],'17':['5'],'20':['21'],'21':['22'],'22':[]},
+    note: 'Start i at 0. Reset j to 0 on 7 → 9. Increment j on each return to 9 from 11 or 12. Increment i on each return to 5 from 9 or 17.',
+    paths: [
+      ['1 3 4 5 20 21 22', 'Skip the outer loop. Its first test actually succeeds because i = 0.'],
+      ['1 3 4 5 7 17 5 20 21 22', 'Take the odd-i branch and subtract i at 17. This happens at i = 1 and 3.'],
+      ['1 3 4 5 7 9 5 20 21 22', 'Bypass the inner loop. Its first test actually succeeds because j = 0.'],
+      ['1 3 4 5 7 9 11 12 9 5 20 21 22', 'Take the even-j branch and add i + j at 12. This happens at j = 0 and 2.'],
+      ['1 3 4 5 7 9 11 9 5 20 21 22', 'Take the odd-j branch at j = 1. Skip the addition and increment j.']
+    ]
+  }
+};
+function cfgAnswer(name) {
+  const {title, graph, note, paths} = cfgExamples[name];
+  const nodes = Object.keys(graph).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  const predicates = nodes.filter(n=>graph[n].length===2);
+  const n = nodes.length, e = Object.values(graph).flat().length, p = predicates.length;
+  const url = 'paper-solution-assets/ucs503/cfg-'+name+'.svg?v=lines1';
+  const pathRows = paths.map(([route,test],i)=>
+    `<tr><td>${i+1}</td><td>${route.replaceAll(' ',' → ')}</td><td>${test}</td></tr>`).join('');
+  return `<div class="key-answer"><h4>Control-flow graph · ${title}</h4>
+    <p>${note}</p>
+    <figure class="model-figure"><a href="${url}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${url}" alt="${title}. Decisions at ${predicates.join(', ')}. The numbered paths follow below."></a>
+    <figcaption>Numbers refer to the printed paper. Double circles mark predicates. T means true and F means false. · <a href="${url}" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure>
+    <h4>Cyclomatic complexity by three methods</h4>
+    <p>a) CC = Number of predicate nodes + 1 = ${p} + 1 = <strong>${p+1}</strong>. The predicates are ${predicates.join(', ')}.</p>
+    <p>b) CC = Number of edges − Number of nodes + 2 = ${e} − ${n} + 2 = <strong>${e-n+2}</strong>. Count ${p} × 2 arrows from the predicates and ${n-p-1} from the other non-exit nodes.</p>
+    <p>c) CC = Number of enclosed regions + 1 = ${e-n+1} + 1 = <strong>${e-n+2}</strong>. R1–R${p} are inside the graph and R${p+1} is outside.</p>
+    <h4>Independent paths${name==='nested'?'':' and test cases'}</h4>
+    <p>${name==='nested'?'These are structural paths. The loop bounds are fixed, so the program has only one actual execution.':'Each path introduces at least one edge that the preceding paths have not covered.'}</p>
+    <div class="trace-table-wrap"><table class="solution-table"><thead><tr><th scope="col" aria-label="Path number">#</th><th scope="col">Node sequence</th><th scope="col">${name==='nested'?'Branch covered':'Input and result or feasibility'}</th></tr></thead><tbody>${pathRows}</tbody></table></div></div>`;
+}
+
 const paperEntries = [
   {
     "paper": "ucs503-dec25",
@@ -549,6 +628,8 @@ const paperEntries = [
     "subtopic": "Triangle-classifier control-flow graph",
     "prompt": "Use the supplied triangle classifier to draw its flow graph, compute cyclomatic complexity in three ways and identify independent paths and corresponding test cases.",
     "links": [
+      ["ucs503-l18", 13],
+      ["ucs503-l20", 96],
       [
         "ucs503-l18",
         14
@@ -567,7 +648,9 @@ const paperEntries = [
       ]
     ],
     "data": "int main() {\n  float a, b, c;\n  printf(\"Enter three sides of the triangle: \");\n  scanf(\"%f%f%f\", &a, &b, &c);\n  if (a + b <= c || a + c <= b || b + c <= a) {\n    printf(\"Not a valid triangle.\\n\");\n  } else {\n    if (a == b && b == c) {\n      printf(\"Equilateral triangle.\\n\");\n    } else if (a == b || b == c || a == c) {\n      printf(\"Isosceles triangle.\\n\");\n    } else {\n      printf(\"Scalene triangle.\\n\");\n    }\n  }\n  return 0;\n}",
-    "answer": "<figure class=\"model-figure\"><a href=\"paper-solution-assets/ucs503/cfg-triangle.svg\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" decoding=\"async\" src=\"paper-solution-assets/ucs503/cfg-triangle.svg\" alt=\"Block-labeled control-flow graph for the triangle example. True and false edges are marked T and F.\"></a><figcaption>Each letter identifies the same basic block used in the path table. Exit is shared by all return or print branches. <a href=\"paper-solution-assets/ucs503/cfg-triangle.svg\" target=\"_blank\" rel=\"noopener\">Open full-size diagram</a></figcaption></figure><h4>Cyclomatic complexity by three methods</h4><ol><li><strong>Edges and nodes.</strong> The connected graph has E = 11 and N = 9. E − N + 2 = 11 − 9 + 2 = <strong>4</strong>.</li><li><strong>Decision count.</strong> The graph has 3 binary decision nodes. V(G) = 3 + 1 = <strong>4</strong>.</li><li><strong>Regions.</strong> There are 3 bounded regions plus the exterior region, giving <strong>4</strong>.</li></ol><h4>Basis paths and test inputs</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Path</th><th scope=\"col\">Block sequence</th><th scope=\"col\">Test or feasibility</th></tr></thead><tbody><tr><td>P1</td><td>S → A → P → X</td><td>(1, 2, 3) → invalid</td></tr><tr><td>P2</td><td>S → A → B → Q → X</td><td>(3, 3, 3) → equilateral</td></tr><tr><td>P3</td><td>S → A → B → C → R → X</td><td>(3, 3, 4) → isosceles</td></tr><tr><td>P4</td><td>S → A → B → C → T → X</td><td>(3, 4, 5) → scalene</td></tr></tbody></table></div><p><strong>Counting convention.</strong> The displayed graph uses one node for each whole if-condition, as in a basic-block exam solution. A short-circuit C graph expands the three OR terms in A, the two AND terms in B, and the three OR terms in C into eight decisions, giving V(G)=9 for that expanded graph. Counts and paths must use the same graph.</p>"
+    "answer": cfgAnswer('triangle') +
+      '<details><summary>Lecture 18 · Split compound conditions into separate predicates (CC = 9)</summary><p>The graph above counts one decision per source line. For the short-circuit graph, use the comparisons below as separate nodes. Keep all three counts and the path list consistent with the graph you draw.</p>' +
+      cfgAnswer('conditions') + '</details>'
   },
   {
     "paper": "ucs503-may25",
@@ -959,6 +1042,8 @@ const paperEntries = [
     "subtopic": "Control-flow graph for a nested-loop function",
     "prompt": "Draw the supplied module function’s flow graph, compute cyclomatic complexity by three methods and identify independent paths with corresponding test cases.",
     "links": [
+      ["ucs503-l18", 13],
+      ["ucs503-l20", 96],
       [
         "ucs503-l18",
         14
@@ -977,7 +1062,9 @@ const paperEntries = [
       ]
     ],
     "data": "int module(int n) {\n  int sum = 0;\n  for (int i = 1; i <= n; i++) {\n    int j = i;\n    while (j > 0) {\n      sum += j;\n      j--;\n      if (sum > 10) {\n        return sum;\n      }\n    }\n  }\n  return sum;\n}",
-    "answer": "<figure class=\"model-figure\"><a href=\"paper-solution-assets/ucs503/cfg-module.svg\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" decoding=\"async\" src=\"paper-solution-assets/ucs503/cfg-module.svg\" alt=\"Block-labeled control-flow graph for the module example. True and false edges are marked T and F.\"></a><figcaption>Each letter identifies the same basic block used in the path table. Exit is shared by all return or print branches. <a href=\"paper-solution-assets/ucs503/cfg-module.svg\" target=\"_blank\" rel=\"noopener\">Open full-size diagram</a></figcaption></figure><h4>Cyclomatic complexity by three methods</h4><ol><li><strong>Edges and nodes.</strong> The connected graph has E = 12 and N = 10. E − N + 2 = 12 − 10 + 2 = <strong>4</strong>.</li><li><strong>Decision count.</strong> The graph has 3 binary decision nodes. V(G) = 3 + 1 = <strong>4</strong>.</li><li><strong>Regions.</strong> There are 3 bounded regions plus the exterior region, giving <strong>4</strong>.</li></ol><h4>Basis paths and test inputs</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Path</th><th scope=\"col\">Block sequence</th><th scope=\"col\">Test or feasibility</th></tr></thead><tbody><tr><td>P1</td><td>S → A → H → X</td><td>n=0 → 0</td></tr><tr><td>P2</td><td>S → A → B → C → D → E → C → G → A → H → X</td><td>n=1 → 1</td></tr><tr><td>P3</td><td>P2 with another A → B → C → D → E → C → D → E → C → G → A iteration before H</td><td>n=2 → 4. The two inner passes for i=2 add 2 and 1.</td></tr><tr><td>P4</td><td>Follow the loop for i=1,2,3, then A → B → C → D → E → F → X</td><td>n=4 → 14. At the start of i=4, sum=10. The first addition gives 14 and triggers early return.</td></tr></tbody></table></div><p><strong>Loop coverage.</strong> The cases cover skipping the outer loop, a single iteration, repeated inner and outer iterations, and an early return. Within the loop, j starts at i ≥ 1, so the first test of j &gt; 0 always succeeds.</p>"
+    "answer": cfgAnswer('module') +
+      '<h4>Checking the return value</h4><p>For n = 4, the running totals are 1, then 1 + 2 + 1 = 4, then 4 + 3 + 2 + 1 = 10. Line 8 uses <code>sum &gt; 10</code>, so equality continues the loop. Adding 4 gives <strong>14</strong> and exits immediately.</p>' +
+      '<p>For an executable repeat-loop test, use <strong>n = 2 → 4</strong>. This repeats known edges. It cannot force the immediate bypass in path 2.</p>'
   },
   {
     "paper": "ucs503-may24",
@@ -1100,6 +1187,8 @@ const paperEntries = [
     "subtopic": "Equivalence classes, boundary values and control-flow graph",
     "prompt": "(a) Apply equivalence class partitioning and boundary value analysis to a username and password login, a patient blood-pressure check and an alphanumeric field of maximum length ten. (b) Use the supplied C code to draw the control-flow graph, identify independent paths and calculate cyclomatic complexity three ways.",
     "links": [
+      ["ucs503-l18", 13],
+      ["ucs503-l20", 96],
       [
         "ucs503-l18",
         14
@@ -1122,7 +1211,10 @@ const paperEntries = [
       ]
     ],
     "data": "int main() {\n  int i, j;\n  int sum = 0;\n  for (i = 0; i < 5; i++) {\n    if (i % 2 == 0) {\n      for (j = 0; j < 3; j++) {\n        if (j % 2 == 0)\n          sum += (i + j);\n      }\n    } else {\n      sum -= i;\n    }\n  }\n  printf(\"Sum: %d\\n\", sum);\n  return 0;\n}",
-    "answer": "<h4>(a) Equivalence classes and boundary values</h4><p>The login and blood-pressure questions provide no exact bounds. State assumptions and adapt these examples to the specified validation rules. Test each varied field with other inputs valid.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Equivalence classes</th><th scope=\"col\">Boundary cases or representatives</th></tr></thead><tbody><tr><td>Login</td><td>Both credentials present and valid. Missing username, missing password, malformed username, wrong password and unknown account are separate invalid cases.</td><td>For an assumed username length 3–30 and password length 8–64, test 2/3/4 and 29/30/31 for username, then 7/8/9 and 63/64/65 for password. Also exercise blank and unknown credentials.</td></tr><tr><td>Blood pressure</td><td>For an illustrative system validation contract only, assume integer systolic range 70–250 and diastolic 40–150 with systolic greater than diastolic. Partition missing, nonnumeric, below minimum, in range, above maximum, and invalid systolic/diastolic ordering.</td><td>Test systolic 69/70/71 and 249/250/251 with diastolic fixed at 50. Test diastolic 39/40/41 and 149/150/151 with systolic fixed at 180. Check equal and reversed readings separately.</td></tr><tr><td>Alphanumeric text</td><td>Valid ASCII letters and digits up to ten characters. Invalid punctuation, spaces or other characters; too long; blank if the field is required.</td><td>For required input, test lengths 0/1/2 and 9/10/11. Include all letters, all digits, mixed input and a prohibited character.</td></tr></tbody></table></div><h4>(b) Control-flow graph and basis paths</h4><figure class=\"model-figure\"><a href=\"paper-solution-assets/ucs503/cfg-nested.svg\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" decoding=\"async\" src=\"paper-solution-assets/ucs503/cfg-nested.svg\" alt=\"Block-labeled control-flow graph for the nested example. True and false edges are marked T and F.\"></a><figcaption>Each letter identifies the same basic block used in the path table. Exit is shared by all return or print branches. <a href=\"paper-solution-assets/ucs503/cfg-nested.svg\" target=\"_blank\" rel=\"noopener\">Open full-size diagram</a></figcaption></figure><h4>Cyclomatic complexity by three methods</h4><ol><li><strong>Edges and nodes.</strong> The connected graph has E = 15 and N = 12. E − N + 2 = 15 − 12 + 2 = <strong>5</strong>.</li><li><strong>Decision count.</strong> The graph has 4 binary decision nodes. V(G) = 4 + 1 = <strong>5</strong>.</li><li><strong>Regions.</strong> There are 4 bounded regions plus the exterior region, giving <strong>5</strong>.</li></ol><h4>Basis paths and test inputs</h4><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Path</th><th scope=\"col\">Block sequence</th><th scope=\"col\">Test or feasibility</th></tr></thead><tbody><tr><td>P1</td><td>S → A → J → X</td><td>Structural path. The known initial i=0 makes the first A=false infeasible.</td></tr><tr><td>P2</td><td>S → A → B → H → I → A → J → X</td><td>Odd-i branch, e.g. i=1 during the actual run.</td></tr><tr><td>P3</td><td>S → A → B → C → D → I → A → J → X</td><td>Structural inner-loop bypass. j starts at 0, so the first D=false is infeasible.</td></tr><tr><td>P4</td><td>S → A → B → C → D → E → F → G → D → I → A → J → X</td><td>Inner true branch. F executes for j=0 and j=2.</td></tr><tr><td>P5</td><td>S → A → B → C → D → E → G → D → I → A → J → X</td><td>Inner false branch. F is skipped for j=1.</td></tr></tbody></table></div><p><strong>Feasibility.</strong> These are structural basis paths. The supplied program has no input, and its full execution traverses loops with fixed bounds. After i=0,1,2,3,4, sum is 2, 1, 7, 4, 14 respectively, so the printed value is <code>Sum: 14</code>.</p>"
+    "answer": "<h4>(a) Equivalence classes and boundary values</h4><p>The login and blood-pressure questions provide no exact bounds. State assumptions and adapt these examples to the specified validation rules. Test each varied field with other inputs valid.</p><div class=\"trace-table-wrap\"><table class=\"solution-table\"><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Equivalence classes</th><th scope=\"col\">Boundary cases or representatives</th></tr></thead><tbody><tr><td>Login</td><td>Both credentials present and valid. Missing username, missing password, malformed username, wrong password and unknown account are separate invalid cases.</td><td>For an assumed username length 3–30 and password length 8–64, test 2/3/4 and 29/30/31 for username, then 7/8/9 and 63/64/65 for password. Also exercise blank and unknown credentials.</td></tr><tr><td>Blood pressure</td><td>For an illustrative system validation contract only, assume integer systolic range 70–250 and diastolic 40–150 with systolic greater than diastolic. Partition missing, nonnumeric, below minimum, in range, above maximum, and invalid systolic/diastolic ordering.</td><td>Test systolic 69/70/71 and 249/250/251 with diastolic fixed at 50. Test diastolic 39/40/41 and 149/150/151 with systolic fixed at 180. Check equal and reversed readings separately.</td></tr><tr><td>Alphanumeric text</td><td>Valid ASCII letters and digits up to ten characters. Invalid punctuation, spaces or other characters; too long; blank if the field is required.</td><td>For required input, test lengths 0/1/2 and 9/10/11. Include all letters, all digits, mixed input and a prohibited character.</td></tr></tbody></table></div>" +
+      '<h4>(b) Control-flow graph and basis paths</h4>' + cfgAnswer('nested') +
+      '<h4>Actual execution</h4><p>For even i, only j = 0 and 2 contribute, adding i + (i + 2) = 2i + 2. For odd i, subtract i.</p>' +
+      '<div class="trace-table-wrap"><table class="solution-table"><thead><tr><th scope="col">i</th><th scope="col">Change</th><th scope="col">Running sum</th></tr></thead><tbody><tr><td>0</td><td>+0 + 2</td><td>2</td></tr><tr><td>1</td><td>−1</td><td>1</td></tr><tr><td>2</td><td>+2 + 4</td><td>7</td></tr><tr><td>3</td><td>−3</td><td>4</td></tr><tr><td>4</td><td>+4 + 6</td><td>14</td></tr></tbody></table></div><p>At i = 5, line 5 is false. Line 20 prints <code>Sum: 14</code>.</p>'
   },
   {
     "paper": "ucs503-may24",

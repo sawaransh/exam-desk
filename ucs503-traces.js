@@ -69,7 +69,7 @@
 
   const graphs = new Map();
   function highlight(content, name, nodes, edges) {
-    const url = name === 'dec25' ? 'figures/ucs503/flow.svg' : 'paper-solution-assets/ucs503/cfg-'+name+'.svg';
+    const url = name === 'dec25' ? 'figures/ucs503/flow.svg' : 'paper-solution-assets/ucs503/cfg-'+name+'.svg?v=lines1';
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -104,9 +104,10 @@
     }).catch(()=>graphs.delete(name));
   }
 
-  // Each string lists the outgoing neighbours of one block in the solution SVG.
+  // Node labels match the titles in the corresponding SVG.
   function complexity(name, adjacency, paths, note) {
     const blocks = Object.keys(adjacency);
+    if (name === 'conditions') blocks.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
     const edges = blocks.flatMap(a=>[...adjacency[a]].map(b=>a+'->'+b));
     const decisions = blocks.filter(a=>adjacency[a].length===2);
     const n = blocks.length, e = edges.length, v = e-n+2;
@@ -117,18 +118,29 @@
       steps.push(item);
     }
     frame('Count the blocks',`Count each label once, including entry ${blocks[0]} and exit ${blocks.at(-1)}. N = ${blocks.join(', ')} → ${n} blocks. ${note}`,blocks);
-    let total = 0;
-    const counts = blocks.filter(a=>adjacency[a]).map(a=>{
-      total += adjacency[a].length;
-      return [a,[...adjacency[a]].map(b=>a+' → '+b).join(', '),total];
-    });
-    frame('Count directed edges',`Count outgoing arrows once at their source. Include loop returns. ${blocks.at(-1)} contributes zero. E = ${e}.`,blocks,edges,counts);
-    frame('Method 1 · Edges and nodes',`For one connected control-flow graph, V(G) = E − N + 2 = ${e} − ${n} + 2 = ${v}.`,blocks,edges);
-    decisions.forEach((a,i)=>{
-      const branches = edges.filter(edge=>edge.startsWith(a+'->'));
-      frame('Decision '+(i+1)+' · '+a,`Block ${a} has two exits to ${[...adjacency[a]].join(' and ')}. Decisions counted so far: ${decisions.slice(0,i+1).join(', ')}.`,[a],branches);
-    });
-    frame('Method 2 · Decisions',`Each binary decision adds one independent path. V(G) = ${decisions.length} + 1 = ${v}.`,decisions);
+    function countEdges(method) {
+      let total = 0;
+      const counts = blocks.filter(a=>adjacency[a]).map(a=>{
+        total += adjacency[a].length;
+        return [a,[...adjacency[a]].map(b=>a+' → '+b).join(', '),total];
+      });
+      frame('Count directed edges',`Count outgoing arrows once at their source. Include loop returns. ${blocks.at(-1)} contributes zero. E = ${e}.`,blocks,edges,counts);
+      frame('Method '+method+' · Edges and nodes',`For one connected control-flow graph, V(G) = E − N + 2 = ${e} − ${n} + 2 = ${v}.`,blocks,edges);
+    }
+    function countDecisions(method) {
+      decisions.forEach((a,i)=>{
+        const branches = edges.filter(edge=>edge.startsWith(a+'->'));
+        frame('Decision '+(i+1)+' · '+a,`Block ${a} has two exits to ${[...adjacency[a]].join(' and ')}. Decisions counted so far: ${decisions.slice(0,i+1).join(', ')}.`,[a],branches);
+      });
+      frame('Method '+method+' · Decisions',`Each binary decision adds one independent path. V(G) = ${decisions.length} + 1 = ${v}.`,decisions);
+    }
+    if (name === 'dec25') {
+      countEdges(1);
+      countDecisions(2);
+    } else {
+      countDecisions(1);
+      countEdges(2);
+    }
     frame('Method 3 · Regions',`Count the ${e-n+1} enclosed regions and the one outside the graph. V(G) = ${e-n+1} + 1 = ${v}. Crossing lines without a block do not create decisions.`,blocks,edges);
     const seen = new Set();
     paths.forEach(([path,test],i)=>{
@@ -229,6 +241,62 @@
       'The numbers refer to source lines. Count the nodes drawn, including the structurally present path through line 15.');
   }
 
+  function numberedGraph(name) {
+    const {graph, paths, note} = cfgExamples[name];
+    const run = complexity(name,graph,paths.map(([path,test])=>[path.split(' '),test]),note);
+    if (name === 'triangle') run.name += ' · Whole conditions';
+    if (name === 'conditions') run.name += ' · Short-circuit';
+    return run;
+  }
+
+  // Separate the real execution from the structural basis, which includes infeasible paths.
+  function loopRun(name) {
+    const steps = [];
+    let sum = 0;
+    function visit(title, route, text) {
+      const nodes = route.split(' ');
+      const arrows = nodes.slice(1).map((b,i)=>nodes[i]+'->'+b);
+      const item = step(title,nodes.join(' → ')+'. '+text);
+      item.decorate = content=>highlight(content,name,nodes,arrows);
+      steps.push(item);
+    }
+    if (name === 'module') {
+      visit('Enter module(4)','1 2 3','Set sum = 0 and i = 1. The first outer test succeeds.');
+      for (let i=1;i<=4;i++) {
+        visit('Start i = '+i,'3 4 5',`Set j = ${i}. The first while test must succeed because i ≥ 1.`);
+        for (let j=i;j>0;j--) {
+          const before = sum;
+          sum += j;
+          const stop = sum>10;
+          visit(`i = ${i}, j = ${j}`,stop?'5 6 8 9 11':'5 6 8 5',
+            `Add ${j} to ${before} to get ${sum}. Decrement j to ${j-1}. `+
+            (stop?'14 > 10, so line 9 returns 14 immediately.':`${sum} ≤ 10, so test j again.`));
+          if (stop) return {name:'Run module(4)',steps};
+        }
+        visit('End i = '+i,'5 3',`j = 0, so increment i to ${i+1}. The running sum is ${sum}.`);
+      }
+    } else {
+      visit('Start the outer loop','1 3 4 5','Set sum = 0 and i = 0.');
+      for (let i=0;i<5;i++) {
+        if (i%2) {
+          visit('Odd i = '+i,'5 7 17 5',`Subtract i. The sum becomes ${sum} − ${i} = ${sum-i}. Increment i.`);
+          sum -= i;
+          continue;
+        }
+        visit('Even i = '+i,'5 7 9','Reset j to 0 and enter the inner loop.');
+        for (let j=0;j<3;j++) {
+          visit(`i = ${i}, j = ${j}`,j%2?'9 11 9':'9 11 12 9',j%2
+            ? `Skip line 12. The sum stays at ${sum}. Increment j.`
+            : `Add i + j. The sum becomes ${sum} + (${i} + ${j}) = ${sum+i+j}. Increment j.`);
+          if (j%2===0) sum += i+j;
+        }
+        visit('End i = '+i,'9 5',`j = 3 ends the inner loop. The sum is ${sum}. Increment i.`);
+      }
+      visit('Print the result','5 20 21 22',`i = 5 fails the outer test. Print “Sum: ${sum}” and return 0.`);
+      return {name:'Run the fixed loops',steps};
+    }
+  }
+
   const traces = {
     'dec25-2(a)':()=>[embeddedKey()],
     'dec25-2(b)':()=>[schedule({A:[4],B:[6],C:[5,'A'],D:[7,'AB'],E:[4,'C'],F:[6,'CD'],G:[3,'EF']},'days')],
@@ -250,25 +318,9 @@
       partitions('DiscountRate','Accept 0.0 through 30.0 inclusive. Test in steps of 0.1.',['10.0','-1.0','35.0','“10%”'],['-0.1','0.0','0.1','29.9','30.0','30.1']),
       partitions('PIN','Require exactly four digits.',['5678','12','98765','ab12 or “1 2a”'],['123','1234','12345','12a4'])
     ],
-    'may25-4(a)':()=>[complexity('triangle',{S:'A',A:'PB',B:'QC',C:'RT',P:'X',Q:'X',R:'X',T:'X',X:''},[
-      ['SAPX','(1, 2, 3) fails the triangle inequality.'],
-      ['SABQX','(3, 3, 3) is equilateral.'],
-      ['SABCRX','(3, 3, 4) is isosceles.'],
-      ['SABCTX','(3, 4, 5) is scalene.']
-    ],'Use one block per whole condition, as drawn. Expanding short-circuit operators changes the graph.')],
-    'dec24-6(b)':()=>[complexity('module',{S:'A',A:'BH',B:'C',C:'DG',D:'E',E:'FC',F:'X',G:'A',H:'X',X:''},[
-      ['SAHX','n = 0 skips the loop and returns 0.'],
-      ['SABCGAHX','Structural bypass only. Since j = i ≥ 1, this first C cannot be false.'],
-      ['SABCDECGAHX','n = 1 returns 1. Repeating the loop for n = 2 gives 4 but adds no new edge.'],
-      ['SA'+'BCDECGA'+'BCDECDECGA'+'BCDECDECDECGA'+'BCDEFX','n = 4 gives totals 1, 4, 10 and then 14. E triggers early return.']
-    ],'Use a structural basis here. The worked answer also gives executable loop tests.')],
-    'may24-4':()=>[complexity('nested',{S:'A',A:'BJ',B:'CH',C:'D',D:'EI',E:'FG',F:'G',G:'D',H:'I',I:'A',J:'X',X:''},[
-      ['SAJX','The loop cannot be skipped initially because i = 0.'],
-      ['SABHIAJX','Odd i takes H. At i = 1 the sum falls from 2 to 1.'],
-      ['SABCDIAJX','Bypassing the inner loop is infeasible because j starts at 0.'],
-      ['SABCDEFGDIAJX','Even j takes F and adds i + j.'],
-      ['SABCDEGDIAJX','Odd j skips F. The actual fixed run gives totals 2, 1, 7, 4, 14.']
-    ],'These paths isolate branches. The fixed loop bounds determine the actual run.')],
+    'may25-4(a)':()=>[numberedGraph('triangle'),numberedGraph('conditions')],
+    'dec24-6(b)':()=>[numberedGraph('module'),loopRun('module')],
+    'may24-4':()=>[numberedGraph('nested'),loopRun('nested')]
   };
   for (const [key,factory] of Object.entries(traces)) traceFactories['ucs503-'+key] = factory;
 })();
