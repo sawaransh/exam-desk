@@ -21,11 +21,11 @@
   const preview = document.getElementById('drive-preview');
   const picker = document.getElementById('drive-file');
   const apply = document.getElementById('drive-apply');
-  const credentialKey = 'exam-desk.drive.session.v1';
-  const connectionKey = 'exam-desk.drive.connection.v1';
-  const sentKey = 'exam-desk.drive.sent.v1';
-  const sentAtKey = 'exam-desk.drive.sent-at.v1';
-  const deviceKey = 'exam-desk.drive.device.v1';
+  const credentialKey = studyProfile.prefix+'exam-desk.drive.session.v1';
+  const connectionKey = studyProfile.prefix+'exam-desk.drive.connection.v1';
+  const sentKey = studyProfile.prefix+'exam-desk.drive.sent.v1';
+  const sentAtKey = studyProfile.prefix+'exam-desk.drive.sent-at.v1';
+  const deviceKey = studyProfile.prefix+'exam-desk.drive.device.v1';
   const api = 'https://www.googleapis.com/drive/v3';
   const uploadApi = 'https://www.googleapis.com/upload/drive/v3/files';
   const scope = 'https://www.googleapis.com/auth/drive.appdata';

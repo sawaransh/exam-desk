@@ -8,7 +8,7 @@
       if (e.key==='Escape') {menu.open=false; menu.querySelector('summary').focus();}
     });
   }
-  const key = 'exam-desk.resume.v1';
+  const key = studyProfile.prefix+'exam-desk.resume.v1';
   function remember(data) {
     try { localStorage.setItem(key,JSON.stringify(data)); } catch {}
   }

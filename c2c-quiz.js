@@ -1,5 +1,5 @@
 const quizById = new Map(c2cQuizBank.map(question => [question.id, question]));
-const quizKey = 'exam-desk:c2c-formula-quiz:v2';
+const quizKey = studyProfile.prefix+'exam-desk:c2c-formula-quiz:v2';
 const quiz = Object.fromEntries(
   [...document.querySelectorAll('[id^="quiz-"]')].map(element => [element.id.slice(5), element])
 );
@@ -46,8 +46,13 @@ function readQuiz() {
 }
 
 let currentQuiz = readQuiz();
+window.addEventListener('storage',event=>{
+  if (event.key!==quizKey || !quiz.round.hidden) return;
+  currentQuiz=readQuiz();
+  if (!quiz.setup.hidden) showQuizSetup(false);
+});
 function saveQuiz() {
-  try { localStorage.setItem(quizKey, JSON.stringify(currentQuiz)); } catch { /* The quiz still works for this page visit. */ }
+  try { localStorage.setItem(quizKey, JSON.stringify(currentQuiz)); studyProgress.changed(); } catch { /* The quiz still works for this page visit. */ }
 }
 function setQuizView(view) {
   for (const panel of ['setup', 'round', 'review']) quiz[panel].hidden = panel !== view;

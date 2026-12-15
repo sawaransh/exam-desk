@@ -1,0 +1,37 @@
+.top .account-trigger {gap:6px;font-size:.81rem;flex-direction:row}
+.top .account-trigger[data-state=local] {background:var(--primary-container);color:var(--primary)}
+.account-trigger svg {flex:none}
+.account-dialog {width:min(425px,94vw);max-height:90dvh;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:0;box-shadow:0 22px 80px #050b2440;overflow:auto}
+.account-top,.account-actions,.account-links {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.account-top {padding:14px 18px 12px;border-bottom:1px solid var(--border)}
+.account-top h2 {margin:0;font-size:1.17rem;letter-spacing:-.03em}
+.account-top button {font-size:1.4rem;width:36px;min-height:36px;padding:0}
+.account-body {padding:18px 20px;font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
+.account-body :is(strong,p):empty {display:none}
+.account-body p {margin:0 0 16px}
+.account-body small {display:block;color:var(--muted);margin-top:14px;line-height:1.5;font-size:.81rem}
+#account-status {color:var(--muted);margin-top:5px;font-size:.87rem}
+#account-signin {width:100%;min-height:44px;gap:10px;font-size:.92rem;background:white;color:#202124;border-color:#999}
+#account-signin:hover {background:#f1f5ff}
+#account-copy {display:flex;align-items:flex-start;gap:10px;background:var(--surface-low);padding:12px;font-size:.84rem;border-radius:12px;margin-bottom:15px;cursor:pointer}
+#account-copy input {flex:none;width:18px;height:18px;min-height:0;accent-color:var(--primary);margin:2px 0}
+.account-links {font-size:.83rem;margin-top:18px;border-top:1px solid var(--border);padding-top:14px}
+.account-actions button {flex:1}
+@media(max-width:1130px) {
+ .top:not(.home-top) .account-trigger span {display:none}
+ .top:not(.home-top) .account-trigger {min-width:38px;padding:0}
+}
+@media(max-width:540px) {
+ .top .account-trigger span {display:none}
+ .top .account-trigger {min-width:38px;padding:0}
+}
+.account-trigger {position:relative}
+.account-trigger:not([data-state=local])::after {position:absolute;content:"";width:7px;height:7px;bottom:4px;right:4px;border-radius:50%;background:currentColor;display:none}
+@media(max-width:1130px) {
+ .top:not(.home-top) .account-trigger:not([data-state=local])::after {display:block}
+}
+@media(max-width:540px) {
+ .account-trigger:not([data-state=local])::after {display:block}
+}
+.top .account-trigger[data-state=synced]::after {background:#149968}
+.top .account-trigger:is([data-state=offline],[data-state=retry],[data-state=blocked])::after {background:#d87921}

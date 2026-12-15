@@ -1,8 +1,25 @@
+// Resolve once per page so a switch in another tab cannot redirect pending writes.
+const studyProfile = (() => {
+  const key='exam-desk.active-profile.v1';
+  function read() {
+    try {
+      const id=localStorage.getItem(key);
+      return /^[a-zA-Z0-9_-]{1,128}$/.test(id || '') ? id : '';
+    } catch { return ''; }
+  }
+  const uid=read();
+  const prefix=uid?'exam-desk.user.'+uid+'.':'';
+  const check=()=>{if(read()!==uid) location.reload();};
+  window.addEventListener('storage',event=>{if(!event.key || event.key===key) check();});
+  window.addEventListener('pageshow',check);
+  return {uid,prefix,key,read};
+})();
+
 const studyBackup = (() => {
-  const cookie = 'cced_progress_v1';
+  const cookie = studyProfile.prefix+'cced_progress_v1';
   const backupLifetimeSeconds = 31536000;
-  const offlineKey = 'cognitive-exam-desk.backup.v1';
-  const database = 'cognitive-exam-desk.backup';
+  const offlineKey = studyProfile.prefix+'cognitive-exam-desk.backup.v1';
+  const database = studyProfile.prefix+'cognitive-exam-desk.backup';
   const storeName = 'local';
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
@@ -118,7 +135,7 @@ const studyBackup = (() => {
   };
 })();
 
-const studyDataKeys = {
+const guestDataKeys = {
   saved: 'cognitive-exam-desk.saved.v1',
   done: 'cognitive-exam-desk.done.v1',
   remarks: 'cognitive-exam-desk.remarks.v1',
@@ -132,6 +149,8 @@ const studyDataKeys = {
   ermSaved: 'cognitive-exam-desk.erm-saved.v1',
   ermDone: 'cognitive-exam-desk.erm-done.v1'
 };
+
+const studyDataKeys = Object.fromEntries(Object.entries(guestDataKeys).map(([field,key])=>[field,studyProfile.prefix+key]));
 
 const studyProgress = (() => {
   const fields = Object.entries(studyDataKeys);

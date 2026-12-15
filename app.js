@@ -389,7 +389,7 @@ function chooseQuestion(question) {
   const at = viewer.sequence.indexOf(question);
   if (question) {
     try {
-      localStorage.setItem('exam-desk.resume.v1',JSON.stringify({
+      localStorage.setItem(studyProfile.prefix+'exam-desk.resume.v1',JSON.stringify({
         page:courseRoutes[course].papers, question:question.id,
         label:question.paper.code+' · '+questionLabel(question), title:question.subtopic, detail:question.paper.name
       }));

@@ -27,3 +27,11 @@ The theme follows the device preference until changed with the header toggle. Th
 ## Question-to-slide links
 
 Worked questions link directly to the relevant slide in the lecture viewer. The hand-checked mapping is in `lecture-links.js` and uses the viewer's one-based slide numbers. Opening a link in a new tab keeps the original question open.
+
+## Study accounts
+
+The public site uses Firebase Authentication (Google) and the default Firestore database in exam-desk-sync on Spark. The frontend uses pinned Google-hosted modules, loaded on demand. Keep privileged credentials out of the site. The public app configuration in firebase-account.js is a client identifier. Rules are managed separately in the Firebase console. Publishing GitHub Pages does not change Firestore permissions. Keep the console rules in sync with firestore.rules.
+
+Guests keep the original browser keys. A signed-in profile has separate storage keys, local snapshots and optional Drive backup settings. A user can explicitly merge guest progress at sign-in. Cloud sync uses one document per Firebase UID, a cached confirmed snapshot, and a transaction that applies only local differences. Local edits are batched and retried after reconnecting. Account sync covers flags, remarks, ERM drafts and the C2C quiz. A quiz round is one item. The latest synced edit wins within a note or a quiz round. Slide position, last page, and UI preferences stay on the device.
+
+Run `node scripts/check-sync.mjs` with Node 22+ to check the merge logic. For browser tests, use the Firebase Auth and Firestore emulators with the same access rules, including a denied cross-account read. Do not enable test mode on the live database.

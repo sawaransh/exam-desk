@@ -3,7 +3,7 @@ const subject = document.body.dataset.subject;
 const isErm = subject === 'erm';
 const isCao = subject === 'cao';
 const lectureName = subject ? subject + '-lectures' : 'lectures';
-const key = 'cognitive-exam-desk.' + lectureName + '.v1';
+const key = studyProfile.prefix+'cognitive-exam-desk.' + lectureName + '.v1';
 const lecturePage = lectureName + '.html';
 const deckLabel = deck => deck.section || (isErm || isCao ? 'Unit ' : 'Lecture ') + deck.number;
 const pageLabel = deck => (deck.section || deck.pageMode) ? 'Page' : 'Slide';

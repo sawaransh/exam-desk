@@ -84,7 +84,19 @@
   for (const editor of editors) {
     const {form,id,input,status} = editor;
     input.addEventListener('input',()=>{
-      status.textContent = input.value === editor.saved ? '' : 'Unsaved changes.';
+      if (studyProfile.uid) {
+        try {
+          const answers=readAnswers();
+          answers[id]=input.value;
+          localStorage.setItem(key,JSON.stringify(answers));
+          editor.saved=input.value;
+          studyProgress.changed();
+          status.textContent='Draft saved on this device.';
+        } catch {
+          studyProgress.changed(false);
+          status.textContent='Could not save this draft. Keep a copy before leaving.';
+        }
+      } else status.textContent = input.value === editor.saved ? '' : 'Unsaved changes.';
     });
     form.addEventListener('submit',async event=>{
       event.preventDefault();

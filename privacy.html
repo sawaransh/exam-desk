@@ -6,13 +6,15 @@
 <title>Privacy · Exam Desk</title>
 <script src="theme.js?v=charcoal"></script>
 <link rel="stylesheet" href="style.css?v=ucs510-search">
-<script defer src="study-backup.js?v=ucs503-diagrams"></script>
+<script defer src="study-backup.js?v=accounts1"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js?v=ucs503-diagrams"></script>
+<script defer src="drive-sync.js?v=accounts1"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="finder.js?v=ucs503-papers"></script>
 <link rel="stylesheet" href="desk.css?v=1">
-<script defer src="desk.js?v=1"></script>
+<script defer src="desk.js?v=accounts1"></script>
+<link rel="stylesheet" href="account.css?v=1">
+<script defer src="account.js?v=1"></script>
 </head>
 <body>
 <header class="top home-top"><div class="top-inner">
@@ -31,9 +33,12 @@
   <section class="panel erm-question">
     <h2>What Exam Desk stores</h2>
     <p>Exam Desk keeps saved questions, completion checks, remarks, diagram stars, and ERM answer drafts in your browser. The home page remembers the last question or lecture slide you opened on this device. That shortcut and your compact view preference stay on the device. You can use the site without connecting a Google account.</p>
+    <h2>Optional Google sign-in</h2>
+    <p>Signing in uses Google and Firebase Authentication. Your Google account ID, name and email identify your account. Exam Desk stores your study progress, including saved questions, completion checks, remarks, diagram stars, ERM drafts and formula quiz progress, in a private Cloud Firestore document in Delhi, India. The Firebase project belongs to the thapar.edu organization. Access rules restrict users to their own records. Authorized project administrators can access stored records. Keep sensitive information out of notes.</p>
+    <p>Your session stays signed in on this browser until you sign out or Google requires authentication again. Guest progress stays separate unless you choose to copy it. Changes save locally and sync when connected. Different items merge. For two edits to the same note, the last change synced wins. Signing out returns you to guest mode. Your account progress stays in the cloud and a separate local cache may remain on the device. Clear site data on a shared device after syncing. Contact support to request removal of cloud data.</p>
     <h2>Google Drive backup</h2>
     <p>If you connect Drive, Exam Desk requests permission to read and write its own application data in your Google Drive. It uses this access to save, list, preview, and restore your study progress. The app does not request general access to your Drive documents. Course assets and PDFs are served by GitHub Pages.</p>
-    <p>Study backups are stored in the connected account’s app-data area. Exam Desk does not operate a separate database for this data or use Google data for advertising or profiling. The browser keeps a short-lived authorization token in the tab’s session storage and remembers your backup preference across sessions. Google processes Drive authorization and storage.</p>
+    <p>Study backups are stored in the connected account’s app-data area. Drive backups are optional and separate from account sync. Exam Desk does not use Google data for advertising or profiling. The browser keeps a short-lived authorization token in the tab’s session storage and remembers your backup preference across sessions. Google processes Drive authorization and storage.</p>
     <h2>Control and retention</h2>
     <p>Disconnect Drive in Exam Desk to turn off new backups for this browser profile. You can revoke the app’s permissions from your Google Account and remove its stored app data from Google Drive settings. You can clear Exam Desk’s local progress using your browser’s site-data settings.</p>
     <h2>Contact</h2>
