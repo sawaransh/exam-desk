@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="605" viewBox="0 0 1200 605" role="img" aria-label="Activity-on-arc network" font-family="Arial,Helvetica,sans-serif"><title>Activity-on-arc network</title>
+<rect x="0" y="0" width="1200" height="605" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="9" height="88" rx="0" fill="#354fc2" stroke="none" stroke-width="2"/>
+<text x="32" y="56.5" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#172a46" font-weight="700" text-anchor="start">Activity-on-arc network</text>
+<text x="1170" y="49.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="end">Q2(b)   /   PROJECT SCHEDULING</text>
+<path d="M30 78H1170" stroke="#d5deee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M89.6901 282.595 L209.283 189.031" stroke="#354fc2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M212.888 193.639 L219.522 181.021 L205.679 184.424 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<rect x="86.0" y="183" width="88" height="32" rx="8" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="130" y="206.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">A · 4</text>
+<path d="M89.6901 313.405 L209.283 406.969" stroke="#00766d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M205.679 411.576 L219.522 414.979 L212.888 402.361 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<rect x="82.0" y="387" width="88" height="32" rx="8" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="126" y="410.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">B · 6</text>
+<path d="M265 165 L531 165" stroke="#354fc2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M531 170.85 L544 165 L531 159.15 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<rect x="361.0" y="115" width="88" height="32" rx="8" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="405" y="138.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">C · 5</text>
+<path d="M420 343 L661 343" stroke="#00766d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M661 348.85 L674 343 L661 337.15 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<rect x="504.0" y="365" width="88" height="32" rx="8" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="548" y="388.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">D · 7</text>
+<path d="M595 165 L938 165" stroke="#354fc2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M938 170.85 L951 165 L938 159.15 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<rect x="730.0" y="115" width="88" height="32" rx="8" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="774" y="138.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">E · 4</text>
+<path d="M725 343 L861 343" stroke="#00766d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M861 348.85 L874 343 L861 337.15 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<rect x="756.0" y="365" width="88" height="32" rx="8" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="800" y="388.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">F · 6</text>
+<path d="M1002 165 L1091 165" stroke="#00766d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1091 170.85 L1104 165 L1091 159.15 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<rect x="1011.0" y="115" width="88" height="32" rx="8" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="1055" y="138.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">G · 3</text>
+<path d="M256.418 183.854 L369.389 313.588" stroke="#566880" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M364.977 317.43 L377.926 323.392 L373.8 309.746 Z" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#566880" stroke-dasharray="none"/>
+<rect x="285.0" y="253" width="30" height="32" rx="8" fill="#eff2f8" stroke="none" stroke-width="2"/>
+<text x="300" y="275.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="700" text-anchor="middle">0</text>
+<path d="M261.741 418.657 L361.085 362.255" stroke="#566880" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M363.973 367.342 L372.39 355.837 L358.197 357.168 Z" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#566880" stroke-dasharray="none"/>
+<rect x="311.0" y="398" width="30" height="32" rx="8" fill="#eff2f8" stroke="none" stroke-width="2"/>
+<text x="326" y="420.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="700" text-anchor="middle">0</text>
+<path d="M584.745 185.189 L676.998 311.505" stroke="#566880" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M672.274 314.956 L684.665 322.004 L681.722 308.055 Z" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#566880" stroke-dasharray="none"/>
+<rect x="605.0" y="263" width="30" height="32" rx="8" fill="#eff2f8" stroke="none" stroke-width="2"/>
+<text x="620" y="285.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="700" text-anchor="middle">0</text>
+<path d="M909.926 320.055 L961.516 200.794" stroke="#566880" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 8"/>
+<path d="M966.885 203.117 L966.677 188.863 L956.147 198.472 Z" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#566880" stroke-dasharray="none"/>
+<rect x="902.0" y="226" width="30" height="32" rx="8" fill="#eff2f8" stroke="none" stroke-width="2"/>
+<text x="917" y="248.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="700" text-anchor="middle">0</text>
+<ellipse cx="70" cy="298" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="70" y="305.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<ellipse cx="240" cy="165" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="240" y="172.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">2</text>
+<ellipse cx="240" cy="431" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="240" y="438.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">3</text>
+<ellipse cx="395" cy="343" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="395" y="350.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">4</text>
+<ellipse cx="570" cy="165" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="570" y="172.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">5</text>
+<ellipse cx="700" cy="343" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="700" y="350.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">6</text>
+<ellipse cx="900" cy="343" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="900" y="350.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">7</text>
+<ellipse cx="977" cy="165" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="977" y="172.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">8</text>
+<ellipse cx="1130" cy="165" rx="24" ry="24" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<text x="1130" y="172.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">9</text>
+<text x="70" y="352.1" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566880" font-weight="500" text-anchor="middle">Start</text>
+<text x="1130" y="221.1" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566880" font-weight="500" text-anchor="middle">Finish</text>
+<path d="M50 492 L93 492" stroke="#00766d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M93 497.4 L105 492 L93 486.6 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="121" y="498.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="start">Critical activity</text>
+<path d="M343 492 L386 492" stroke="#354fc2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M386 497.4 L398 492 L386 486.6 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="414" y="498.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="start">Other activity</text>
+<path d="M640 492 L683 492" stroke="#566880" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 6"/>
+<path d="M683 497.4 L695 492 L683 486.6 Z" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#566880" stroke-dasharray="none"/>
+<text x="711" y="498.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="start">Dummy · 0 days</text>
+<text x="1145" y="498.1" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566880" font-weight="500" text-anchor="end">Durations in days</text>
+<rect x="25" y="526" width="1150" height="52" rx="11" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="600.0" y="558.8" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#354fc2" font-weight="700" text-anchor="middle">Critical path     B → D → F → G         •         6 + 7 + 6 + 3 = 22 days</text>
+</svg>

@@ -77,12 +77,13 @@
     const card = template.content.firstElementChild.cloneNode(true);
     const source = `${lecturePage}?deck=${diagram.deck}&slide=${diagram.slide}`;
     const preview = card.querySelector('.diagram-preview');
-    preview.href = source;
-    preview.setAttribute('aria-label',`Preview ${diagram.title} on its original slide (new tab)`);
+    const drawing = diagram.lecture.figures?.[diagram.slide]?.diagram;
+    preview.href = drawing || source;
+    preview.setAttribute('aria-label',drawing ? `Open full-size diagram for ${diagram.title} (new tab)` : `Preview ${diagram.title} on its original slide (new tab)`);
     const image = card.querySelector('img');
     const asset = `${diagram.deck}/${diagram.slide}.webp`;
     if (!showStar) image.loading = 'eager';
-    image.src = showStar ? `slide-previews/screen/${asset}` : `lectures/${asset}`;
+    image.src = drawing || (showStar ? `slide-previews/screen/${asset}` : `lectures/${asset}`);
     card.querySelector('.diagram-type').textContent = diagram.type;
     card.querySelector('.diagram-source').textContent = slideLabel(diagram);
     card.querySelector('h2').textContent = diagram.title;

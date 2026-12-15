@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="816" viewBox="0 0 1120 816" role="img" aria-label="String logic" font-family="Arial,Helvetica,sans-serif"><title>String logic</title>
+<rect x="0" y="0" width="1120" height="816" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="9" height="88" rx="0" fill="#354fc2" stroke="none" stroke-width="2"/>
+<text x="32" y="56.5" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#172a46" font-weight="700" text-anchor="start">String logic</text>
+<text x="1090" y="49.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="end">Q5(b)   /   CONTROL-FLOW GRAPH</text>
+<path d="M30 78H1090" stroke="#d5deee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<g class="edge"><title>1-&gt;2</title>
+<path d="M111 150 L191 150" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M191 155.4 L203 150 L191 144.6 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<text x="236" y="107.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="700" text-anchor="middle">P1</text>
+<text x="416" y="107.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="700" text-anchor="middle">P2</text>
+<text x="596" y="107.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="700" text-anchor="middle">P3</text>
+<text x="776" y="107.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="700" text-anchor="middle">P4</text>
+<text x="956" y="107.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="700" text-anchor="middle">P5</text>
+<g class="edge"><title>2-&gt;3</title>
+<path d="M221.132 177.202 L119.704 362.778" stroke="#00766d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M114.966 360.188 L113.949 373.308 L124.443 365.368 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="148.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="700" text-anchor="middle">T</text>
+</g>
+<g class="edge"><title>2-&gt;5</title>
+<path d="M267 150 L371 150" stroke="#354fc2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M371 155.4 L383 150 L371 144.6 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="326.0" y="139.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g class="edge"><title>5-&gt;6</title>
+<path d="M400.631 176.922 L294.335 363.13" stroke="#00766d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M289.645 360.453 L288.386 373.552 L299.024 365.807 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="325.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="700" text-anchor="middle">T</text>
+</g>
+<g class="edge"><title>5-&gt;8</title>
+<path d="M447 150 L551 150" stroke="#354fc2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M551 155.4 L563 150 L551 144.6 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="506.0" y="139.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g class="edge"><title>8-&gt;9</title>
+<path d="M580.146 176.639 L468.945 363.486" stroke="#00766d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M464.305 360.724 L462.808 373.798 L473.586 366.248 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="502.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="700" text-anchor="middle">T</text>
+</g>
+<g class="edge"><title>8-&gt;11</title>
+<path d="M627 150 L731 150" stroke="#354fc2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M731 155.4 L743 150 L731 144.6 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="686.0" y="139.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g class="edge"><title>11-&gt;12</title>
+<path d="M759.676 176.354 L643.537 363.845" stroke="#00766d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M638.946 361.002 L637.218 374.047 L648.128 366.689 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="679.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="700" text-anchor="middle">T</text>
+</g>
+<g class="edge"><title>11-&gt;14</title>
+<path d="M807 150 L911 150" stroke="#354fc2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M911 155.4 L923 150 L911 144.6 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="866.0" y="139.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g class="edge"><title>14-&gt;15</title>
+<path d="M939.221 176.066 L818.11 364.207" stroke="#00766d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M813.569 361.284 L811.614 374.297 L822.65 367.13 Z" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#00766d" stroke-dasharray="none"/>
+<text x="856.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="700" text-anchor="middle">T</text>
+</g>
+<g class="edge"><title>14-&gt;17</title>
+<path d="M957.879 180.943 L968.636 358.072" stroke="#354fc2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M963.246 358.399 L969.363 370.05 L974.026 357.744 Z" stroke="#354fc2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#354fc2" stroke-dasharray="none"/>
+<text x="983.5" y="263.3" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g class="edge"><title>3-&gt;18</title>
+<path d="M121.9 410.719 L490.396 652.599" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M487.433 657.113 L500.428 659.184 L493.36 648.085 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="edge"><title>6-&gt;18</title>
+<path d="M291.676 415.626 L496.986 644.944" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M492.963 648.546 L504.99 653.884 L501.009 641.342 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="edge"><title>9-&gt;18</title>
+<path d="M455.452 421.153 L512.934 636.321" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M507.717 637.715 L516.031 647.915 L518.151 634.928 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="edge"><title>12-&gt;18</title>
+<path d="M614.511 420.515 L536.243 637.317" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M531.164 635.484 L532.168 648.604 L541.322 639.151 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="edge"><title>15-&gt;18</title>
+<path d="M779.419 414.774 L550.427 646.273" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M546.588 642.476 L541.988 654.804 L554.266 650.071 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="edge"><title>17-&gt;18</title>
+<path d="M949.736 410.147 L556.171 653.49" stroke="#425674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M553.332 648.897 L545.965 659.801 L559.011 658.083 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+</g>
+<g class="node"><title>1</title>
+<ellipse cx="86" cy="150" rx="25" ry="25" fill="#f4eeff" stroke="#7041aa" stroke-width="2.5"/>
+<text x="86" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+</g>
+<g class="node"><title>18</title>
+<ellipse cx="523" cy="674" rx="25" ry="25" fill="#f4eeff" stroke="#7041aa" stroke-width="2.5"/>
+<text x="523" y="681.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">18</text>
+</g>
+<g class="node"><title>2</title>
+<ellipse cx="236" cy="150" rx="31" ry="31" fill="#edf2ff" stroke="#354fc2" stroke-width="2.5"/>
+<ellipse cx="236" cy="150" rx="25" ry="25" fill="#edf2ff" stroke="#354fc2" stroke-width="1.5"/>
+<text x="236" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">2</text>
+</g>
+<g class="node"><title>5</title>
+<ellipse cx="416" cy="150" rx="31" ry="31" fill="#edf2ff" stroke="#354fc2" stroke-width="2.5"/>
+<ellipse cx="416" cy="150" rx="25" ry="25" fill="#edf2ff" stroke="#354fc2" stroke-width="1.5"/>
+<text x="416" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">5</text>
+</g>
+<g class="node"><title>8</title>
+<ellipse cx="596" cy="150" rx="31" ry="31" fill="#edf2ff" stroke="#354fc2" stroke-width="2.5"/>
+<ellipse cx="596" cy="150" rx="25" ry="25" fill="#edf2ff" stroke="#354fc2" stroke-width="1.5"/>
+<text x="596" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">8</text>
+</g>
+<g class="node"><title>11</title>
+<ellipse cx="776" cy="150" rx="31" ry="31" fill="#edf2ff" stroke="#354fc2" stroke-width="2.5"/>
+<ellipse cx="776" cy="150" rx="25" ry="25" fill="#edf2ff" stroke="#354fc2" stroke-width="1.5"/>
+<text x="776" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">11</text>
+</g>
+<g class="node"><title>14</title>
+<ellipse cx="956" cy="150" rx="31" ry="31" fill="#edf2ff" stroke="#354fc2" stroke-width="2.5"/>
+<ellipse cx="956" cy="150" rx="25" ry="25" fill="#edf2ff" stroke="#354fc2" stroke-width="1.5"/>
+<text x="956" y="157.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">14</text>
+</g>
+<g class="node"><title>3</title>
+<ellipse cx="101" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="101" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">3</text>
+</g>
+<g class="node"><title>6</title>
+<ellipse cx="275" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="275" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">6</text>
+</g>
+<g class="node"><title>9</title>
+<ellipse cx="449" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="449" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">9</text>
+</g>
+<g class="node"><title>12</title>
+<ellipse cx="623" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="623" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">12</text>
+</g>
+<g class="node"><title>15</title>
+<ellipse cx="797" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="797" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">15</text>
+</g>
+<g class="node"><title>17</title>
+<ellipse cx="971" cy="397" rx="25" ry="25" fill="#e0f6f0" stroke="#00766d" stroke-width="2.5"/>
+<text x="971" y="404.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#172a46" font-weight="700" text-anchor="middle">17</text>
+</g>
+<text x="274" y="474.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R1</text>
+<text x="403" y="474.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R2</text>
+<text x="532" y="474.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R3</text>
+<text x="661" y="474.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R4</text>
+<text x="790" y="474.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R5</text>
+<text x="122" y="622.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="600" text-anchor="middle">R6 · Exterior</text>
+<text x="784" y="649.8" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#172a46" font-weight="600" text-anchor="start">T  True      F  False</text>
+<text x="784" y="684.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#566880" font-weight="500" text-anchor="start">Double circle = decision</text>
+<rect x="25" y="731" width="1070" height="52" rx="11" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="560.0" y="763.8" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#354fc2" font-weight="700" text-anchor="middle">5 decisions + 1     =     17 edges − 13 nodes + 2     =     5 enclosed regions + 1     =     6</text>
+</svg>

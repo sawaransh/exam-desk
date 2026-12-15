@@ -69,7 +69,7 @@
 
   const graphs = new Map();
   function highlight(content, name, nodes, edges) {
-    const url = 'paper-solution-assets/ucs503/cfg-'+name+'.svg';
+    const url = name === 'dec25' ? 'figures/ucs503/flow.svg' : 'paper-solution-assets/ucs503/cfg-'+name+'.svg';
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -142,7 +142,7 @@
   }
 
   function walkRules() {
-    const steps = [step('Rule 1 · Rain or storm','The first column says No Go. The remaining conditions are blank because they cannot change this result.')];
+    const steps = [step('Rule 1 · Rain or storm','The first row says No go. Dashes mark conditions that cannot change this result.')];
     for (const sky of ['Sunny','Cloudy']) {
       for (const time of ['Morning','Not morning']) {
         for (const day of ['Weekday','Weekend']) {
@@ -150,7 +150,7 @@
             const action = busy ? 'No Go' : 'Go for walk';
             const rule = steps.length + 1;
             steps.push(step('Rule '+rule+' · '+sky+' · '+time+' · '+day+' · '+(busy?'Busy':'Idle'),
-              'Read column '+rule+' from top to bottom. The tick is in the “'+action+'” row.',
+              'Read rule '+rule+' across the table. The decision is “'+action+'”.',
               ['Condition','Value','Table entry'],[
                 ['Rainy or stormy','No','N'],['Sunny',sky,sky==='Sunny'?'Y':'N'],
                 ['Morning',time,time==='Morning'?'Y':'N'],['Weekday',day,day==='Weekday'?'Y':'N (WE)'],

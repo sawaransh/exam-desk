@@ -372,15 +372,15 @@ const diagramCatalog = [
     "deck": "ucs503-l13",
     "slide": 2,
     "type": "UML",
-    "title": "MedOnline medicine delivery use case sketch",
-    "context": "Read the actors and use cases in the handwritten solution."
+    "title": "MedOnline medicine delivery use case diagram",
+    "context": "Trace the customer’s actions, from browsing medicines to tracking an order."
   },
   {
     "id": "ucs503-l13-s3",
     "deck": "ucs503-l13",
     "slide": 3,
     "type": "UML",
-    "title": "Warehouse inventory audit activity sketch",
+    "title": "Warehouse inventory audit swimlane diagram",
     "context": "Follow the handoffs among the inventory clerk, purchase manager and supplier."
   },
   {

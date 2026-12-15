@@ -73,6 +73,10 @@ const lectureCatalog = [
   },
   {
     "id": "ucs503-l13",
+    "figures": {
+      "2": {"diagram": "figures/ucs503/medicine.svg"},
+      "3": {"diagram": "figures/ucs503/inventory.svg", "slide": "figures/ucs503/inventory-case.svg"}
+    },
     "number": "13",
     "title": "Case Studies: Use Case and Activity Diagrams",
     "filename": "L13 Case Studies- Use case Diagram and Activity diagram.pdf",

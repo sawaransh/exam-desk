@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1190" viewBox="0 0 1200 1190" role="img" aria-label="Inventory and purchasing" font-family="Arial,Helvetica,sans-serif"><title>Inventory and purchasing</title>
+<rect x="0" y="0" width="1200" height="1190" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="9" height="88" rx="0" fill="#354fc2" stroke="none" stroke-width="2"/>
+<text x="32" y="56.5" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#172a46" font-weight="700" text-anchor="start">Inventory and purchasing</text>
+<text x="1170" y="49.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="end">LECTURE 13   /   SWIMLANES</text>
+<path d="M30 78H1170" stroke="#d5deee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="25" y="98" width="380" height="1062" rx="0" fill="#fbfcff" stroke="#d5deee" stroke-width="1"/>
+<rect x="26" y="99" width="378" height="60" rx="0" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="215.0" y="136.5" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#354fc2" font-weight="700" text-anchor="middle">Inventory clerk</text>
+<rect x="405" y="98" width="430" height="1062" rx="0" fill="#fbfcff" stroke="#d5deee" stroke-width="1"/>
+<rect x="406" y="99" width="428" height="60" rx="0" fill="#f4eeff" stroke="none" stroke-width="2"/>
+<text x="620.0" y="136.5" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#7041aa" font-weight="700" text-anchor="middle">Purchase manager</text>
+<rect x="835" y="98" width="340" height="1062" rx="0" fill="#fbfcff" stroke="#d5deee" stroke-width="1"/>
+<rect x="836" y="99" width="338" height="60" rx="0" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="1005.0" y="136.5" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#00766d" font-weight="700" text-anchor="middle">Supplier</text>
+<ellipse cx="230" cy="191" rx="11" ry="11" fill="#172a46" stroke="#172a46" stroke-width="2.5"/>
+<path d="M230 202 L230 220" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 220 L230 232 L235.4 220 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="105.5" y="233.0" width="249" height="56" rx="15" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="230" y="268.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">Set reorder level</text>
+<path d="M230 290 L230 310" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 310 L230 322 L235.4 310 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<path d="M230 324l140 60 -140 60 -140 -60Z" stroke="#354fc2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#edf2ff" stroke-dasharray="none"/>
+<text x="230" y="378.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="700" text-anchor="middle">Check</text>
+<text x="230" y="402.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="700" text-anchor="middle">inventory level</text>
+<path d="M230 445 L230 498" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 498 L230 510 L235.4 498 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<text x="241" y="481.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="600" text-anchor="start">Below reorder level</text>
+<rect x="105.5" y="511.0" width="249" height="58" rx="15" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="230" y="547.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">Request order</text>
+<path d="M355 540 L419 540 L419 242 L481 242" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M481 247.4 L493 242 L481 236.6 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="495.0" y="210.0" width="250" height="64" rx="15" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="620" y="249.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">Purchase orders</text>
+<path d="M620 275 L620 322" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M614.6 322 L620 334 L625.4 322 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="453" y="335" width="331" height="8" rx="3" fill="#172a46" stroke="none" stroke-width="2"/>
+<path d="M518 343 L518 389" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M512.6 389 L518 401 L523.4 389 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="434.0" y="402.0" width="168" height="80" rx="15" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="518" y="436.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">Place</text>
+<text x="518" y="462.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">order</text>
+<path d="M518 483 L518 530" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M512.6 530 L518 542 L523.4 530 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<path d="M720 343 L720 389" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M714.6 389 L720 401 L725.4 389 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="636.0" y="402.0" width="168" height="80" rx="15" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="720" y="436.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">Select</text>
+<text x="720" y="462.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">supplier</text>
+<path d="M720 483 L720 530" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M714.6 530 L720 542 L725.4 530 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="453" y="542" width="331" height="8" rx="3" fill="#172a46" stroke="none" stroke-width="2"/>
+<path d="M620 550 L620 598" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M614.6 598 L620 610 L625.4 598 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="505.0" y="611.0" width="230" height="64" rx="15" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="620" y="650.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#7041aa" font-weight="700" text-anchor="middle">Send order</text>
+<path d="M736 643 L852 643 L852 242 L876 242" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M876 247.4 L888 242 L876 236.6 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="890.0" y="210.0" width="250" height="64" rx="15" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="1015" y="249.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">Receive order</text>
+<path d="M1015 275 L1015 371" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1009.6 371 L1015 383 L1020.4 371 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="890.0" y="385.0" width="250" height="64" rx="15" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="1015" y="424.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">Fulfil order</text>
+<path d="M1015 450 L1015 546" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1009.6 546 L1015 558 L1020.4 546 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="890.0" y="560.0" width="250" height="64" rx="15" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="1015" y="599.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">Issue invoice</text>
+<path d="M1015 625 L1015 721" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M1009.6 721 L1015 733 L1020.4 721 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="890.0" y="735.0" width="250" height="64" rx="15" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="1015" y="774.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">Transport goods</text>
+<path d="M889 767 L369 767" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M369 761.6 L357 767 L369 772.4 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<rect x="105.0" y="735.0" width="250" height="64" rx="15" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="230" y="774.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">Receive goods</text>
+<path d="M230 800 L230 829" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 829 L230 841 L235.4 829 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<path d="M230 843l140 60 -140 60 -140 -60Z" stroke="#354fc2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#edf2ff" stroke-dasharray="none"/>
+<text x="230" y="897.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="700" text-anchor="middle">Inspect</text>
+<text x="230" y="921.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="700" text-anchor="middle">goods</text>
+<path d="M370 903 L877 903" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M877 908.4 L889 903 L877 897.6 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<text x="620" y="886.1" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#566880" font-weight="600" text-anchor="middle">Does not meet specifications</text>
+<rect x="890.0" y="871.0" width="250" height="64" rx="15" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="1015" y="910.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#00766d" font-weight="700" text-anchor="middle">Reject goods</text>
+<path d="M230 964 L230 1002" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 1002 L230 1014 L235.4 1002 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<text x="245" y="990.4" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#566880" font-weight="600" text-anchor="start">Meets specifications</text>
+<rect x="105.0" y="1014.0" width="250" height="64" rx="15" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="230" y="1053.1" font-family="Arial,Helvetica,sans-serif" font-size="21" fill="#354fc2" font-weight="700" text-anchor="middle">Accept goods</text>
+<path d="M230 1078 L230 1096" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M224.6 1096 L230 1108 L235.4 1096 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<path d="M1015 936 L1015 1127 L261 1127" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M261 1121.6 L249 1127 L261 1132.4 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<path d="M90 384 L57 384 L57 1127 L198 1127" stroke="#425674" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M198 1132.4 L210 1127 L198 1121.6 Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<g transform="translate(79 610) rotate(-90)">
+<text x="0" y="5.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#566880" font-weight="600" text-anchor="middle">Above reorder level</text>
+</g>
+<ellipse cx="230" cy="1127" rx="17" ry="17" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<ellipse cx="230" cy="1127" rx="10" ry="10" fill="#172a46" stroke="#172a46" stroke-width="2.5"/>
+</svg>

@@ -83,6 +83,23 @@ function slideAsset(deck,slide) {
   return `${deck.id}/${slide}.webp`;
 }
 
+function slideDrawing(deck,slide) {
+  const figure = deck.figures?.[slide];
+  return figure?.slide || figure?.diagram;
+}
+
+function setSlideImage(img,deck,slide) {
+  const drawing = slideDrawing(deck,slide);
+  if (drawing) {
+    img.removeAttribute('srcset');
+    img.src = drawing;
+  } else {
+    const asset = slideAsset(deck,slide);
+    img.srcset = `slide-previews/screen/${asset} 840w, lectures/${asset} 1600w`;
+    img.src = `lectures/${asset}`;
+  }
+}
+
 const scrollButton = document.createElement('button');
 scrollButton.type = 'button';
 scrollButton.className = 'secondary';
@@ -112,10 +129,8 @@ function setReadingMode() {
       img.alt = label.textContent + ' · ' + renderedDeck.title;
       img.loading = 'lazy';
       img.decoding = 'async';
-      const asset = slideAsset(renderedDeck,n);
-      img.srcset = 'slide-previews/screen/'+asset+' 840w, lectures/'+asset+' 1600w';
       img.sizes = normalSizes;
-      img.src = 'lectures/'+asset;
+      setSlideImage(img,renderedDeck,n);
       figure.append(label,img);
       fragment.append(figure);
     }
@@ -161,12 +176,10 @@ function showZoom() {
 
 function loadImage() {
   const {deck,slide} = position;
-  const asset = slideAsset(deck,slide);
   byId('slide-error').hidden = true;
   image.hidden = false;
   image.alt = `${pageLabel(deck)} ${slide} of ${deck.count} from ${deck.title}`;
-  image.srcset = `slide-previews/screen/${asset} 840w, lectures/${asset} 1600w`;
-  image.src = `lectures/${asset}`;
+  setSlideImage(image,deck,slide);
   scroller.scrollTo(0,0);
 }
 
@@ -175,7 +188,7 @@ function warmNextSlide() {
   const connection = navigator.connection;
   if (slide >= deck.count || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
   const folder = image.currentSrc.includes('/slide-previews/screen/') ? 'slide-previews/screen' : 'lectures';
-  const url = new URL(`${folder}/${slideAsset(deck,slide+1)}`,location.href).href;
+  const url = new URL(slideDrawing(deck,slide+1) || `${folder}/${slideAsset(deck,slide+1)}`,location.href).href;
   if (preloaded?.src === url) return;
   preloaded = new Image();
   preloaded.fetchPriority = 'low';
@@ -207,7 +220,7 @@ function showThumbnails() {
     thumb.loading = 'lazy';
     thumb.decoding = 'async';
     thumb.alt = '';
-    thumb.src = `slide-previews/thumb/${slideAsset(deck,slide)}`;
+    thumb.src = slideDrawing(deck,slide) || `slide-previews/thumb/${slideAsset(deck,slide)}`;
     const label = document.createElement('span');
     label.textContent = `${pageLabel(deck)} ${slide}`;
     link.append(thumb,label);

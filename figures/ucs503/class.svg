@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1110" viewBox="0 0 1200 1110" role="img" aria-label="Live stream with chat" font-family="Arial,Helvetica,sans-serif"><title>Live stream with chat</title>
+<rect x="0" y="0" width="1200" height="1110" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="9" height="88" rx="0" fill="#354fc2" stroke="none" stroke-width="2"/>
+<text x="32" y="56.5" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#172a46" font-weight="700" text-anchor="start">Live stream with chat</text>
+<text x="1170" y="49.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="end">Q4(b)   /   UML CLASS DIAGRAM</text>
+<path d="M30 78H1170" stroke="#d5deee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="28" y="138" width="294" height="226" rx="12" fill="#ffffff" stroke="#7041aa" stroke-width="2"/>
+<rect x="29" y="139" width="292" height="47" rx="11" fill="#f4eeff" stroke="none" stroke-width="2"/>
+<rect x="29" y="169" width="292" height="17" rx="0" fill="#f4eeff" stroke="none" stroke-width="2"/>
+<text x="175.0" y="170.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#7041aa" font-weight="700" text-anchor="middle">Moderator</text>
+<path d="M28 186h294" stroke="#7041aa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="44" y="217.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− id: int</text>
+<text x="44" y="243.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ viewerId: int</text>
+<path d="M28 252h294" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="44" y="283.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ deleteChat()</text>
+<text x="44" y="309.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ blockViewer()</text>
+<text x="44" y="335.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ pauseStream()</text>
+<rect x="420" y="108" width="360" height="382" rx="12" fill="#ffffff" stroke="#354fc2" stroke-width="2"/>
+<rect x="421" y="109" width="358" height="47" rx="11" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<rect x="421" y="139" width="358" height="17" rx="0" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="600.0" y="140.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#354fc2" font-weight="700" text-anchor="middle">Live Stream</text>
+<path d="M420 156h360" stroke="#354fc2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="436" y="187.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− id: int</text>
+<text x="436" y="213.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ date: DateTime</text>
+<text x="436" y="239.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ title: String</text>
+<text x="436" y="265.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ channelId: int</text>
+<path d="M420 274h360" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="436" y="305.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ viewChat()</text>
+<text x="436" y="331.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ playback()</text>
+<text x="436" y="357.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ pause()</text>
+<text x="436" y="383.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ play()</text>
+<text x="436" y="409.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ rewind()</text>
+<text x="436" y="435.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− save()</text>
+<text x="436" y="461.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− delete()</text>
+<rect x="876" y="138" width="296" height="330" rx="12" fill="#ffffff" stroke="#7041aa" stroke-width="2"/>
+<rect x="877" y="139" width="294" height="47" rx="11" fill="#f4eeff" stroke="none" stroke-width="2"/>
+<rect x="877" y="169" width="294" height="17" rx="0" fill="#f4eeff" stroke="none" stroke-width="2"/>
+<text x="1024.0" y="170.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#7041aa" font-weight="700" text-anchor="middle">Channel</text>
+<path d="M876 186h296" stroke="#7041aa" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="892" y="217.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− id: int</text>
+<text x="892" y="243.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ name: String</text>
+<text x="892" y="269.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ about: String</text>
+<text x="892" y="295.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ videoCount: int</text>
+<path d="M876 304h296" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="892" y="335.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ upload()</text>
+<text x="892" y="361.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ delete()</text>
+<text x="892" y="387.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ edit()</text>
+<text x="892" y="413.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ startStream()</text>
+<text x="892" y="439.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ endStream()</text>
+<path d="M322 230H388" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M388 230l16 -10 16 10 -16 10Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<text x="351" y="213.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1..*</text>
+<text x="404" y="213.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<path d="M780 230H844" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M844 230l16 -10 16 10 -16 10Z" stroke="#425674" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#425674" stroke-dasharray="none"/>
+<text x="796" y="214.5" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#172a46" font-weight="700" text-anchor="middle">*</text>
+<text x="860" y="213.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<rect x="80" y="544" width="360" height="252" rx="12" fill="#ffffff" stroke="#354fc2" stroke-width="2"/>
+<rect x="81" y="545" width="358" height="47" rx="11" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<rect x="81" y="575" width="358" height="17" rx="0" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="260.0" y="576.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#354fc2" font-weight="700" text-anchor="middle">Viewers</text>
+<path d="M80 592h360" stroke="#354fc2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="96" y="623.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− id: int</text>
+<text x="96" y="649.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− name: String</text>
+<text x="96" y="675.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ accountId: int</text>
+<path d="M80 684h360" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="96" y="715.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ view()</text>
+<text x="96" y="741.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ chat()</text>
+<text x="96" y="767.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ close()</text>
+<rect x="760" y="544" width="360" height="252" rx="12" fill="#ffffff" stroke="#354fc2" stroke-width="2"/>
+<rect x="761" y="545" width="358" height="47" rx="11" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<rect x="761" y="575" width="358" height="17" rx="0" fill="#edf2ff" stroke="none" stroke-width="2"/>
+<text x="940.0" y="576.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#354fc2" font-weight="700" text-anchor="middle">Chat</text>
+<path d="M760 592h360" stroke="#354fc2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="776" y="623.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− id: int</text>
+<text x="776" y="649.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ time: Time</text>
+<text x="776" y="675.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ accountId: int</text>
+<text x="776" y="701.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ content: String</text>
+<path d="M760 710h360" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="776" y="741.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ post()</text>
+<text x="776" y="767.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ delete()</text>
+<path d="M502 490V510H260V544" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="519" y="515.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<text x="277" y="534.2" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#172a46" font-weight="700" text-anchor="middle">*</text>
+<path d="M698 490V510H940V544" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="715" y="515.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<text x="957" y="534.2" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#172a46" font-weight="700" text-anchor="middle">*</text>
+<path d="M440 642H760" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="461" y="627.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<text x="739" y="630.2" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#172a46" font-weight="700" text-anchor="middle">*</text>
+<rect x="80" y="858" width="360" height="174" rx="12" fill="#ffffff" stroke="#00766d" stroke-width="2"/>
+<rect x="81" y="859" width="358" height="47" rx="11" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<rect x="81" y="889" width="358" height="17" rx="0" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="260.0" y="890.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#00766d" font-weight="700" text-anchor="middle">Payment</text>
+<path d="M80 906h360" stroke="#00766d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="96" y="937.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− paymentId: int</text>
+<text x="96" y="963.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− madeBy: String</text>
+<text x="96" y="989.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− confirmation: bool</text>
+<path d="M80 998h360" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="760" y="858" width="360" height="174" rx="12" fill="#ffffff" stroke="#00766d" stroke-width="2"/>
+<rect x="761" y="859" width="358" height="47" rx="11" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<rect x="761" y="889" width="358" height="17" rx="0" fill="#e0f6f0" stroke="none" stroke-width="2"/>
+<text x="940.0" y="890.8" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#00766d" font-weight="700" text-anchor="middle">Super Chat</text>
+<path d="M760 906h360" stroke="#00766d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="776" y="937.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− paymentId: int</text>
+<text x="776" y="963.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">− paymentStatus: bool</text>
+<path d="M760 972h360" stroke="#d5deee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="776" y="1003.1" font-family="Menlo,Consolas,monospace" font-size="18" fill="#172a46" font-weight="500" text-anchor="start">+ makePayment()</text>
+<path d="M940 858V819" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M940 796l-14 23h28Z" stroke="#425674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff" stroke-dasharray="none"/>
+<path d="M440 925H760" stroke="#425674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="461" y="911.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<text x="739" y="911.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="700" text-anchor="middle">1</text>
+<text x="600" y="1077.8" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#566880" font-weight="600" text-anchor="middle">◆  Composition          △  Inheritance          *  Many          +  Public          −  Private</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" role="img" aria-label="MedOnline" font-family="Arial,Helvetica,sans-serif"><title>MedOnline</title>
+<rect x="0" y="0" width="1200" height="1170" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="9" height="88" rx="0" fill="#354fc2" stroke="none" stroke-width="2"/>
+<text x="32" y="56.5" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#172a46" font-weight="700" text-anchor="start">MedOnline</text>
+<text x="1170" y="49.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#354fc2" font-weight="700" text-anchor="end">LECTURE 13   /   USE CASES</text>
+<path d="M30 78H1170" stroke="#d5deee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="178" y="108" width="812" height="1018" rx="14" fill="#f8faff" stroke="#d5deee" stroke-width="2"/>
+<text x="205" y="146.8" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#566880" font-weight="700" text-anchor="start">Medicine delivery system</text>
+<path d="M110 560L280 206" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L280 304" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L280 410" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L280 548" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L280 665" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L400 776" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L160 730V1010L280 1050" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M110 560L198 565L212 610H665L757 550" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M610 206L1070 223" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M610 304L1070 223" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M895 548L1070 553M610 665L1070 553M770 776H1070M610 1050H1070" stroke="#566880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<ellipse cx="85" cy="537" rx="13" ry="13" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<path d="M85 550v36m-23 -26h46m-23 26l-19 25m19-25 19 25" stroke="#172a46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="85" y="641.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">User</text>
+<ellipse cx="1095" cy="200" rx="13" ry="13" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<path d="M1095 213v36m-23 -26h46m-23 26l-19 25m19-25 19 25" stroke="#172a46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1095" y="304.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">MedOnline</text>
+<text x="1095" y="327.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">app / touch desk</text>
+<ellipse cx="1095" cy="530" rx="13" ry="13" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<path d="M1095 543v36m-23 -26h46m-23 26l-19 25m19-25 19 25" stroke="#172a46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1095" y="634.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">GPS</text>
+<ellipse cx="1095" cy="753" rx="13" ry="13" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<path d="M1095 766v36m-23 -26h46m-23 26l-19 25m19-25 19 25" stroke="#172a46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1095" y="857.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">Payment gateway</text>
+<ellipse cx="1095" cy="1027" rx="13" ry="13" fill="#ffffff" stroke="#172a46" stroke-width="3"/>
+<path d="M1095 1040v36m-23 -26h46m-23 26l-19 25m19-25 19 25" stroke="#172a46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="1095" y="1131.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#172a46" font-weight="600" text-anchor="middle">Support</text>
+<ellipse cx="445" cy="206" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="212.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Browse medicine</text>
+<ellipse cx="445" cy="304" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="310.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Search for medicine</text>
+<ellipse cx="445" cy="410" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="416.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Place order</text>
+<ellipse cx="445" cy="548" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="554.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Upload prescription</text>
+<ellipse cx="445" cy="665" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="671.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Find nearby pharmacies</text>
+<ellipse cx="445" cy="1050" rx="165.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="445" y="1056.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">24/7 customer support</text>
+<ellipse cx="757" cy="548" rx="138.0" ry="36" fill="#e0f6f0" stroke="#00766d" stroke-width="2"/>
+<text x="757" y="554.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#00766d" font-weight="600" text-anchor="middle">Track order delivery</text>
+<path d="M445 512 L445 447" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M449.95 458 L445 447 L440.05 458" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="514" y="483.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="600" text-anchor="middle">«extend»</text>
+<path d="M757 512 L757 410 L611 410" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M622 405.05 L611 410 L622 414.95" stroke="#00766d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="690" y="394.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#00766d" font-weight="600" text-anchor="middle">«extend»</text>
+<ellipse cx="585" cy="776" rx="185.0" ry="36" fill="#edf2ff" stroke="#354fc2" stroke-width="2"/>
+<text x="585" y="782.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#354fc2" font-weight="600" text-anchor="middle">Make payment</text>
+<ellipse cx="295" cy="943" rx="85.0" ry="36" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="295" y="949.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#7041aa" font-weight="600" text-anchor="middle">Credit</text>
+<path d="M295 906 L451.6 801.943" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M444.594 813.081 L451.6 801.943 L438.617 804.086" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="326.3" y="847" width="94" height="32" rx="8" fill="#f8faff" stroke="none" stroke-width="2"/>
+<text x="373.3" y="868.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#7041aa" font-weight="700" text-anchor="middle">«extend»</text>
+<ellipse cx="486" cy="943" rx="85.0" ry="36" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="486" y="949.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#7041aa" font-weight="600" text-anchor="middle">Debit</text>
+<path d="M486 906 L539.46 811.892" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M538.228 824.993 L539.46 811.892 L528.837 819.659" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="465.73" y="847" width="94" height="32" rx="8" fill="#f8faff" stroke="none" stroke-width="2"/>
+<text x="512.73" y="868.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#7041aa" font-weight="700" text-anchor="middle">«extend»</text>
+<ellipse cx="677" cy="943" rx="85.0" ry="36" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="677" y="949.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#7041aa" font-weight="600" text-anchor="middle">Digital wallet</text>
+<path d="M677 906 L627.32 812.045" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M637.703 820.13 L627.32 812.045 L628.156 825.178" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="605.1600000000001" y="847" width="94" height="32" rx="8" fill="#f8faff" stroke="none" stroke-width="2"/>
+<text x="652.1600000000001" y="868.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#7041aa" font-weight="700" text-anchor="middle">«extend»</text>
+<ellipse cx="868" cy="943" rx="85.0" ry="36" fill="#f4eeff" stroke="#7041aa" stroke-width="2"/>
+<text x="868" y="938.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#7041aa" font-weight="600" text-anchor="middle">Cash on</text>
+<text x="868" y="960.5" font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#7041aa" font-weight="600" text-anchor="middle">delivery</text>
+<path d="M868 906 L715.18 802.579" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="6 5"/>
+<path d="M728.145 804.832 L715.18 802.579 L722.092 813.777" stroke="#7041aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="744.59" y="847" width="94" height="32" rx="8" fill="#f8faff" stroke="none" stroke-width="2"/>
+<text x="791.59" y="868.8" font-family="Arial,Helvetica,sans-serif" font-size="17" fill="#7041aa" font-weight="700" text-anchor="middle">«extend»</text>
+</svg>
