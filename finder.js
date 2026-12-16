@@ -1,5 +1,5 @@
 (() => {
-  const subjects = {ucs420:'UCS 420',ucs421:'UCS 421',ucs503:'UCS 503 · Software Engineering',ucs510:'UCS 510',utd004:'UTD 004 · C2C',ucs548:'UCS 548 · Data Science',uml501:'UML 501 · Machine Learning'};
+  const subjects = {ucs420:'UCS 420',ucs421:'UCS 421',ucs503:'UCS 503 · Software Engineering',ucs553:'UCS 553 · Enterprise Web Application',ucs510:'UCS 510',utd004:'UTD 004 · C2C',ucs548:'UCS 548 · Data Science',uml501:'UML 501 · Machine Learning'};
   const kinds = {slides:'Slides',questions:'Questions',diagrams:'Diagrams',syllabus:'Syllabus'};
   const indexes = new Map();
   const dialog = document.createElement('dialog');
@@ -14,7 +14,7 @@
       <label class="finder-query">Find a term or topic
         <input type="search" id="finder-query" placeholder="e.g. cache mapping, SHAP, or AC-3" autocomplete="off">
       </label>
-      <label>Subject <select id="finder-subject"><option value="">All subjects</option><option value="ucs420">UCS 420</option><option value="ucs421">UCS 421</option><option value="ucs503">UCS 503 · Software Engineering</option><option value="ucs510">UCS 510</option><option value="utd004">UTD 004 · C2C</option><option value="ucs548">UCS 548 · Data Science</option><option value="uml501">UML 501 · Machine Learning</option></select></label>
+      <label>Subject <select id="finder-subject"><option value="">All subjects</option><option value="ucs420">UCS 420</option><option value="ucs421">UCS 421</option><option value="ucs503">UCS 503 · Software Engineering</option><option value="ucs553">UCS 553 · Enterprise Web Application</option><option value="ucs510">UCS 510</option><option value="utd004">UTD 004 · C2C</option><option value="ucs548">UCS 548 · Data Science</option><option value="uml501">UML 501 · Machine Learning</option></select></label>
       <label>Content <select id="finder-kind"><option value="">All content</option><option value="slides">Slides and pages</option><option value="questions">Questions</option><option value="diagrams">Diagrams</option><option value="syllabus">Syllabus</option></select></label>
     </div>
     <p class="finder-status" role="status"></p>
@@ -45,7 +45,7 @@
 
   function loadIndex(code) {
     if (!indexes.has(code)) {
-      const version = code === 'ucs503' ? 'ucs503-papers' : code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
+      const version = code === 'ucs553' ? 'java1' : code === 'ucs503' ? 'ucs503-papers' : code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
       const pending = fetch(`search-index/${code}.json?v=${version}`).then(response=>{
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json();

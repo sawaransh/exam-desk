@@ -19,6 +19,7 @@ const courses = [
   {code:'ucs420',catalog:'lecture-catalog.js',viewer:'lectures.html',diagrams:'diagram-catalog.js'},
   {code:'ucs421',catalog:'erm-lecture-catalog.js',viewer:'erm-lectures.html',diagrams:'erm-diagram-catalog.js',syllabus:'erm-syllabus.html'},
   {code:'ucs503',papers:'ucs503-papers.js',paperPage:'ucs503-exam-papers.html',catalog:'ucs503-lecture-catalog.js',viewer:'ucs503-lectures.html',diagrams:'ucs503-diagram-catalog.js',syllabus:'ucs503-syllabus.html'},
+  {code:'ucs553',papers:'ucs553-papers.js',paperPage:'ucs553-exam-papers.html',catalog:'ucs553-lecture-catalog.js',viewer:'ucs553-lectures.html',diagrams:'ucs553-diagram-catalog.js',syllabus:'ucs553-syllabus.html'},
   {code:'ucs510',catalog:'cao-lecture-catalog.js',viewer:'cao-lectures.html',diagrams:'cao-diagram-catalog.js',syllabus:'cao-syllabus.html'}
 ];
 const folder = 'search-index';
@@ -38,7 +39,8 @@ for (const course of courses) {
     for (const [i, text] of pages.entries()) {
       const section = deck.group || deck.section || `${course.code === 'ucs421' ? 'Unit' : 'Lecture'} ${deck.number}`;
       const first = text.split(/\r?\n/).map(collapse).find(line=>line.length>=4 && /\p{L}/u.test(line));
-      const label = first && first.length<=78 && !deck.title.toLowerCase().includes(first.toLowerCase()) ? first : deck.title;
+      const label = deck.chapters ? (deck.chapters.filter(([page])=>page<=i+1).at(-1)?.[1] || deck.title)
+        : first && first.length<=78 && !deck.title.toLowerCase().includes(first.toLowerCase()) ? first : deck.title;
       index.push(['slides',label,`${section} · ${deck.title} · ${pageWord} ${i+1}`,slideUrl(course.viewer,deck.id,i+1),collapse(text)]);
     }
   }

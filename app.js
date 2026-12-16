@@ -6,6 +6,7 @@ const isCao = course === 'ucs510';
 const courseRoutes = {
   ucs420:{papers:'exam-papers.html',lectures:'lectures.html',label:'Cognitive Computing'},
   ucs503:{papers:'ucs503-exam-papers.html',lectures:'ucs503-lectures.html',label:'UCS 503',storage:'ucs503'},
+  ucs553:{papers:'ucs553-exam-papers.html',lectures:'ucs553-lectures.html',label:'UCS 553',storage:'ucs553'},
   ucs510:{papers:'cao-exam-papers.html',lectures:'cao-lectures.html',label:'UCS 510'},
   ucs548:{papers:'ds-exam-papers.html',lectures:'ds-lectures.html',label:'UCS 548',storage:'ds'},
   uml501:{papers:'ml-exam-papers.html',lectures:'ml-lectures.html',label:'UML 501',storage:'ml'},
@@ -13,6 +14,7 @@ const courseRoutes = {
 };
 function questionCourse(id) {
   if (id.startsWith('ucs503-')) return 'ucs503';
+  if (id.startsWith('ucs553-')) return 'ucs553';
   if (id.startsWith('cao-')) return 'ucs510';
   if (id.startsWith('ds-')) return 'ucs548';
   if (id.startsWith('ml-')) return 'uml501';

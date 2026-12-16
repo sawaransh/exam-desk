@@ -4,7 +4,7 @@
 
 Exam Desk is a free, student-built revision site for Thapar students. Pick a past paper, try a question, then jump from the worked solution to the exact lecture slide that explains it. You can start without signing in.
 
-**7 subjects** · **20 previous-year papers** · **248 questions and subparts** · **511 indexed diagrams, charts and tables**
+**8 subjects** · **20 previous-year papers** · **266 questions and subparts** · **591 indexed diagrams, charts and tables**
 
 [![Exam Desk dashboard with seven subjects, individual progress bars and shortcuts to papers, lectures and diagrams](docs/showcase/home.png)](https://sawaransh.github.io/exam-desk/)
 
@@ -35,6 +35,7 @@ Exam Desk is a free, student-built revision site for Thapar students. Pick a pas
 | UCS420 · Cognitive Computing | [Past papers](https://sawaransh.github.io/exam-desk/exam-papers.html) · [Lectures](https://sawaransh.github.io/exam-desk/lectures.html) |
 | UCS421 · Ethics and Risk Mitigation in AI | [Case practice](https://sawaransh.github.io/exam-desk/erm-question-1.html) · [Lectures](https://sawaransh.github.io/exam-desk/erm-lectures.html) |
 | UCS503 · Software Engineering | [Past papers](https://sawaransh.github.io/exam-desk/ucs503-exam-papers.html) · [UML and other diagrams](https://sawaransh.github.io/exam-desk/ucs503-diagrams.html) |
+| UCS553 · Enterprise Web Application | [Java practice](https://sawaransh.github.io/exam-desk/ucs553-exam-papers.html) · [Lectures and textbook](https://sawaransh.github.io/exam-desk/ucs553-lectures.html) · [Diagrams](https://sawaransh.github.io/exam-desk/ucs553-diagrams.html) · [Syllabus](https://sawaransh.github.io/exam-desk/ucs553-syllabus.html) |
 | UCS510 · Computer Architecture and Organization | [Past papers](https://sawaransh.github.io/exam-desk/cao-exam-papers.html) · [Unit-wise lectures](https://sawaransh.github.io/exam-desk/cao-lectures.html) |
 | UTD004 · Campus 2 Corporate | [Formula sheets](https://sawaransh.github.io/exam-desk/c2c-formulas.html) · [Formula quiz](https://sawaransh.github.io/exam-desk/c2c-formula-quiz.html) |
 | UCS548 · Data Science | [Past papers](https://sawaransh.github.io/exam-desk/ds-exam-papers.html) · [Lectures and R Markdown notes](https://sawaransh.github.io/exam-desk/ds-lectures.html) |

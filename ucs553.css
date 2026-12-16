@@ -1,0 +1,94 @@
+/* Java reader and practice use the same code palette. */
+.java-keyword {color:#7939a6;font-weight:650}
+.java-string {color:#09664d}
+.java-comment {color:var(--muted);font-style:italic}
+.java-type {color:#1552a0}
+.java-number {color:#a84112}
+[data-theme=dark] .java-keyword {color:#dcafff}
+[data-theme=dark] .java-string {color:#88e3bc}
+[data-theme=dark] .java-type {color:#98caff}
+[data-theme=dark] .java-number {color:#ffb58d}
+#slide-text.java-transcript,.java-body :is(code,pre,textarea) {
+  font: .89rem/1.62 ui-monospace,SFMono-Regular,Consolas,monospace;
+  tab-size:4;
+}
+#slide-text.java-transcript {white-space:pre-wrap}
+#java-book,#java-task {flex:none;padding:7px 12px;min-height:34px}
+#java-chapter,#java-picker {max-width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:8px;border-radius:9px;font:inherit;font-size:.87rem}
+#java-chapter {width:min(100%,310px);min-width:130px}
+[data-subject=ucs553] .lecture-hero {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[data-subject=ucs553] .lecture-hero .hero-content {flex:1 1 230px}
+
+.java-practice {display:flex;flex-direction:column;height:100dvh}
+.java-practice .top {flex:none}
+.java-layout {
+  display:grid;grid-template-columns:clamp(236px,23vw,310px) minmax(0,1fr);
+  gap:16px;padding:14px;width:min(100%,1400px);margin:auto;flex:1;min-height:0;
+}
+.java-index {display:flex;flex-direction:column;min-height:0;padding:14px 10px;gap:12px;background:var(--surface)}
+.java-index h2 {font-size:1.06rem;margin:0}
+.java-top {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.java-top>:first-child {margin-right:auto}
+.java-index .java-top {padding-inline:5px}
+#java-total,.java-index h3,#java-status {color:var(--muted);font-size:.78rem}
+#java-filter {width:100%;min-height:38px;font-size:.9rem;padding:8px 12px}
+#java-list,.java-main {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#java-list {padding:3px;scroll-padding:6px}
+.java-index h3 {margin:17px 8px 5px}
+.java-index h3:first-child {margin-top:0}
+#java-list a {display:block;padding:10px 9px;border-radius:10px;color:var(--ink);font-size:.89rem;font-weight:530;line-height:1.35;text-decoration:none}
+#java-list a:hover {background:var(--surface-high)}
+#java-list [aria-current] {background:var(--primary-container);color:var(--on-primary-container);font-weight:680}
+#java-picker {display:none}
+.java-main {min-width:0;padding:0 3px 16px}
+.java-controls {position:sticky;top:0;z-index:1;background:var(--canvas);padding-block:3px 10px;color:var(--muted);font-size:.9rem;font-weight:600}
+.java-controls button.secondary {min-height:35px;padding:6px 14px}
+.java-body {padding:clamp(16px,2vw,30px);background:var(--surface);color:var(--ink)}
+#java-source,#java-links a {color:var(--on-primary-container);background:var(--primary-container);padding:6px 10px;border-radius:8px;font-size:.82rem;font-weight:630}
+.java-body label {display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:600}
+#java-done {margin:0;width:18px;height:18px}
+#java-star {display:grid;place-items:center;width:40px;height:40px;color:var(--primary);background:var(--surface-low);border:1px solid var(--border);border-radius:50%;font:1.6rem/1 system-ui;cursor:pointer}
+#java-star[aria-pressed=true] {background:var(--primary-container)}
+.java-body h1 {font-size:clamp(1.3rem,2.1vw,1.85rem);letter-spacing:-.03em;line-height:1.2;margin:10px 0}
+.java-body p {margin:12px 0 16px;line-height:1.64;white-space:pre-line}
+#java-links {display:flex;flex-wrap:wrap;gap:7px}
+#java-links a {background:var(--surface-low);color:var(--primary);text-decoration:none}
+#java-links a:hover {text-decoration:underline}
+#java-solution {margin:20px 0}
+#java-solution summary {cursor:pointer;background:var(--primary-container);color:var(--on-primary-container);padding:13px 15px;border-radius:11px;font-weight:650}
+#java-solution summary:hover {box-shadow:inset 0 0 0 1px var(--primary)}
+.java-code,#java-output {overflow:hidden;background:var(--surface-low);border:1px solid var(--border);border-radius:13px}
+.java-code .java-top {padding:9px 13px;background:var(--surface-high);font-size:.88rem}
+.java-code :is(button,a) {color:var(--primary);font:inherit;font-size:.82rem;font-weight:620;cursor:pointer;border:none;border-radius:7px;background:var(--surface);text-decoration:none;padding:7px 10px}
+.java-code :is(button,a):hover,.java-code button[aria-pressed=true] {background:var(--primary-container);box-shadow:inset 0 0 0 1px var(--primary)}
+.java-body pre {padding:15px;margin:0;overflow:auto;color:var(--ink);white-space:pre}
+.java-body pre.wrapped,#java-output {white-space:pre-wrap;overflow-wrap:anywhere}
+#java-result {margin:18px 0 9px;font-size:1rem}
+#java-notes {margin:9px 0 0;width:100%;border-radius:10px;resize:vertical;padding:10px 14px;background:var(--surface-low);border:1px solid var(--border);color:var(--ink)}
+@media(max-width:760px) {
+  .java-layout {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:8px}
+  .java-index {padding:8px 10px;gap:6px}
+  #java-list,#java-filter {display:none}
+  #java-picker {display:block;width:100%}
+  .java-main {padding-inline:0}
+  .java-top {gap:6px}
+  .java-body {padding:13px}
+  .java-code .java-top strong {flex-basis:100%}
+  .java-controls {font-size:.82rem}
+  .java-controls button.secondary {padding:5px 9px}
+  .java-body :is(pre,code) {font-size:.8rem}
+  .java-body pre {padding:10px}
+}
+@media(max-height:500px) {
+  .java-practice {height:auto}
+  .java-index {max-height:86vh}
+}
+[data-subject=ucs553] .lecture-hero {flex-direction:row}
+.lecture-page[data-subject=ucs553] .slide-tools #slide-number {width:4.4rem;padding-inline:5px}
+@media(max-width:740px) {
+  [data-subject=ucs553] .lecture-hero .hero-content {flex:1 1 100%}
+  [data-subject=ucs553] .lecture-hero .hero-meta {margin:0}
+  [data-subject=ucs553] #java-chapter {width:100%;padding-block:5px;font-size:.81rem}
+  [data-subject=ucs553] .lecture-hero .secondary {padding:5px 9px;min-height:30px;font-size:.8rem}
+  [data-subject=ucs553] #slide-status {font-size:.75rem}
+}

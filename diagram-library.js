@@ -20,12 +20,13 @@
   const isC2c = document.body.dataset.subject === 'c2c';
   const isMl = document.body.dataset.subject === 'ml';
   const isUcs503 = document.body.dataset.subject === 'ucs503';
-  const groupByTopic = isCao || isMl || isUcs503;
+  const isJava = document.body.dataset.subject === 'ucs553';
+  const groupByTopic = isJava || isCao || isMl || isUcs503;
   const chronological = groupByTopic || isC2c;
-  const starField = isUcs503 ? 'ucs503DiagramStars' : isMl ? 'mlDiagramStars' : isC2c ? 'c2cDiagramStars' : isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
+  const starField = isJava ? 'ucs553DiagramStars' : isUcs503 ? 'ucs503DiagramStars' : isMl ? 'mlDiagramStars' : isC2c ? 'c2cDiagramStars' : isCao ? 'caoDiagramStars' : isErm ? 'ermDiagramStars' : 'diagramStars';
   const starKey = studyDataKeys[starField];
-  const layoutKey = isUcs503 ? 'exam-desk.ucs503-diagram-layout.v1' : isMl ? 'exam-desk.ml-diagram-layout.v1' : isC2c ? 'exam-desk.c2c-diagram-layout.v1' : isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
-  const lecturePage = isUcs503 ? 'ucs503-lectures.html' : isMl ? 'ml-lectures.html' : isC2c ? 'c2c-lectures.html' : isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
+  const layoutKey = isJava ? 'exam-desk.ucs553-diagram-layout.v1' : isUcs503 ? 'exam-desk.ucs503-diagram-layout.v1' : isMl ? 'exam-desk.ml-diagram-layout.v1' : isC2c ? 'exam-desk.c2c-diagram-layout.v1' : isCao ? 'cognitive-exam-desk.cao-diagram-layout.v1' : isErm ? 'cognitive-exam-desk.erm-diagram-layout.v1' : 'cognitive-exam-desk.diagram-layout.v1';
+  const lecturePage = isJava ? 'ucs553-lectures.html' : isUcs503 ? 'ucs503-lectures.html' : isMl ? 'ml-lectures.html' : isC2c ? 'c2c-lectures.html' : isCao ? 'cao-lectures.html' : isErm ? 'erm-lectures.html' : 'lectures.html';
   const deckLabel = isCao || isErm ? 'Unit' : 'Lecture';
   const lectures = new Map(lectureCatalog.map(lecture=>[lecture.id,lecture]));
   const lectureOrder = new Map(lectureCatalog.map(({id},index)=>[id,index]));
@@ -45,7 +46,7 @@
   }
 
   const searchable = new Map(diagrams.map(({id,lecture,title,type,context})=>[
-    id, normalize(`${deckLabel} ${lecture.number} ${lecture.title} ${(isMl || isUcs503) ? lecture.group : ''} ${title} ${type} ${context}`)
+    id, normalize(`${deckLabel} ${lecture.number} ${lecture.title} ${(isJava || isMl || isUcs503) ? lecture.group : ''} ${title} ${type} ${context}`)
   ]));
 
   function readStars() {
@@ -58,7 +59,7 @@
   }
 
   function slideLabel(diagram) {
-    const unit = isUcs503 ? diagram.lecture.group.split(' · ')[0] + ' · ' : '';
+    const unit = (isJava || isUcs503) ? diagram.lecture.group.split(' · ')[0] + ' · ' : '';
     return `${unit}${deckLabel} ${diagram.lecture.number}${chronological ? " · "+diagram.lecture.title : ""} · Slide ${diagram.slide}`;
   }
 
@@ -208,6 +209,7 @@
     } else if (decks.has(lecture.id)) lectureFilter.add(new Option(`${deckLabel} ${lecture.number} · ${lecture.title}`,lecture.id));
   }
   const types = {Chart:'Charts',Diagram:'Diagrams',Flowchart:'Flowcharts',Table:'Tables'};
+  if (isJava) delete types.Chart;
   if (isUcs503) Object.assign(types,{UML:'UML diagrams',DFD:'Data flow diagrams (DFD)'});
   for (const [type,label] of Object.entries(types)) typeFilter.add(new Option(label,type));
 

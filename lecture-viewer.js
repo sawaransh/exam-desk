@@ -89,6 +89,11 @@ function slideDrawing(deck,slide) {
 }
 
 function setSlideImage(img,deck,slide) {
+  if (deck.chapters) {
+    img.removeAttribute('srcset');
+    img.src = 'lectures/' + slideAsset(deck,slide);
+    return;
+  }
   const drawing = slideDrawing(deck,slide);
   if (drawing) {
     img.removeAttribute('srcset');
@@ -187,7 +192,7 @@ function warmNextSlide() {
   const {deck,slide} = position;
   const connection = navigator.connection;
   if (slide >= deck.count || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
-  const folder = image.currentSrc.includes('/slide-previews/screen/') ? 'slide-previews/screen' : 'lectures';
+  const folder = !deck.chapters && image.currentSrc.includes('/slide-previews/screen/') ? 'slide-previews/screen' : 'lectures';
   const url = new URL(slideDrawing(deck,slide+1) || `${folder}/${slideAsset(deck,slide+1)}`,location.href).href;
   if (preloaded?.src === url) return;
   preloaded = new Image();
@@ -323,6 +328,7 @@ async function showText() {
     const slides = await documents.get(deck.id);
     if (position.deck !== deck || position.slide !== slide) return;
     target.textContent = slides[slide-1] || 'No selectable text was recovered from this slide. View the slide image above.';
+    if (subject === 'ucs553' && slides[slide-1]) javaReader.format(target);
   } catch {
     documents.delete(deck.id);
     if (position.deck === deck && position.slide === slide) target.textContent = 'Slide text is unavailable. Close and reopen this panel to retry.';
@@ -336,6 +342,7 @@ function showSlide(slide, updateAddress=true, fromScroll=false) {
   byId('slide-status').textContent = `${pageLabel(deck)} ${slide} of ${deck.count}`;
   byId('slide-prev').disabled = slide === 1;
   byId('slide-next').disabled = slide === deck.count;
+  if (subject === 'ucs553') javaReader.update(deck,slide);
   jump.max = deck.count;
   jump.value = slide;
   const pdf = isErm ? `erm-assets/${encodeURIComponent(deck.filename)}` : `lecture-pdfs/${deck.id}.pdf`;
@@ -605,4 +612,4 @@ scroller.addEventListener('keydown',event=>{
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!['cao', 'c2c', 'ds', 'ml', 'ucs503'].includes(subject) && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!['cao', 'c2c', 'ds', 'ml', 'ucs503', 'ucs553'].includes(subject) && !matchMedia('(max-width: 900px)').matches);

@@ -141,6 +141,7 @@ const guestDataKeys = {
   remarks: 'cognitive-exam-desk.remarks.v1',
   diagramStars: 'cognitive-exam-desk.diagram-stars.v1',
   ucs503DiagramStars: 'cognitive-exam-desk.ucs503-diagram-stars.v1',
+  ucs553DiagramStars: 'cognitive-exam-desk.ucs553-diagram-stars.v1',
   mlDiagramStars: 'cognitive-exam-desk.ml-diagram-stars.v1',
   c2cDiagramStars: 'cognitive-exam-desk.c2c-diagram-stars.v1',
   caoDiagramStars: 'cognitive-exam-desk.cao-diagram-stars.v1',
