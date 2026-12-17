@@ -21,3 +21,26 @@
 @media(min-width:901px) and (min-height:540px), (max-width:900px) and (min-height:680px){
  .slide-panel:not(.is-expanded) .reader-pages figure:last-child {min-height:100cqh;margin-bottom:0}
 }
+
+/* Keep the same deck tree, filter and resize grip in the fullscreen layer. */
+.is-expanded .fullscreen-workspace {position:relative}
+.slide-panel.is-expanded .lecture-library {
+ position:static;display:flex;flex-direction:column;align-items:stretch;
+ flex:0 0 clamp(176px,var(--lecture-sidebar-width,228px),40%);
+ min-width:0;min-height:0;height:100%;max-height:none;margin:0;overflow:auto;
+ background:var(--canvas);border-radius:0;gap:5px;padding:10px;
+}
+.is-expanded .lecture-sidebar-resize {flex:0 0 20px}
+.is-expanded .lecture-library #lecture-decks {display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}
+.is-expanded .lecture-library #lecture-list {display:block;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+.is-expanded .lecture-library #lecture-list>.lecture-link {width:100%}
+.is-expanded .lecture-library .themed-picker,.is-expanded #lecture-picker {display:none}
+.is-expanded .lecture-library #lecture-search {width:100%;margin:0;flex:none}
+.slide-panel.is-expanded .lecture-library .lecture-thumbnails {flex:1;overflow:auto;background:none;border:none;height:auto}
+.is-expanded .lecture-library .slide-thumbnail {grid-template-columns:54px 1fr;text-align:left}
+@media(max-width:680px){
+ .slide-panel.is-expanded .lecture-library {position:absolute;inset:0 auto 0 0;width:min(82%,300px);z-index:2;box-shadow:var(--floating)}
+}
+@media(max-height:415px){
+ .is-expanded .lecture-library #lecture-decks,.is-expanded .lecture-library .lecture-thumbnails {min-height:110px}
+}

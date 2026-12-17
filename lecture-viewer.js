@@ -21,20 +21,33 @@ const links = new Map();
 const panel = byId('slide-panel');
 const fullscreen = byId('slide-fullscreen');
 const thumbnails = byId('lecture-thumbnails');
-const thumbnailHome = thumbnails.parentElement;
+const library = thumbnails.parentElement;
 const fullscreenWorkspace = panel.querySelector('.fullscreen-workspace');
 const pagesToggle = byId('fullscreen-pages');
 let railOpen = true;
-let inlineSlides = false;
+const smallReader=matchMedia('(max-width: 680px)');
+const layoutHome=library.parentElement;
 try { railOpen = localStorage.getItem('exam-desk.fullscreen-pages') !== 'closed'; } catch {}
 function displayRail() {
-  thumbnails.hidden = !railOpen;
+  library.hidden = resizeHandle.hidden = !railOpen;
   pagesToggle.setAttribute('aria-expanded',String(railOpen));
-  pagesToggle.textContent = (railOpen ? 'Hide ' : 'Show ') + pageLabel(position.deck).toLowerCase() + 's';
-  if (railOpen) {
+  pagesToggle.textContent = railOpen ? 'Hide sidebar' : 'Show sidebar';
+  if (railOpen) revealSelection();
+}
+function revealSelection() {
+  if (!thumbnails.hidden) {
     showThumbnails();
     markThumbnail();
+  } else {
+    const current=links.get(position.deck.id);
+    if (current?.getClientRects().length) current.scrollIntoView({block:'nearest'});
   }
+}
+function finishSelection() {
+  if (!expanded || !smallReader.matches) return;
+  railOpen=false;
+  displayRail();
+  scroller.focus({preventScroll:true});
 }
 pagesToggle.addEventListener('click',()=>{
   railOpen = !railOpen;
@@ -248,6 +261,7 @@ function showThumbnails() {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       showSlide(slide);
+      finishSelection();
       if (!inFullscreen() && matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({block:'start'});
     });
     fragment.append(link);
@@ -283,17 +297,18 @@ function setExpanded(value) {
   expanded = value;
   panel.classList.toggle('is-expanded',value);
   document.body.classList.toggle('slide-view-expanded',value);
-  for (const element of document.querySelectorAll('body > .skip, body > .top, .lecture-layout > .sidebar, #lecture-viewer > :not(#slide-panel)')) {
+  for (const element of document.querySelectorAll('body > .skip, body > .top, #lecture-viewer > :not(#slide-panel)')) {
     element.inert = value;
   }
   pagesToggle.hidden = !value;
   if (value) {
-    inlineSlides = !thumbnails.hidden;
-    fullscreenWorkspace.prepend(thumbnails);
+    fullscreenWorkspace.prepend(library,resizeHandle);
+    if (smallReader.matches) railOpen=false;
     displayRail();
   } else {
-    thumbnailHome.append(thumbnails);
-    setSlideSidebar(inlineSlides);
+    layoutHome.prepend(library,resizeHandle);
+    library.hidden=resizeHandle.hidden=false;
+    revealSelection();
   }
   syncFullscreen();
   if (!value) window.scrollTo({top:previousScroll,behavior:'instant'});
@@ -387,7 +402,8 @@ function showDeck(deck, slide, fromClick=false) {
 
   if (fromClick) history.pushState(null,'',slideLink(deck,slide));
   showSlide(slide,false);
-  if (fromClick && matchMedia('(max-width: 740px)').matches) byId('lecture-viewer').focus();
+  if (fromClick && expanded) finishSelection();
+  else if (fromClick && matchMedia('(max-width: 740px)').matches) byId('lecture-viewer').focus();
 }
 
 function restoreLocation() {
@@ -490,9 +506,10 @@ function setupLectureSidebarResize(sidebar) {
     update();
   }).observe(layout);
   update();
+  return handle;
 }
 
-setupLectureSidebarResize(thumbnailHome);
+const resizeHandle=setupLectureSidebarResize(library);
 
 const deckList = byId('lecture-list');
 const deckGroups = new Map();
@@ -529,7 +546,8 @@ for (const deck of lectureCatalog) {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (position.deck === deck) {
-      byId('lecture-viewer').focus();
+      if (expanded) finishSelection();
+      else byId('lecture-viewer').focus();
       return;
     }
     showDeck(deck,validSlide(visits.slides[deck.id],deck) || 1,true);
@@ -570,13 +588,35 @@ byId('lecture-search').addEventListener('input',event=>{
   picker.disabled = visible === 0;
   picker.value = links.get(position.deck.id).hidden ? '' : position.deck.id;
 });
-browseDecks.addEventListener('click',()=>setSlideSidebar(false));
+browseDecks.addEventListener('click',()=>{
+  setSlideSidebar(false);
+  if (expanded) revealSelection();
+});
+// Follow this subject's slide hits in place so the browser keeps fullscreen.
+document.addEventListener('click',event=>{
+  if (!expanded || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hit=event.target.closest('.site-finder .finder-results a');
+  if (!hit) return;
+  const url=new URL(hit.href);
+  if (url.origin!==location.origin || url.pathname!==location.pathname) return;
+  const deck=lectureCatalog.find(item=>item.id===url.searchParams.get('deck'));
+  const slide=deck && validSlide(url.searchParams.get('slide'),deck);
+  if (!slide) return;
+  event.preventDefault();
+  hit.closest('dialog').close();
+  const filter=byId('lecture-search');
+  filter.value='';
+  filter.dispatchEvent(new Event('input'));
+  showDeck(deck,slide,true);
+  if (railOpen) revealSelection();
+});
 browseSlides.addEventListener('click',()=>setSlideSidebar(true));
 fullscreen.addEventListener('click',toggleFullscreen);
 document.addEventListener('fullscreenchange',onFullscreenChange);
 document.addEventListener('keydown',event=>{
+  if (document.querySelector('dialog[open]')) return;
   if (event.key === 'Escape' && expanded && document.fullscreenElement !== panel && !event.defaultPrevented) exitSlideFullscreen();
-  if (!inFullscreen() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.closest('.lecture-library') || !inFullscreen() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target.closest('input, select, [role="combobox"], [role="listbox"]')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
