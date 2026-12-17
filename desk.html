@@ -17,16 +17,16 @@
 <script defer src="drive-sync.js?v=terms1"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="finder.js?v=terms1"></script>
-<link rel="stylesheet" href="desk.css?v=terms1">
+<link rel="stylesheet" href="desk.css?v=quiet1">
 <script defer src="saved-catalog.js?v=java1"></script>
-<link rel="stylesheet" href="setup.css?v=1">
+<link rel="stylesheet" href="setup.css?v=3">
 <script defer src="subject-icons.js?v=1"></script>
-<script defer src="setup.js?v=2"></script>
-<script defer src="desk.js?v=terms1"></script>
+<script defer src="setup.js?v=3"></script>
+<script defer src="desk.js?v=quiet1"></script>
 <link rel="stylesheet" href="account.css?v=1">
 <script defer src="account.js?v=terms1"></script>
 </head>
-<body>
+<body id="desk">
 <a class="skip" href="#subjects">Skip to subjects</a>
 <header class="top home-top">
   <div class="top-inner">
@@ -47,14 +47,12 @@
     <a class="path-link" href="desk.html?choose" id="path-label"></a></div>
     <div class="total-progress"><span id="desk-total"></span><progress aria-label="Total questions completed" value="0" max="266"></progress></div>
   </div>
-  <ul class="desk-grid">
-    <li class="launch"><div class="orbit" aria-hidden="true"></div>
-      <span class="launch-label">Across all subjects</span>
-      <h2>Find a topic</h2><p>Search slides, questions and diagrams in one place.</p>
-      <button type="button" data-open-finder>Search Exam Desk <svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </li>
-  </ul>
-  <footer class="desk-footer"><a href="./">About Exam Desk</a><a href="faq.html">Contributor FAQ</a><a href="desk.html?all" id="all-link">All subjects</a><a href="#account" data-account>Study account</a><a href="drive-backup.html">Google Drive backup</a><a href="privacy.html">Privacy</a></footer>
+  <div class="launch" hidden>
+    <span class="launch-label"></span><h2></h2>
+    <a><svg class="glyph" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <ul class="desk-grid" aria-label="Subjects"></ul>
+  <footer class="desk-footer"><a href="./">About</a><a href="faq.html">Contributor FAQ</a><a href="desk.html?all" id="all-link">All subjects</a><a href="drive-backup.html">Drive backup</a><a href="privacy.html">Privacy</a></footer>
 </main>
 <dialog id="library" aria-labelledby="library-title" class="site-finder">
  <header class="finder-heading"><h2 id="library-title">Saved across subjects</h2><form method="dialog"><button class="secondary">Close</button></form></header>

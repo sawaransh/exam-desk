@@ -113,10 +113,8 @@
     try { return JSON.parse(localStorage.getItem(studyDataKeys[name]))||{}; } catch { return {}; }
   }
   const bank=new Map(savedCatalog.map(row=>[row.prefix,row]));
-  const initial = launch.cloneNode(true);
   function resume(cards) {
-    const item = initial.cloneNode(true);
-    launch.replaceChildren(...item.childNodes);
+    launch.hidden=true;
     let last;
     try { last = JSON.parse(localStorage.getItem(key)); } catch {}
     if (!last || !last.title) return;
@@ -137,11 +135,11 @@
     if (!match) return;
     get('.launch-label').textContent=last.label;
     get('.launch h2').textContent=last.title;
-    get('.launch p').textContent=last.detail;
-    const link=document.createElement('a');
+    const link=get('.launch a');
     link.href=last.page+(params.size?'?'+params:'');
-    link.append('Continue ',get('.launch svg'));
-    get('.launch button').replaceWith(link);
+    link.replaceChildren('Continue ',link.querySelector('svg'));
+    link.setAttribute('aria-label','Continue '+last.title);
+    launch.hidden=false;
   }
   function dashboard() {
     const cards=[...document.querySelectorAll('.subject-card')];
@@ -186,8 +184,8 @@
       total+=ids.length;
       card.querySelector('progress').max=ids.length;
       card.querySelector('progress').value=completed;
-      card.querySelector('.course-score').textContent=completed+' of '+ids.length+' done';
-      card.querySelector('.course-rate').textContent=Math.round(100*completed/ids.length)+'%';
+      card.querySelector('.course-score').textContent=completed+' / '+ids.length;
+      card.querySelector('.course-rate').textContent=' questions done';
     }
     get('.total-progress').hidden=!total;
     get('.total-progress progress').max=total || 1;

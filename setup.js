@@ -23,23 +23,33 @@
     const li=document.createElement('li');
     li.className='subject-card';
     li.dataset.course=course.prefix;
-    li.style.setProperty('--tone',course.tone || '#394fbd');
     const art=subjectIcons[course.id] || '<path d="M10 13h20l6 5 6-5h20v37H42l-6 5-6-5H10zM36 18v37"/>';
     li.innerHTML='<a class="subject-link"><span class="subject-id"></span>'+
       '<svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>'+
       '<h2></h2><span class="subject-progress"><span class="course-score"></span><span class="course-rate"></span></span>'+
-      '<progress value="0" max="1"></progress></a><div class="shortcuts"></div>';
+      '<progress value="0" max="1"></progress></a>'+
+      '<details class="subject-options"><summary><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.55"/><circle cx="10" cy="10" r="1.55"/><circle cx="16" cy="10" r="1.55"/></svg></summary><div class="shortcuts"></div></details>';
+    const options=li.querySelector('details');
+    const summary=options.querySelector('summary');
+    summary.title='Open a section of '+course.name;
+    summary.setAttribute('aria-label',summary.title);
+    options.addEventListener('toggle',()=>{
+      if (!options.open) return;
+      const box=summary.getBoundingClientRect();
+      const below=window.innerHeight-box.bottom;
+      options.classList.toggle('above',below<options.querySelector('.shortcuts').offsetHeight+12 && box.top>below);
+    });
     li.querySelector('a').href=course.href;
     li.querySelector('.subject-id').textContent=course.code;
     li.querySelector('h2').textContent=course.name;
     li.querySelector('progress').setAttribute('aria-label',course.code+' questions completed');
-    for (const [part,title] of [['papers',course.practice?'Practice':'Papers'],['lectures','Lectures'],['diagrams','Diagrams'],['formulas','Formulas']]) {
+    for (const [part,title] of [['papers',course.practice?'Practice':'Papers'],['lectures','Lectures'],['diagrams','Diagrams'],['formulas','Formulas'],['syllabus','Syllabus']]) {
       if (!course.pages[part]) continue;
       const a=document.createElement('a');
       a.href=course.pages[part];
       a.title=title;
       a.setAttribute('aria-label',course.code+' '+title);
-      a.innerHTML=subjectIcons[title];
+      a.innerHTML=subjectIcons[title] || '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></svg>';
       a.append(title);
       li.querySelector('.shortcuts').append(a);
     }
@@ -48,12 +58,23 @@
   if (list.length) {
     document.getElementById('subjects').hidden=false;
     const label=document.getElementById('path-label');
-    label.textContent=all?'Choose branch':selected.branch+' · Semester '+selected.semester+'  ▾';
+    label.textContent=all?'Choose branch':selected.branch+' · Semester '+selected.semester;
     label.setAttribute('aria-label',label.textContent+' · Change branch or semester');
-    document.getElementById('home-title').textContent=all?'All subjects':'Your subjects';
+    document.getElementById('home-title').textContent=all?'All subjects':'Subjects';
     const browse=document.getElementById('all-link');
     if (all) {browse.textContent='My desk';browse.href='desk.html';}
     document.querySelector('.desk-grid').append(...list.map(card));
+    const dismiss=event=>{
+      const open=document.querySelector('.subject-options[open]');
+      if (open && !open.contains(event.target)) open.open=false;
+    };
+    document.addEventListener('click',dismiss);
+    document.addEventListener('focusin',dismiss);
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape') return;
+      const open=document.querySelector('.subject-options[open]');
+      if(open) {open.open=false;open.querySelector('summary').focus();}
+    });
     return;
   }
   setup.hidden=false;
@@ -79,21 +100,23 @@
     setup.querySelector('.desk-footer a').hidden=true;
     return;
   }
-  progress.innerHTML='<span>Step '+(branch?'2':'1')+' of 2</span><i></i><i class="'+(branch?'':'future')+'"></i>';
+  progress.innerHTML='<span>Step '+(branch?'2':'1')+' of 2</span>';
   if (branch) {
     desc.textContent=branch+' · '+branches[branch].name;
     area.classList.add('semester-picks');
+    if (!Object.values(branches[branch].terms).some(courses=>courses.length)) desc.textContent+=' · Coming soon';
     for(let n=1;n<=curriculum.semesterCount;n++) {
       const count=forTerm(branch,n).length;
       const a=document.createElement('a');
       a.href=url(branch,n);
       a.className='semester-option'+(count?' ready':'');
       a.innerHTML='<strong>Semester '+n+'</strong><span>'+countLabel(count)+'</span>';
+      if (!count) a.querySelector('span').classList.add('sr');
       if (previous?.branch===branch && previous.semester===n) a.setAttribute('aria-current','true');
       area.append(a);
     }
   } else {
-    desc.textContent='Pick your programme at Thapar. You can change this anytime.';
+    desc.hidden=true;
     area.classList.add('branch-picks');
     for(const [id,info] of Object.entries(branches)) {
       const a=document.createElement('a');

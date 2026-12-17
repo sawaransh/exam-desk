@@ -30,7 +30,7 @@ Exam Desk is a free, student-built revision site for Thapar students. Pick a pas
 
 ## Find your subject
 
-Choose **Get started → COPC → Semester 5** for the current eight subjects. ECE is ready for contributions. Your branch and semester stay in this browser under your guest or signed-in profile. Use the selector beside **Your subjects** to switch. **Saved** and **All subjects** remain available across semesters.
+Choose **Get started → COPC → Semester 5** for the current eight subjects. ECE is ready for contributions. Your branch and semester stay in this browser under your guest or signed-in profile. Use the selector beside **Subjects** to switch. Select a subject to open it, or use its **…** menu to jump to a section. **Saved** and **All subjects** remain available across semesters.
 
 | Course | Start studying |
 | --- | --- |
