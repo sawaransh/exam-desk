@@ -92,3 +92,34 @@
   [data-subject=ucs553] .lecture-hero .secondary {padding:5px 9px;min-height:30px;font-size:.8rem}
   [data-subject=ucs553] #slide-status {font-size:.75rem}
 }
+
+#java-sets {display:flex;gap:2px;background:var(--surface-low);padding:3px;border-radius:10px}
+#java-sets a,.java-index .java-top a,#java-pdf {font-size:.81rem;font-weight:620;color:var(--primary);text-decoration:none}
+#java-sets a {flex:auto;text-align:center;padding:9px 2px;border-radius:8px;color:var(--muted)}
+#java-sets a:hover {color:var(--primary)}
+#java-sets a[aria-current] {background:var(--primary-container);color:var(--on-primary-container)}
+.java-index .java-top a:hover,#java-pdf:hover {text-decoration:underline}
+.java-body pre:has(#java-given) {background:var(--surface-low);margin:0 0 16px;border-radius:10px}
+.java-practice [hidden] {display:none!important}
+#java-dialog {padding:0;border:0;width:min(960px,96vw);max-width:96vw;max-height:94dvh;background:var(--surface);color:var(--ink);border-radius:14px;overflow:hidden}
+#java-dialog::backdrop {background:rgb(12 16 30 / .58)}
+#java-dialog[open] {display:flex;flex-direction:column}
+#java-dialog form {padding:10px 14px;font-size:.94rem}
+#java-pages {position:relative;overflow:auto;overscroll-behavior:contain;background:var(--surface-high)}
+#java-pages img {display:block;width:100%;aspect-ratio:596/840;cursor:zoom-in}
+#java-pages img+img {margin-top:10px}
+@media(max-width:760px) {
+  #java-position {flex-basis:100%}
+  #java-preview {margin-right:auto}
+  .java-controls {justify-content:flex-end}
+  .java-body .java-top #java-source {font-size:.76rem;padding:5px}
+  #java-dialog form {font-size:.83rem;padding:8px}
+}
+
+#java-pages.enlarged img {width:180%;cursor:zoom-out}
+#java-picker {padding-right:25px;text-overflow:ellipsis}
+#java-dialog #java-zoom {font-size:.8rem;padding:5px 8px;min-height:32px}
+@media(max-width:510px) {
+  #java-paper-name {flex-basis:100%}
+  #java-pdf {margin-right:auto}
+}

@@ -18,7 +18,7 @@ const curriculum = {
     ucs420: {name:'Cognitive Computing', prefix:'', tone:'#6155cc'},
     ucs421: {name:'Ethics and Risk Mitigation in AI', prefix:'erm-', tone:'#138578', papers:'erm-question-1.html'},
     ucs503: {name:'Software Engineering', prefix:'ucs503-', tone:'#3168c7'},
-    ucs553: {name:'Enterprise Web Application', prefix:'ucs553-', tone:'#ba541c', start:'lectures', practice:true},
+    ucs553: {name:'Enterprise Web Application', prefix:'ucs553-', tone:'#ba541c'},
     ucs510: {name:'Computer Architecture and Organization', prefix:'cao-', tone:'#b05a25'},
     utd004: {name:'Campus 2 Corporate', prefix:'c2c-', tone:'#197950', formulas:true},
     ucs548: {name:'Data Science', prefix:'ds-', tone:'#aa4476', diagrams:false, syllabus:false},

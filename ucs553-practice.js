@@ -2,7 +2,9 @@
   const el = name=>document.getElementById('java-'+name);
   const view = document.querySelector('.java-main');
   const unitNames = ['Foundations','Exceptions and collections','Files and logging','JDBC','JavaFX'];
-  let current, downloadUrl, copyTimer;
+  const paperKey = q=>q.paper.key || 'practice';
+  const inPaper = key=>questions.filter(q=>paperKey(q)===key);
+  let current, pool, downloadUrl, copyTimer;
   const temporary = new Map();
   function read(field) {
     const fallback = field==='remarks' ? {} : [];
@@ -35,12 +37,12 @@
     const list = el('list'), picker = el('picker');
     const query = el('filter').value.trim().toLowerCase();
     const done = new Set(read('done')), saved = new Set(read('saved'));
-    const match = questions.filter(q=>[q.number,q.subtopic,q.file,q.prompt,q.source,q.paper.name].join(' ').toLowerCase().includes(query));
+    const match = pool.filter(q=>['Q'+q.number,q.subtopic,q.file,q.prompt,q.given,q.source,q.paper.name,...q.topics].join(' ').toLowerCase().includes(query));
     list.replaceChildren();
     picker.replaceChildren();
     let unit;
     for (const q of match) {
-      if (q.paper.name!==unit) {
+      if (!q.paper.key && q.paper.name!==unit) {
         unit = q.paper.name;
         const heading = document.createElement('h3');
         heading.textContent = unit+' · '+unitNames[Number(unit.slice(-1))-1];
@@ -56,11 +58,11 @@
       list.append(link);
       picker.add(new Option(status+label,q.id));
     }
-    if (!match.length) list.textContent = 'No matching exercises.';
-    if (!match.includes(current)) picker.add(new Option(match.length?'Choose an exercise':'No matching exercises',''),0);
+    if (!match.length) list.textContent = 'No matching questions.';
+    if (!match.includes(current)) picker.add(new Option(match.length?'Choose a question':'No matching questions',''),0);
     picker.value = match.includes(current) ? current.id : '';
     picker.disabled = !match.length;
-    el('total').textContent = questions.filter(q=>done.has(q.id)).length+' / '+questions.length+' done';
+    el('total').textContent = pool.filter(q=>done.has(q.id)).length+' / '+pool.length+' done';
     el('done').checked = done.has(current.id);
     el('star').textContent = saved.has(current.id) ? '★' : '☆';
     el('star').setAttribute('aria-pressed',String(saved.has(current.id)));
@@ -70,11 +72,25 @@
     if (document.activeElement!==el('notes')) el('notes').value = read('remarks')[current.id] || '';
   }
   function render(q) {
+    const key = paperKey(q);
+    if (!current || key!==paperKey(current)) {
+      el('filter').value = '';
+      pool = inPaper(key);
+      for (const tab of el('sets').children) {
+        if (tab.dataset.paper===key) tab.setAttribute('aria-current','page');
+        else tab.removeAttribute('aria-current');
+      }
+    }
     current = q;
-    const i = questions.indexOf(q);
-    el('position').textContent = q.paper.name+' · Q'+q.number+' of '+questions.length;
+    const i = pool.indexOf(q);
+    el('preview').hidden = !q.paper.key;
+    el('given').parentElement.hidden = !q.given;
+    el('given').replaceChildren(javaReader.highlight(q.given || ''));
+    el('program').closest('.java-code').hidden = !q.data;
+    el('result').hidden = el('output').hidden = !q.output;
+    el('position').textContent = q.paper.name+' · Q'+q.number+' of '+pool.length;
     el('prev').disabled = i===0;
-    el('next').disabled = i===questions.length-1;
+    el('next').disabled = i===pool.length-1;
     el('source').textContent = q.source;
     el('title').textContent = q.subtopic;
     document.title = q.subtopic+' · UCS 553 · Exam Desk';
@@ -84,7 +100,7 @@
     el('program').replaceChildren(javaReader.highlight(q.data));
     el('program').parentElement.scrollLeft = 0;
     el('name').textContent = q.file;
-    el('result').textContent = q.paper.name==='Unit 5' ? 'Expected behavior' : 'Expected output';
+    el('result').textContent = q.paper.name==='Unit 5' || q.data.includes('extends Application') ? 'Expected behavior' : 'Expected output';
     el('output').textContent = q.output;
     el('copy').textContent = 'Copy';
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
@@ -105,7 +121,7 @@
     view.scrollTop = 0;
     try {
       localStorage.setItem(studyProfile.prefix+'exam-desk.resume.v1',JSON.stringify({
-        page:'ucs553-exam-papers.html',question:q.id,label:'UCS 553 · Q'+q.number,title:q.subtopic,detail:'Java practice · '+q.paper.name
+        page:'ucs553-exam-papers.html',question:q.id,label:'UCS 553 · Q'+q.number,title:q.subtopic,detail:q.paper.name
       }));
     } catch {}
   }
@@ -115,8 +131,47 @@
     render(q);
   }
   function restore() {
-    const id = new URLSearchParams(location.search).get('question');
-    render(questions.find(q=>q.id===id) || questions[0]);
+    const params = new URLSearchParams(location.search);
+    const first = key=>questions.find(q=>paperKey(q)===key);
+    render(questions.find(q=>q.id===params.get('question')) ||
+      first(params.get('paper')) || first('mst-sep26'));
+  }
+  el('sets').addEventListener('click',event=>{
+    const tab = event.target.closest('[data-paper]');
+    if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(inPaper(tab.dataset.paper)[0]);
+  });
+  function setZoom(enlarged, point) {
+    const viewer = el('pages');
+    const x = point ? point.clientX - viewer.getBoundingClientRect().left : viewer.clientWidth / 2;
+    const y = point ? point.clientY - viewer.getBoundingClientRect().top : viewer.clientHeight / 2;
+    const left = (viewer.scrollLeft + x) / viewer.scrollWidth;
+    const top = (viewer.scrollTop + y) / viewer.scrollHeight;
+    viewer.classList.toggle('enlarged', enlarged);
+    el('zoom').textContent = enlarged ? 'Fit page' : 'Zoom in';
+    el('zoom').setAttribute('aria-pressed', String(enlarged));
+    viewer.scrollLeft = left * viewer.scrollWidth - x;
+    viewer.scrollTop = top * viewer.scrollHeight - y;
+  }
+  el('zoom').onclick = ()=>setZoom(!el('pages').classList.contains('enlarged'));
+  el('pages').onclick = e=>setZoom(!e.currentTarget.classList.contains('enlarged'),e);
+  el('preview').onclick = ()=>{
+    const path = 'papers/ucs553-'+current.paper.key;
+    const viewer = el('pages');
+    const pages = [1,2].map(n=>{
+      const img = new Image();
+      img.alt = current.paper.name+' · Page '+n;
+      img.src = path+'-'+n+'.jpg';
+      return img;
+    });
+    el('pdf').href = path+'.pdf';
+    el('paper-name').textContent = (current.paper.key==='mock' ? 'Full-course mock' : 'MST · 24 Sep 2026')+' · 30 marks · 2 hours';
+    viewer.replaceChildren(...pages);
+    el('dialog').showModal();
+    setZoom(false);
+    viewer.scrollTop = current.page===2 ? pages[1].offsetTop : 0;
+    viewer.scrollLeft = 0;
   }
   el('list').addEventListener('click',event=>{
     const link = event.target.closest('a');
@@ -127,8 +182,8 @@
   });
   el('filter').oninput = index;
   el('picker').onchange = e=>go(questions.find(q=>q.id===e.target.value));
-  el('prev').onclick = ()=>go(questions[questions.indexOf(current)-1]);
-  el('next').onclick = ()=>go(questions[questions.indexOf(current)+1]);
+  el('prev').onclick = ()=>go(pool[pool.indexOf(current)-1]);
+  el('next').onclick = ()=>go(pool[pool.indexOf(current)+1]);
   el('done').onchange = ()=>toggle('done');
   el('star').onclick = ()=>toggle('saved');
   el('notes').oninput = e=>{

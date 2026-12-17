@@ -51,7 +51,10 @@
     questions+=papers.length;
     visuals+=figures.length;
     if (course.practice || prefix==='erm-') continue;
-    for (const [,label] of papers) pastPapers.add(prefix+label.split(' · Q')[0]);
+    for (const [,label] of papers) {
+      if (prefix==='ucs553-' && / · (Unit \d+|Mock) · /.test(label)) continue;
+      pastPapers.add(prefix+label.split(' · Q')[0]);
+    }
   }
   document.querySelector('#paper-count').textContent=pastPapers.size;
   document.querySelector('#question-count').textContent=questions;

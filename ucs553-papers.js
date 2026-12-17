@@ -624,5 +624,561 @@ const questions = [
         25
       ]
     ]
+  },
+  {
+    "id": "ucs553-mst-sep26-1",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "1",
+    "page": 1,
+    "subtopic": "Exceptions, JVM, JRE and Maven",
+    "topics": [
+      "Exceptions",
+      "Java platform",
+      "Maven"
+    ],
+    "source": "5 marks · CO1, CO2 · L2, L3",
+    "prompt": "(a) Write two differences between checked and unchecked exceptions. (1 mark)\n(b) Explain the difference between JVM and JRE. (2 marks)\n(c) Why is a .class file generally considered platform-independent while the JVM implementation is platform-dependent? (1 mark)\n(d) Discuss the purpose of Maven’s dependency management feature. (1 mark)",
+    "given": "",
+    "answer": "(a) Checked exceptions such as IOException must be caught or declared with throws. Unchecked exceptions such as IllegalArgumentException have no such compile-time requirement. In the hierarchy, RuntimeException and Error and their subclasses are unchecked. Other Throwable subclasses are checked. Both kinds can occur at runtime.\n\n(b) The Java Virtual Machine loads and verifies bytecode, executes it through interpretation or JIT compilation, and manages memory and garbage collection. The Java Runtime Environment supplies the JVM together with the standard class libraries and supporting runtime files. For example, the VM executes a call to ArrayList.add while the runtime supplies the ArrayList implementation.\n\n(c) javac emits bytecode for a common virtual instruction set. Any compatible JVM can execute the same class file. The JVM implementation uses native instructions and operating system services specific to the target CPU and OS.\n\n(d) Maven resolves declared libraries and their transitive dependencies from repositories. A dependencyManagement section centralizes versions across modules so builds use consistent releases. A managed entry alone does not add the library to a module’s classpath.",
+    "file": "",
+    "data": "",
+    "output": "",
+    "links": [
+      [
+        "ucs553-l06",
+        3
+      ],
+      [
+        "ucs553-l01",
+        4
+      ],
+      [
+        "ucs553-l01",
+        6
+      ],
+      [
+        "ucs553-l05",
+        22
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mst-sep26-2",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "2",
+    "page": 1,
+    "subtopic": "Hospital billing and dynamic dispatch",
+    "topics": [
+      "Abstract classes",
+      "Interfaces",
+      "Polymorphism"
+    ],
+    "source": "5 marks · CO1, CO2 · L6",
+    "prompt": "A hospital application processes services with a service ID, name and cost. A consultation stores hours and the hourly rate. A diagnostic service stores the test name and charge. Consultations receive a 10% discount and diagnostics receive 15%. Calculate their totals differently and provide a common display method.\n\n(a) Design the Java program using abstract classes, inheritance and interfaces. (3.5 marks)\n(b) Create objects of different classes in main and demonstrate dynamic method dispatch. (1.5 marks)",
+    "given": "",
+    "answer": "(a) Billable specifies the calculation contract. Service stores the common fields and implements display once. Its two concrete subclasses supply the calculation. For two hours at 500, the gross charge is 2 × 500 = 1,000 and the net is 1,000 × 0.90 = 900. A test costing 800 gives 800 × 0.85 = 680.\n\n(b) Each array element has declared type Service. When display calls total(), Java selects the implementation for the actual Consultation or Diagnostic object at runtime. No type test or cast is needed.",
+    "file": "Hospital.java",
+    "data": "interface Billable {\n    double total();\n}\n\nabstract class Service implements Billable {\n    private final int id;\n    private final String name;\n    protected final double cost;\n\n    Service(int id, String name, double cost) {\n        this.id = id;\n        this.name = name;\n        this.cost = cost;\n    }\n\n    void display() {\n        System.out.printf(java.util.Locale.ROOT,\n            \"%d %s | gross %.2f | net %.2f%n\", id, name, cost, total());\n    }\n}\n\nclass Consultation extends Service {\n    final double hours, rate;\n    Consultation(int id, double hours, double rate) {\n        super(id, \"Consultation\", hours * rate);\n        this.hours = hours;\n        this.rate = rate;\n    }\n    public double total() { return cost * 0.90; }\n}\n\nclass Diagnostic extends Service {\n    final String testName;\n    final double charge;\n    Diagnostic(int id, String testName, double charge) {\n        super(id, \"Diagnostic \" + testName, charge);\n        this.testName = testName;\n        this.charge = charge;\n    }\n    public double total() { return charge * 0.85; }\n}\n\npublic class Hospital {\n    public static void main(String[] args) {\n        Service[] services = {\n            new Consultation(1, 2, 500), new Diagnostic(2, \"CBC\", 800)\n        };\n        for (Service s : services) s.display();\n    }\n}",
+    "output": "1 Consultation | gross 1000.00 | net 900.00\n2 Diagnostic CBC | gross 800.00 | net 680.00",
+    "links": [
+      [
+        "ucs553-l04",
+        14
+      ],
+      [
+        "ucs553-l04",
+        22
+      ],
+      [
+        "ucs553-l04",
+        26
+      ],
+      [
+        "ucs553-l04",
+        31
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mst-sep26-3",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "3",
+    "page": 1,
+    "subtopic": "Bank transfer and custom exceptions",
+    "topics": [
+      "Exception handling",
+      "finally"
+    ],
+    "source": "5 marks · CO2 · L3",
+    "prompt": "Consider the banking method below.\n\n(a) Define a suitable checked or unchecked InsufficientBalanceException and explain your choice. (1.5 marks)\n(b) Write a complete main method invoking transfer and handling IllegalArgumentException and InsufficientBalanceException separately. (2.5 marks)\n(c) Use finally to print “Transfer session over” regardless of whether an exception occurs. (1 mark)",
+    "given": "static void transfer(double balance, double amount) {\n    if (amount <= 0)\n        throw new IllegalArgumentException(\"Invalid amount\");\n    if (amount > balance)\n        throw new InsufficientBalanceException(\"Insufficient balance\");\n    balance = balance - amount;\n    System.out.println(\"Remaining balance: \" + balance);\n}",
+    "answer": "(a) Insufficient funds are a recoverable business condition. A checked exception forces the caller to decide how to handle it. Extend Exception, pass the message to super and add throws InsufficientBalanceException to transfer. An invalid argument remains unchecked.\n\n(b) With balance 1,000, an amount of 0 fails the first check. An amount of 1,250 fails the second. For 250 the method prints 1,000 − 250 = 750. Each call receives a copy of the balance.\n\n(c) Put finally inside the loop so the closing message appears once per attempt, including the successful one.",
+    "file": "Bank.java",
+    "data": "class InsufficientBalanceException extends Exception {\n    InsufficientBalanceException(String message) { super(message); }\n}\n\npublic class Bank {\n    static void transfer(double balance, double amount)\n            throws InsufficientBalanceException {\n        if (amount <= 0)\n            throw new IllegalArgumentException(\"Invalid amount\");\n        if (amount > balance)\n            throw new InsufficientBalanceException(\"Insufficient balance\");\n        balance -= amount;\n        System.out.println(\"Remaining balance: \" + balance);\n    }\n\n    public static void main(String[] args) {\n        for (double amount : new double[]{0, 1250, 250}) {\n            try {\n                transfer(1000, amount);\n            } catch (IllegalArgumentException e) {\n                System.out.println(e.getMessage());\n            } catch (InsufficientBalanceException e) {\n                System.out.println(e.getMessage());\n            } finally {\n                System.out.println(\"Transfer session over\");\n            }\n        }\n    }\n}",
+    "output": "Invalid amount\nTransfer session over\nInsufficient balance\nTransfer session over\nRemaining balance: 750.0\nTransfer session over",
+    "links": [
+      [
+        "ucs553-l06",
+        18
+      ],
+      [
+        "ucs553-l06",
+        19
+      ],
+      [
+        "ucs553-l06",
+        25
+      ],
+      [
+        "ucs553-l06",
+        29
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mst-sep26-4",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "4",
+    "page": 2,
+    "subtopic": "Raw lists and a generic container",
+    "topics": [
+      "Generics",
+      "ArrayList"
+    ],
+    "source": "5 marks · CO2 · L4",
+    "prompt": "(a) Discuss the output of the given program and justify your answer. (2 marks)\n\n(b) Implement DataContainer<T> to store a collection of values of type T. Provide methods to add a value, display all values, return the count and return the first value. (3 marks)",
+    "given": "import java.util.*;\npublic class Test {\n    public static void main(String[] args) {\n        List<String> ls = new ArrayList<>();\n        List raw = ls;\n        raw.add(42);\n        String s = ls.get(0);\n        System.out.println(s);\n    }\n}",
+    "answer": "(a) The program compiles with an unchecked call warning. raw and ls point to the same list. The raw reference bypasses the generic check and 42 is boxed as an Integer. Reading ls.get(0) into a String causes an implicit cast to String. It throws ClassCastException before println runs, so nothing is printed to standard output.\n\n(b) A private List<T> keeps insertions and retrievals type safe. size() returns the count. Check for an empty list before fetching index 0. The output below belongs to the container demonstration.",
+    "file": "DataContainer.java",
+    "data": "import java.util.*;\n\npublic class DataContainer<T> {\n    private final List<T> values = new ArrayList<>();\n\n    void add(T value) { values.add(value); }\n    void display() {\n        for (T value : values) System.out.println(value);\n    }\n    int count() { return values.size(); }\n    T first() {\n        if (values.isEmpty()) throw new NoSuchElementException(\"Empty\");\n        return values.get(0);\n    }\n\n    public static void main(String[] args) {\n        DataContainer<String> c = new DataContainer<>();\n        c.add(\"Java\");\n        c.add(\"JDBC\");\n        c.display();\n        System.out.println(c.count());\n        System.out.println(c.first());\n    }\n}",
+    "output": "Java\nJDBC\n2\nJava",
+    "links": [
+      [
+        "ucs553-l07",
+        91
+      ],
+      [
+        "ucs553-l07",
+        94
+      ],
+      [
+        "ucs553-l07",
+        100
+      ],
+      [
+        "ucs553-l07",
+        109
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mst-sep26-5",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "5",
+    "page": 2,
+    "subtopic": "Unique rolls, CGPA ordering and removal",
+    "topics": [
+      "HashMap",
+      "Comparator",
+      "Iterator"
+    ],
+    "source": "5 marks · CO2 · L3, L4",
+    "prompt": "Each student has a roll number, name, department and CGPA. Keep roll numbers unique and support different display orders.\n\n(a) Store the students using an appropriate generic collection, preventing duplicate rolls. (2 marks)\n(b) Write two Comparator<Student> implementations or equivalent lambdas to sort by decreasing CGPA. (1.5 marks)\n(c) Traverse with an Iterator and remove students with CGPA below 5.0 without causing ConcurrentModificationException. (1.5 marks)",
+    "given": "",
+    "answer": "(a) Key a HashMap by roll number. putIfAbsent preserves the first student if the same roll is entered twice. A list copied from the values can be sorted without changing the lookup table.\n\n(b) Double.compare(b.cgpa, a.cgpa) reverses the numeric comparison. The second comparator reverses only the CGPA comparison, then breaks ties by ascending roll. Both place higher scores first.\n\n(c) Call next once and then remove through that same iterator on the map’s live values view. This removes the underlying entry safely. Exactly 5.0 stays. Rebuild the display list after removal so a stale copy cannot show deleted students.",
+    "file": "Roster.java",
+    "data": "import java.util.*;\n\nclass Student {\n    final int roll;\n    final String name, dept;\n    final double cgpa;\n    Student(int roll, String name, String dept, double cgpa) {\n        this.roll = roll;\n        this.name = name;\n        this.dept = dept;\n        this.cgpa = cgpa;\n    }\n}\n\npublic class Roster {\n    public static void main(String[] args) {\n        Map<Integer, Student> students = new HashMap<>();\n        for (Student s : new Student[]{\n            new Student(1, \"Asha\", \"CSE\", 8.8),\n            new Student(2, \"Dev\", \"ECE\", 4.9),\n            new Student(1, \"Duplicate\", \"CSE\", 9.6),\n            new Student(3, \"Riya\", \"ECE\", 5.0)\n        }) students.putIfAbsent(s.roll, s);\n\n        Comparator<Student> byScore =\n            (a, b) -> Double.compare(b.cgpa, a.cgpa);\n        Comparator<Student> byScoreThenRoll = Comparator\n            .comparingDouble((Student s) -> s.cgpa).reversed()\n            .thenComparingInt(s -> s.roll);\n\n        List<Student> order = new ArrayList<>(students.values());\n        order.sort(byScore);\n        for (Student s : order) System.out.println(s.name + \" \" + s.cgpa);\n\n        Iterator<Student> it = students.values().iterator();\n        while (it.hasNext()) {\n            if (it.next().cgpa < 5.0) it.remove();\n        }\n        order = new ArrayList<>(students.values());\n        order.sort(byScoreThenRoll);\n        for (Student s : order) System.out.println(\"Kept \" + s.name);\n    }\n}",
+    "output": "Asha 8.8\nRiya 5.0\nDev 4.9\nKept Asha\nKept Riya",
+    "links": [
+      [
+        "ucs553-l07",
+        59
+      ],
+      [
+        "ucs553-l07",
+        78
+      ],
+      [
+        "ucs553-l07",
+        82
+      ],
+      [
+        "ucs553-l07",
+        85
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mst-sep26-6",
+    "paper": {
+      "code": "UCS553",
+      "name": "MST · Sep 2026",
+      "key": "mst-sep26"
+    },
+    "number": "6",
+    "page": 2,
+    "subtopic": "Debugging checked exceptions and overloads",
+    "topics": [
+      "Checked exceptions",
+      "Overloading",
+      "Inheritance"
+    ],
+    "source": "5 marks · CO1, CO2 · L4",
+    "prompt": "(a) Identify the error, if any, and correct the marks validation program. (2.5 marks)\n(b) Identify the compile-time error, if any, and correct the salary program. (2.5 marks)",
+    "given": "// (a)\nclass InvalidMarksException extends Exception {\n    InvalidMarksException(String msg) { super(msg); }\n}\nclass Student {\n    static void checkMarks(int marks) {\n        if (marks < 0 || marks > 100) {\n            throw new InvalidMarksException(\"Invalid Marks\");\n        }\n        System.out.println(\"Valid Marks\");\n    }\n    public static void main(String[] args) {\n        try { checkMarks(120); }\n        catch (Exception e) { System.out.println(e.getMessage()); }\n    }\n}\n\n// (b)\nclass Employee {\n    void calculateSalary() { System.out.println(\"Employee Salary\"); }\n}\nclass Manager extends Employee {\n    void calculateSalary(int bonus) {\n        System.out.println(\"Manager Salary + Bonus: \" + bonus);\n    }\n}\nclass Test {\n    public static void main(String[] args) {\n        Employee e = new Manager();\n        e.calculateSalary(5000);\n    }\n}",
+    "answer": "(a) InvalidMarksException extends Exception and is checked. checkMarks throws it without catching or declaring it. The caller’s catch does not discharge the method’s own obligation. Add throws InvalidMarksException to the declaration. Now 120 exceeds 100, so the catch prints Invalid Marks. The valid branch is skipped.\n\n(b) Employee declares only calculateSalary(). Manager adds an overload with an int parameter. Overload resolution uses the declared reference type Employee, which has no applicable one-argument method. Runtime dispatch occurs only after a signature has been selected. Declare the reference as Manager. Alternatively, declare the int version in Employee and override it in Manager. The final driver below runs the two corrections in order.",
+    "file": "Corrections.java",
+    "data": "class InvalidMarksException extends Exception {\n    InvalidMarksException(String msg) { super(msg); }\n}\nclass Student {\n    static void checkMarks(int marks) throws InvalidMarksException {\n        if (marks < 0 || marks > 100) {\n            throw new InvalidMarksException(\"Invalid Marks\");\n        }\n        System.out.println(\"Valid Marks\");\n    }\n    public static void main(String[] args) {\n        try { checkMarks(120); }\n        catch (Exception e) { System.out.println(e.getMessage()); }\n    }\n}\n\nclass Employee {\n    void calculateSalary() { System.out.println(\"Employee Salary\"); }\n}\nclass Manager extends Employee {\n    void calculateSalary(int bonus) {\n        System.out.println(\"Manager Salary + Bonus: \" + bonus);\n    }\n}\nclass Test {\n    public static void main(String[] args) {\n        Manager e = new Manager();\n        e.calculateSalary(5000);\n    }\n}\n\npublic class Corrections {\n    public static void main(String[] args) {\n        Student.main(args);\n        Test.main(args);\n    }\n}",
+    "output": "Invalid Marks\nManager Salary + Bonus: 5000",
+    "links": [
+      [
+        "ucs553-l06",
+        25
+      ],
+      [
+        "ucs553-l06",
+        29
+      ],
+      [
+        "ucs553-l03",
+        2
+      ],
+      [
+        "ucs553-l04",
+        14
+      ],
+      [
+        "ucs553-l04",
+        22
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-1",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "1",
+    "page": 1,
+    "subtopic": "Project layout, classpath and Gradle",
+    "topics": [
+      "Packages",
+      "JDK",
+      "Access control",
+      "Gradle"
+    ],
+    "source": "5 marks · CO1 · L2, L3",
+    "prompt": "(a) Which JDK tool compiles a source file? Give one reason to use packages. (1 mark)\n(b) A class named Main belongs to package edu.lab. Give its source path under src, the command to compile it into out and the command to run it using a classpath. (2 marks)\n(c) Distinguish a private instance field from a public static field. (1 mark)\n(d) Give the conventional Java name for a class called book record and state the purpose of the Gradle build task. (1 mark)",
+    "given": "",
+    "answer": "(a) javac compiles source into JVM bytecode. A package gives related classes a namespace so two libraries can use the same simple class name without conflict.\n\n(b) Save the program below at src/edu/lab/Main.java. From the project root run\njavac -d out src/edu/lab/Main.java\njava -cp out edu.lab.Main\nThe first command creates out/edu/lab/Main.class. The classpath points to the root above edu, and the launcher takes the fully qualified class name.\n\n(c) A private instance field belongs to each object and direct access is restricted to the declaring class and its enclosing nest. A public static field belongs to the class and is shared by its instances. Callers that can access the class can use ClassName.field. Visibility and ownership are independent.\n\n(d) Use BookRecord in UpperCamelCase. With Gradle’s Java plugin, build depends on check and assemble, which run verification including tests and package the compiled classes into a JAR.",
+    "file": "Main.java",
+    "data": "package edu.lab;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ready\");\n    }\n}",
+    "output": "Ready",
+    "links": [
+      [
+        "ucs553-l01",
+        3
+      ],
+      [
+        "ucs553-l02",
+        5
+      ],
+      [
+        "ucs553-l02",
+        11
+      ],
+      [
+        "ucs553-l03",
+        24
+      ],
+      [
+        "ucs553-l03",
+        26
+      ],
+      [
+        "ucs553-l05",
+        3
+      ],
+      [
+        "ucs553-l05",
+        29
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-2",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "2",
+    "page": 1,
+    "subtopic": "Lab queue and appointment times",
+    "topics": [
+      "LinkedList",
+      "HashSet",
+      "Optional",
+      "LocalDate",
+      "LocalTime"
+    ],
+    "source": "5 marks · CO2 · L6",
+    "prompt": "A laboratory accepts registrations in arrival order. A roll number may register only once each day, even after being served. A missing roll number must be rejected. The lab opens at 09:00 on 24 September 2026. Each appointment lasts 15 minutes and at most four students can be served in the first hour.\n\n(a) Design a Java class for one day using LinkedList and HashSet. Use Objects for the null check, Optional for an empty queue and Math to calculate how many of the waiting students fit in the first hour. (3.5 marks)\n\n(b) Use LocalDate and LocalTime to display the first-hour schedule for arrivals 17, 21, 17, 32. Show the next request after the queue empties. (1.5 marks)",
+    "given": "",
+    "answer": "(a) Keep a separate set for all rolls accepted today. HashSet.add returns false on the second 17, so only 17, 21 and 32 enter the FIFO queue. Removing from the queue leaves the set unchanged. Objects.requireNonNull rejects a missing roll. poll returns null when empty, which Optional.ofNullable represents as Optional.empty.\n\n(b) At opening, min(4, 3) = 3. For zero-based position i, the slot starts at 09:00 plus 15i minutes. The three start times are 09:00, 09:15 and 09:30. LocalTime is immutable, so use the result of plusMinutes. Create a fresh queue and set for each date.",
+    "file": "LabDay.java",
+    "data": "import java.time.*;\nimport java.util.*;\n\npublic class LabDay {\n    private final LinkedList<Integer> waiting = new LinkedList<>();\n    private final Set<Integer> registered = new HashSet<>();\n\n    void register(Integer roll) {\n        Objects.requireNonNull(roll, \"Missing roll\");\n        if (registered.add(roll)) waiting.offer(roll);\n    }\n\n    Optional<Integer> next() {\n        return Optional.ofNullable(waiting.poll());\n    }\n\n    int firstHour() { return Math.min(4, waiting.size()); }\n\n    public static void main(String[] args) {\n        LabDay lab = new LabDay();\n        for (int roll : new int[]{17, 21, 17, 32}) lab.register(roll);\n        LocalDate date = LocalDate.of(2026, 9, 24);\n        LocalTime open = LocalTime.of(9, 0);\n        int slots = lab.firstHour();\n        for (int i = 0; i < slots; i++) {\n            System.out.println(date + \" \" + open.plusMinutes(15L * i)\n                + \" \" + lab.next().get());\n        }\n        System.out.println(lab.next());\n    }\n}",
+    "output": "2026-09-24 09:00 17\n2026-09-24 09:15 21\n2026-09-24 09:30 32\nOptional.empty",
+    "links": [
+      [
+        "ucs553-l07",
+        37
+      ],
+      [
+        "ucs553-l07",
+        46
+      ],
+      [
+        "ucs553-l07",
+        124
+      ],
+      [
+        "ucs553-l07",
+        134
+      ],
+      [
+        "ucs553-l07",
+        148
+      ],
+      [
+        "ucs553-l07",
+        158
+      ],
+      [
+        "ucs553-l07",
+        160
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-3",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "3",
+    "page": 1,
+    "subtopic": "Ticket archive, text files and logging",
+    "topics": [
+      "File handling",
+      "Serialization",
+      "Logging"
+    ],
+    "source": "5 marks · CO3 · L3",
+    "prompt": "A parking application stores a ticket number, owner and temporary access code. The code must never be saved. Consider the given configuration fragment. Assume app.properties contains archive=ticket.bin.\n\n(a) Explain why the configuration and the ticket archive need different streams. What path is used if the key is absent? (1 mark)\n\n(b) Define Ticket and write Java code to save and read the ticket using object streams. State the values of all three fields after restoration. (3 marks)\n\n(c) Write the restored owner to owner.txt and log a failed read or write with its cause using java.util.logging. (1 mark)",
+    "given": "Properties cfg = new Properties();\ntry (Reader in = Files.newBufferedReader(Paths.get(\"app.properties\"))) {\n    cfg.load(in);\n}\nString path = cfg.getProperty(\"archive\", \"ticket.bin\");\nTicket ticket = new Ticket(42, \"Riya\", \"A7\");",
+    "answer": "(a) Properties are text, so a Reader decodes bytes to characters. Serialized objects have a binary representation that needs byte streams. A missing archive key gives ticket.bin. A missing file instead causes an IOException.\n\n(b) Implement Serializable and mark the temporary code transient. Close the output stream before reading. readObject returns Object, so cast it to Ticket. The restored fields are 42, Riya and null. A transient reference takes its default value during ordinary deserialization.\n\n(c) Write the owner through a character writer. Try-with-resources closes the streams even on failure. Pass the exception to Logger.log so the log contains the cause. To run, put archive=ticket.bin on one line in app.properties in the working directory. Read only the trusted file created here.",
+    "file": "Archive.java",
+    "data": "import java.io.*;\nimport java.nio.file.*;\nimport java.util.*;\nimport java.util.logging.*;\n\nclass Ticket implements Serializable {\n    private static final long serialVersionUID = 1L;\n    int number;\n    String owner;\n    transient String code;\n\n    Ticket(int number, String owner, String code) {\n        this.number = number;\n        this.owner = owner;\n        this.code = code;\n    }\n}\n\npublic class Archive {\n    public static void main(String[] args) {\n        try {\n            Properties cfg = new Properties();\n            try (Reader in = Files.newBufferedReader(Paths.get(\"app.properties\"))) {\n                cfg.load(in);\n            }\n            String path = cfg.getProperty(\"archive\", \"ticket.bin\");\n            Ticket ticket = new Ticket(42, \"Riya\", \"A7\");\n            try (ObjectOutputStream out =\n                     new ObjectOutputStream(new FileOutputStream(path))) {\n                out.writeObject(ticket);\n            }\n            Ticket copy;\n            try (ObjectInputStream in =\n                     new ObjectInputStream(new FileInputStream(path))) {\n                copy = (Ticket) in.readObject();\n            }\n            System.out.println(copy.number + \" \" + copy.owner + \" \" + copy.code);\n            try (Writer out = Files.newBufferedWriter(Paths.get(\"owner.txt\"))) {\n                out.write(copy.owner);\n            }\n        } catch (IOException | ClassNotFoundException ex) {\n            Logger.getLogger(\"parking\").log(Level.SEVERE, \"Archive failed\", ex);\n        }\n    }\n}",
+    "output": "42 Riya null\nowner.txt contains Riya",
+    "links": [
+      [
+        "ucs553-l08",
+        5
+      ],
+      [
+        "ucs553-l08",
+        27
+      ],
+      [
+        "ucs553-l08",
+        44
+      ],
+      [
+        "ucs553-l09",
+        13
+      ],
+      [
+        "ucs553-l09",
+        17
+      ],
+      [
+        "ucs553-l09",
+        23
+      ],
+      [
+        "ucs553-l10",
+        12
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-4",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "4",
+    "page": 2,
+    "subtopic": "Stock records with a JDBC DAO",
+    "topics": [
+      "JDBC",
+      "DAO",
+      "CRUD"
+    ],
+    "source": "5 marks · CO4 · L3, L4",
+    "prompt": "A store uses SQLite with the table Stock(id INTEGER PRIMARY KEY, qty INTEGER NOT NULL). A clerk inserts item 7 with quantity 12, replaces the quantity with 9, reads it and finally deletes the item.\n\n(a) Trace the request from the Java application to SQLite. Explain the role of a DAO and give a JDBC connection statement. (2 marks)\n\n(b) Write parameterized DAO methods for the four operations. Use ResultSet to distinguish a missing row from zero stock. Give the result of reading item 7 before and after deletion. (3 marks)",
+    "given": "",
+    "answer": "(a) The UI calls the DAO, which isolates SQL from the user interface. DriverManager selects the SQLite JDBC driver for the connection URL. The driver passes SQL to SQLite and returns update counts or rows through JDBC. For a file database use DriverManager.getConnection(\"jdbc:sqlite:store.db\"). The demonstration uses an in-memory database and needs the SQLite JDBC driver on the classpath.\n\n(b) Bind values starting at index 1. executeUpdate returns the affected row count. executeQuery returns a cursor initially before its first row. If next succeeds and qty is 0, the item exists with zero stock. If it fails, there is no row. The trace is insert 12 → update to 9 → read 9 → delete → absent. The caller owns the connection and each method closes its statements and results.",
+    "file": "StockDao.java",
+    "data": "import java.sql.*;\nimport java.util.OptionalInt;\n\npublic class StockDao {\n    private final Connection db;\n    StockDao(Connection db) { this.db = db; }\n\n    int insert(int id, int qty) throws SQLException {\n        try (PreparedStatement p = db.prepareStatement(\n                \"INSERT INTO Stock(id, qty) VALUES (?, ?)\")) {\n            p.setInt(1, id);\n            p.setInt(2, qty);\n            return p.executeUpdate();\n        }\n    }\n\n    int update(int id, int qty) throws SQLException {\n        try (PreparedStatement p = db.prepareStatement(\n                \"UPDATE Stock SET qty = ? WHERE id = ?\")) {\n            p.setInt(1, qty);\n            p.setInt(2, id);\n            return p.executeUpdate();\n        }\n    }\n\n    OptionalInt read(int id) throws SQLException {\n        try (PreparedStatement p = db.prepareStatement(\n                \"SELECT qty FROM Stock WHERE id = ?\")) {\n            p.setInt(1, id);\n            try (ResultSet r = p.executeQuery()) {\n                return r.next() ? OptionalInt.of(r.getInt(\"qty\"))\n                                : OptionalInt.empty();\n            }\n        }\n    }\n\n    int delete(int id) throws SQLException {\n        try (PreparedStatement p = db.prepareStatement(\n                \"DELETE FROM Stock WHERE id = ?\")) {\n            p.setInt(1, id);\n            return p.executeUpdate();\n        }\n    }\n\n    public static void main(String[] args) throws SQLException {\n        try (Connection db = DriverManager.getConnection(\"jdbc:sqlite::memory:\");\n             Statement s = db.createStatement()) {\n            s.executeUpdate(\"CREATE TABLE Stock(id INTEGER PRIMARY KEY, qty INTEGER NOT NULL)\");\n            StockDao dao = new StockDao(db);\n            dao.insert(7, 12);\n            dao.update(7, 9);\n            System.out.println(dao.read(7).getAsInt());\n            dao.delete(7);\n            System.out.println(dao.read(7).isPresent() ? \"Present\" : \"Absent\");\n        }\n    }\n}",
+    "output": "9\nAbsent",
+    "links": [
+      [
+        "ucs553-l11",
+        4
+      ],
+      [
+        "ucs553-l11",
+        17
+      ],
+      [
+        "ucs553-l11",
+        32
+      ],
+      [
+        "ucs553-l11",
+        39
+      ],
+      [
+        "ucs553-l11",
+        42
+      ],
+      [
+        "ucs553-l11",
+        64
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-5",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "5",
+    "page": 2,
+    "subtopic": "JavaFX registration and validation",
+    "topics": [
+      "JavaFX controls",
+      "Events",
+      "Listeners"
+    ],
+    "source": "5 marks · CO5 · L6",
+    "prompt": "Design a JavaFX registration window for a workshop. It should accept a name and a track (Web or Data), display confirmed registrations and show the running count.\n\n(a) Use a GridPane for the form, a VBox as the root and suitable JavaFX controls. Explain how the root, Scene and Stage are related. (2 marks)\n\n(b) On clicking Register, show an alert for a blank name or missing track. Otherwise append the entry to a ListView and clear the inputs. (1.5 marks)\n\n(c) Use a change listener to update the count. Explain how it differs from the button handler. (1.5 marks)",
+    "given": "",
+    "answer": "(a) The Stage is the top-level window. It holds a Scene whose root is a VBox. The VBox vertically stacks the form, ListView and count label. A GridPane aligns field labels with their inputs. Run with OpenJFX and the javafx.controls module.\n\n(b) The action handler trims the input and tests the selected track. On failure it displays a warning and returns before changing the list. A valid registration adds one row, clears the text and clears the selection.\n\n(c) Bind an observable integer to the list size and listen to changes in that integer. The handler reacts to the user’s action. The listener runs only when the observed count changes, including when an entry is added programmatically. Keeping the binding in a field keeps it reachable.",
+    "file": "Workshop.java",
+    "data": "import javafx.application.Application;\nimport javafx.beans.binding.Bindings;\nimport javafx.beans.binding.IntegerBinding;\nimport javafx.scene.Scene;\nimport javafx.scene.control.*;\nimport javafx.scene.layout.*;\nimport javafx.stage.Stage;\n\npublic class Workshop extends Application {\n    private IntegerBinding size;\n\n    @Override public void start(Stage stage) {\n        TextField name = new TextField();\n        ComboBox<String> track = new ComboBox<>();\n        track.getItems().addAll(\"Web\", \"Data\");\n        Button register = new Button(\"Register\");\n        ListView<String> entries = new ListView<>();\n        Label count = new Label(\"Total 0\");\n        GridPane form = new GridPane();\n        form.addRow(0, new Label(\"Name\"), name);\n        form.addRow(1, new Label(\"Track\"), track);\n        form.add(register, 1, 2);\n\n        register.setOnAction(event -> {\n            String value = name.getText().trim();\n            if (value.isEmpty() || track.getValue() == null) {\n                new Alert(Alert.AlertType.WARNING,\n                    \"Enter a name and select a track\").showAndWait();\n                return;\n            }\n            entries.getItems().add(value + \" - \" + track.getValue());\n            name.clear();\n            track.getSelectionModel().clearSelection();\n        });\n        size = Bindings.size(entries.getItems());\n        size.addListener((obs, oldVal, newVal) ->\n            count.setText(\"Total \" + newVal));\n\n        VBox root = new VBox(10, form, entries, count);\n        stage.setScene(new Scene(root, 360, 320));\n        stage.show();\n    }\n\n    public static void main(String[] args) { launch(args); }\n}",
+    "output": "Blank name → warning, Total 0\nRiya + Web → Riya - Web, Total 1\nDev + Data → Dev - Data, Total 2",
+    "links": [
+      [
+        "ucs553-l12",
+        5
+      ],
+      [
+        "ucs553-l12",
+        40
+      ],
+      [
+        "ucs553-l12",
+        44
+      ],
+      [
+        "ucs553-l13",
+        10
+      ],
+      [
+        "ucs553-l13",
+        19
+      ],
+      [
+        "ucs553-l13",
+        30
+      ]
+    ]
+  },
+  {
+    "id": "ucs553-mock-6",
+    "paper": {
+      "code": "UCS553",
+      "name": "Mock · Full course",
+      "key": "mock"
+    },
+    "number": "6",
+    "page": 2,
+    "subtopic": "Rollback and JavaFX lifecycle errors",
+    "topics": [
+      "Transactions",
+      "JavaFX lifecycle"
+    ],
+    "source": "5 marks · CO4, CO5 · L4",
+    "prompt": "(a) A fresh JDBC connection has auto-commit enabled. Stock for item 7 is 9. The second statement fails because issue 42 already exists. State the resulting stock and correct the transaction so both changes succeed or neither does. Reject zero stock. (2.5 marks)\n\n(b) Identify the lifecycle error in the JavaFX application. Correct the code to display the primary window, state the order of the three lifecycle callbacks and give one use for the final callback. (2.5 marks)",
+    "given": "// (a) Issue(num PRIMARY KEY, item)\ntry (Statement s = db.createStatement()) {\n    s.executeUpdate(\"UPDATE Stock SET qty=qty-1 WHERE id=7\");\n    s.executeUpdate(\"INSERT INTO Issue VALUES (42,7)\");\n}\n\n// (b) Assume the required imports.\npublic class IssueWindow extends Application {\n    private Stage window;\n\n    @Override public void init() {\n        window = new Stage();\n    }\n    @Override public void start(Stage primary) {\n        window.setScene(new Scene(new Label(\"Stock\"), 240, 100));\n        window.show();\n    }\n}",
+    "answer": "(a) With auto-commit, the first statement permanently reduces 9 to 8. The duplicate primary key fails independently. Start a transaction on a fresh connection before the update. The conditional update must affect exactly one row. Run the insert on the same connection, commit on success and roll back on failure. Starting at 9, the corrected failed transaction restores 9. With no stock the update count is zero, so the issue is rejected. The demonstration closes its dedicated connection when done.\n\n(b) init runs on the launcher thread. Constructing a Stage there violates the JavaFX application-thread rule. Use init for non-UI setup, start(Stage) for building and showing the supplied primary window, and stop for cleanup such as closing a database connection. The normal sequence is init → start → stop. The combined demo uses SQLite JDBC and OpenJFX with javafx.controls.",
+    "file": "IssueWindow.java",
+    "data": "import java.sql.*;\nimport javafx.application.Application;\nimport javafx.scene.Scene;\nimport javafx.scene.control.Label;\nimport javafx.stage.Stage;\n\npublic class IssueWindow extends Application {\n    private String message;\n\n    static void issue(Connection db) throws SQLException {\n        db.setAutoCommit(false);\n        try {\n            try (Statement s = db.createStatement()) {\n                int rows = s.executeUpdate(\n                    \"UPDATE Stock SET qty=qty-1 WHERE id=7 AND qty>0\");\n                if (rows != 1) throw new SQLException(\"No stock\");\n                s.executeUpdate(\"INSERT INTO Issue VALUES (42,7)\");\n            }\n            db.commit();\n        } catch (SQLException ex) {\n            db.rollback();\n            throw ex;\n        }\n    }\n\n    @Override public void init() throws SQLException {\n        try (Connection db = DriverManager.getConnection(\"jdbc:sqlite::memory:\");\n             Statement s = db.createStatement()) {\n            s.executeUpdate(\"CREATE TABLE Stock(id INTEGER PRIMARY KEY, qty INTEGER)\");\n            s.executeUpdate(\"CREATE TABLE Issue(num INTEGER PRIMARY KEY, item INTEGER)\");\n            s.executeUpdate(\"INSERT INTO Stock VALUES (7,9)\");\n            s.executeUpdate(\"INSERT INTO Issue VALUES (42,7)\");\n            try {\n                issue(db);\n            } catch (SQLException ex) {\n                System.out.println(ex.getMessage());\n            }\n            try (ResultSet r = s.executeQuery(\"SELECT qty FROM Stock WHERE id=7\")) {\n                if (r.next()) message = \"Stock \" + r.getInt(1);\n            }\n        }\n    }\n\n    @Override public void start(Stage primary) {\n        primary.setScene(new Scene(new Label(message), 240, 100));\n        primary.show();\n    }\n\n    @Override public void stop() {\n        System.out.println(\"Window closed\");\n    }\n\n    public static void main(String[] args) { launch(args); }\n}",
+    "output": "The duplicate key is reported. The window displays Stock 9.\nClosing the window prints Window closed.",
+    "links": [
+      [
+        "ucs553-l11",
+        56
+      ],
+      [
+        "ucs553-l11",
+        58
+      ],
+      [
+        "ucs553-l12",
+        6
+      ],
+      [
+        "ucs553-l12",
+        18
+      ],
+      [
+        "ucs553-l12",
+        21
+      ],
+      [
+        "ucs553-l12",
+        25
+      ]
+    ]
   }
 ];
