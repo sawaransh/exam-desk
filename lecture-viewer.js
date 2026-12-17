@@ -14,10 +14,7 @@ const formulaSheets = new Map([...document.querySelectorAll('dialog[data-formula
   .map(sheet => [sheet.dataset.formulaDeck, sheet]));
 formulaButton?.addEventListener('click', () => formulaSheets.get(position.deck?.id)?.showModal());
 const position = {deck:null, slide:1};
-const documents = new Map();
-const image = byId('lecture-slide');
 const scroller = byId('slides-viewport');
-const transcript = byId('lecture-transcript');
 const jump = byId('slide-number');
 const picker = byId('lecture-picker');
 const links = new Map();
@@ -47,10 +44,10 @@ pagesToggle.addEventListener('click',()=>{
 const deckPanel = byId('lecture-decks');
 const browseDecks = byId('browse-decks');
 const browseSlides = byId('browse-slides');
-const normalSizes = image.sizes;
+const normalSizes = '(max-width: 740px) 94vw, (max-width: 900px) 90vw, 70vw';
 let thumbnailDeck;
 let activeThumbnail;
-let preloaded;
+
 let expanded = false;
 let previousScroll = 0;
 let nativeFullscreenStarted = false;
@@ -105,25 +102,13 @@ function setSlideImage(img,deck,slide) {
   }
 }
 
-const scrollButton = document.createElement('button');
-scrollButton.type = 'button';
-scrollButton.className = 'secondary';
-scrollButton.textContent = 'Scroll slides';
-scrollButton.setAttribute('aria-controls','slides-viewport');
-byId('slide-fullscreen').before(scrollButton);
 const pages = document.createElement('div');
 pages.className = 'reader-pages';
 scroller.append(pages);
-let continuous = false;
 let renderedDeck;
 let scrollFrame;
-try { continuous = localStorage.getItem('exam-desk.continuous-slides') === 'true'; } catch {}
-
-function setReadingMode() {
-  panel.classList.toggle('continuous-reader',continuous);
-  scrollButton.setAttribute('aria-pressed',String(continuous));
-  pages.hidden = !continuous;
-  if (continuous && renderedDeck !== position.deck) {
+function renderPages() {
+  if (renderedDeck !== position.deck) {
     renderedDeck = position.deck;
     const fragment = document.createDocumentFragment();
     for (let n=1; n<=renderedDeck.count; n++) {
@@ -135,7 +120,18 @@ function setReadingMode() {
       img.loading = 'lazy';
       img.decoding = 'async';
       img.sizes = normalSizes;
-      setSlideImage(img,renderedDeck,n);
+      const deck=renderedDeck;
+      img.addEventListener('error',()=>{
+        const retry=document.createElement('button');
+        retry.className='secondary';
+        retry.textContent='Retry '+label.textContent;
+        retry.onclick=()=>{
+          retry.replaceWith(img);
+          setSlideImage(img,deck,n);
+        };
+        img.replaceWith(retry);
+      });
+      setSlideImage(img,deck,n);
       figure.append(label,img);
       fragment.append(figure);
     }
@@ -145,76 +141,42 @@ function setReadingMode() {
 
 function scrollToPage() {
   const figure = pages.children[position.slide-1];
-  if (figure) scroller.scrollTop = figure.offsetTop - pages.offsetTop;
+  if (figure) scroller.scrollTop = figure.offsetTop;
 }
 
-scrollButton.addEventListener('click',()=>{
-  continuous = !continuous;
-  try { localStorage.setItem('exam-desk.continuous-slides',String(continuous)); } catch {}
-  setReadingMode();
-  showSlide(position.slide);
-});
-
 scroller.addEventListener('scroll',()=>{
-  if (!continuous || scrollFrame) return;
+  if (scrollFrame) return;
   scrollFrame = requestAnimationFrame(()=>{
     scrollFrame = 0;
-    if (!continuous || !pages.children.length) return;
-    const threshold = scroller.scrollTop + pages.offsetTop + Math.min(60,scroller.clientHeight/4);
+    if (!pages.children.length) return;
+    const threshold = scroller.scrollTop + Math.min(60,scroller.clientHeight/4);
     let n = 1;
     for (const item of pages.children) {
       if (item.offsetTop > threshold) break;
       n++;
     }
-    const current = scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop < 2 ? pages.children.length : Math.max(1,n-1);
+    const current = scroller.scrollTop>0 && scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop < 2 ? pages.children.length : Math.max(1,n-1);
     if (current !== position.slide) showSlide(current,true,true);
   });
 });
 
-const zoomSelect=byId('slide-zoom');
-const customZoom=new Option();
-customZoom.hidden=true;
-zoomSelect.add(customZoom);
 let magnification=1;
 let pinch;
 let safariScale=1;
 
-// The single image is fitted to both axes. In continuous mode each page
-// occupies a row, with a height limit in the desktop reader.
-function showZoom() {
-  const fit=zoomSelect.value==='fit';
-  magnification=fit ? 1 : Number(zoomSelect.value)/100;
-  image.classList.toggle('is-zoomed',!fit);
-  image.sizes=fit && !inFullscreen() ? normalSizes : '1600px';
-  pages.style.width=magnification*100+'%';
-  pages.style.setProperty('--reader-scale',magnification);
-  image.style.width=fit ? '' : magnification*100+'%';
-  if (!fit && image.naturalWidth) {
-    const style=getComputedStyle(scroller);
-    const width=scroller.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
-    const height=scroller.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
-    const fitted=Math.min(width,height*image.naturalWidth/image.naturalHeight,image.naturalWidth);
-    image.style.width=fitted*magnification+'px';
-    image.style.margin='auto';
-  } else image.style.margin='';
+function setScale(scale) {
+  magnification=scale;
+  pages.style.width=scale*100+'%';
+  pages.style.setProperty('--reader-scale',scale);
 }
-image.addEventListener('load',()=>{if(!continuous) showZoom()});
-new ResizeObserver(()=>{if(magnification>1) showZoom()}).observe(scroller);
 
 function zoomAt(factor,x,y,oldX=x,oldY=y) {
   const percent=Math.max(100,Math.min(400,Math.round(100*magnification*factor)));
-  const anchor=continuous ? (document.elementFromPoint(x,y)?.closest('.reader-pages figure') ||
-    pages.children[position.slide-1]) : image;
+  const anchor=document.elementFromPoint(x,y)?.closest('.reader-pages figure') || pages.children[position.slide-1];
   if (!anchor) return;
   const before=anchor.getBoundingClientRect();
   if (!before.width || !before.height) return;
-  const value=percent===100?'fit':String(percent);
-  if (![...zoomSelect.options].some(option=>option!==customZoom && option.value===value)) {
-    customZoom.value=value;
-    customZoom.text=percent+'%';
-  }
-  zoomSelect.value=value;
-  zoomSelect.dispatchEvent(new Event('change'));
+  setScale(percent/100);
   const after=anchor.getBoundingClientRect();
   // Keep the point between the fingertips stationary as the page reflows.
   scroller.scrollBy({
@@ -251,27 +213,6 @@ for (const type of ['gesturestart','gesturechange','gestureend']) {
     }
     safariScale=type==='gesturechange' ? event.scale : 1;
   },{passive:false});
-}
-
-function loadImage() {
-  const {deck,slide} = position;
-  byId('slide-error').hidden = true;
-  image.hidden = false;
-  image.alt = `${pageLabel(deck)} ${slide} of ${deck.count} from ${deck.title}`;
-  setSlideImage(image,deck,slide);
-  scroller.scrollTo(0,0);
-}
-
-function warmNextSlide() {
-  const {deck,slide} = position;
-  const connection = navigator.connection;
-  if (slide >= deck.count || connection?.saveData || connection?.effectiveType?.includes('2g')) return;
-  const folder = !deck.chapters && image.currentSrc.includes('/slide-previews/screen/') ? 'slide-previews/screen' : 'lectures';
-  const url = new URL(slideDrawing(deck,slide+1) || `${folder}/${slideAsset(deck,slide+1)}`,location.href).href;
-  if (preloaded?.src === url) return;
-  preloaded = new Image();
-  preloaded.fetchPriority = 'low';
-  preloaded.src = url;
 }
 
 function markThumbnail() {
@@ -333,7 +274,7 @@ function syncFullscreen() {
   const active = inFullscreen();
   fullscreen.setAttribute('aria-pressed',String(active));
   fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
-  showZoom();
+  scrollToPage();
 }
 
 function setExpanded(value) {
@@ -387,49 +328,20 @@ function toggleFullscreen() {
   }
 }
 
-async function showText() {
-  if (!transcript.open) return;
-  const {deck,slide} = position;
-  const target = byId('slide-text');
-  if (!documents.has(deck.id)) {
-    documents.set(deck.id,fetch(`lectures/${deck.id}/text.json`).then(response=>{
-      if (!response.ok) throw new Error('Text unavailable');
-      return response.json();
-    }));
-  }
-  target.textContent = 'Loading slide text…';
-  try {
-    const slides = await documents.get(deck.id);
-    if (position.deck !== deck || position.slide !== slide) return;
-    target.textContent = slides[slide-1] || 'No selectable text was recovered from this slide. View the slide image above.';
-    if (subject === 'ucs553' && slides[slide-1]) javaReader.format(target);
-  } catch {
-    documents.delete(deck.id);
-    if (position.deck === deck && position.slide === slide) target.textContent = 'Slide text is unavailable. Close and reopen this panel to retry.';
-  }
-}
-
 function showSlide(slide, updateAddress=true, fromScroll=false) {
   if (!validSlide(slide,position.deck)) return;
   position.slide = slide;
   const {deck} = position;
   byId('slide-status').textContent = `${pageLabel(deck)} ${slide} of ${deck.count}`;
-  byId('slide-prev').disabled = slide === 1;
-  byId('slide-next').disabled = slide === deck.count;
   if (subject === 'ucs553') javaReader.update(deck,slide);
   jump.max = deck.count;
   jump.value = slide;
-  const pdf = isErm ? `erm-assets/${encodeURIComponent(deck.filename)}` : `lecture-pdfs/${deck.id}.pdf`;
-  sourcePdf.href = `${pdf}#page=${slide}`;
-  if (continuous) {
-    byId('slide-error').hidden = true;
-    if (!fromScroll) scrollToPage();
-  } else loadImage();
+  if (!fromScroll) scrollToPage();
   if (!thumbnails.hidden) {
     showThumbnails();
     markThumbnail();
   }
-  showText();
+
   rememberSlide();
   if (updateAddress) history.replaceState(null,'',slideLink(deck,slide));
 }
@@ -448,27 +360,27 @@ function showDeck(deck, slide, fromClick=false) {
     original.hidden = !presentation;
     if (presentation) original.href = 'lecture-originals/' + deck.id + presentation[0].toLowerCase();
   }
-  setReadingMode();
+  renderPages();
   const resource = pageLabel(deck);
-  const unit = resource.toLowerCase();
+
   panel.classList.toggle('is-portrait', Boolean(deck.portrait));
   byId('lecture-number').textContent = deckLabel(deck);
   byId('lecture-count').textContent = pageCount(deck);
   browseSlides.textContent = resource + 's';
   thumbnails.setAttribute('aria-label',resource + 's in the current deck');
-  byId('slide-prev').textContent = 'Previous ' + unit;
-  byId('slide-next').textContent = 'Next ' + unit;
-  transcript.querySelector('summary').textContent = 'Read ' + unit + ' text';
-  byId('lecture-pdf-label').textContent = deck.section || (isCao && deck.filename.endsWith('.pdf'))
-    ? 'Open original PDF' : isCao ? 'Open PDF copy' : 'Open original slide (PDF)';
+  sourcePdf.href=isErm ? 'erm-assets/'+encodeURIComponent(deck.filename) : 'lecture-pdfs/'+deck.id+'.pdf';
+  sourcePdf.download=deck.filename.replace(/\.[^.]+$/,'')+'.pdf';
   scroller.setAttribute('aria-label',resource + ' image');
   byId('lecture-title').textContent = deck.title;
-  byId('lecture-source').textContent = `Source file · ${deck.filename}`;
+  byId('lecture-source').textContent = deck.filename;
   byId('lecture-source').title = deck.filename;
-  byId('slide-zoom').value = 'fit';
-  showZoom();
+  setScale(1);
   for (const [id,link] of links) {
-    if (id === deck.id) link.setAttribute('aria-current','page');
+    if (id === deck.id) {
+      link.setAttribute('aria-current','page');
+      const group=link.closest('details');
+      if (group) group.open=true;
+    }
     else link.removeAttribute('aria-current');
   }
   picker.value = deck.id;
@@ -584,21 +496,25 @@ setupLectureSidebarResize(thumbnailHome);
 
 const deckList = byId('lecture-list');
 const deckGroups = new Map();
+function groupName(deck) {
+  return deck.group || (isErm ? (deck.section ? 'Study material' : 'Unit '+String(deck.number).split(' ')[0]) : '');
+}
 for (const deck of lectureCatalog) {
-  if (deck.group && !deckGroups.has(deck.group)) {
-    const section = document.createElement('section');
+  if (groupName(deck) && !deckGroups.has(groupName(deck))) {
+    const section = document.createElement('details');
     section.className = 'lecture-group';
-    if (deck.group.startsWith('RMD Notes')) section.classList.add('rmd-group');
-    const heading = document.createElement('h3');
-    heading.textContent = deck.group;
+    section.open=true;
+    if (groupName(deck).startsWith('RMD Notes')) section.classList.add('rmd-group');
+    const heading = document.createElement('summary');
+    heading.textContent = groupName(deck);
     const options = document.createElement('optgroup');
-    options.label = deck.group;
+    options.label = groupName(deck);
     section.append(heading);
     deckList.append(section);
     picker.append(options);
-    deckGroups.set(deck.group, {section, options});
+    deckGroups.set(groupName(deck), {section, options});
   }
-  const group = deckGroups.get(deck.group);
+  const group = deckGroups.get(groupName(deck));
   const link = document.createElement('a');
   link.className = 'paper-tab lecture-link';
   link.href = slideLink(deck,validSlide(visits.slides[deck.id],deck) || 1);
@@ -622,7 +538,9 @@ for (const deck of lectureCatalog) {
   (group?.section || deckList).append(link);
   const choice = document.createElement('option');
   choice.value = deck.id;
-  choice.textContent = `${deckLabel(deck)} · ${deck.title}`;
+  const unit=groupName(deck).split(' · ')[0].replace(/^(\d+) - .*/, 'Unit $1');
+  const shortLabel=group && !isErm ? unit+(deck.number ? ' / '+deck.number : '') : deckLabel(deck);
+  choice.textContent = shortLabel+' · '+deck.title;
   (group?.options || picker).append(choice);
 }
 
@@ -635,7 +553,7 @@ byId('lecture-search').addEventListener('input',event=>{
   const terms = normalize(event.target.value).trim().split(/\s+/);
   let visible = 0;
   for (const [index,deck] of lectureCatalog.entries()) {
-    const available = normalize(`${deck.group || deckLabel(deck)} ${deck.title} ${deck.filename}`);
+    const available = normalize(`${groupName(deck)} ${deckLabel(deck)} ${deck.title} ${deck.filename}`);
     const match = terms.every(term=>available.includes(term));
     links.get(deck.id).hidden = !match;
     picker.options[index+1].hidden = !match;
@@ -645,6 +563,7 @@ byId('lecture-search').addEventListener('input',event=>{
   for (const {section, options} of deckGroups.values()) {
     const empty = !section.querySelector('.lecture-link:not([hidden])');
     section.hidden = empty;
+    if (!empty && terms[0]) section.open=true;
     options.hidden = empty;
   }
   byId('no-lectures').hidden = visible > 0;
@@ -664,26 +583,17 @@ document.addEventListener('keydown',event=>{
     showSlide(position.slide + (event.key === 'ArrowLeft' ? -1 : 1));
   }
 });
-image.addEventListener('load',warmNextSlide);
-byId('slide-prev').addEventListener('click',()=>showSlide(position.slide-1));
-byId('slide-next').addEventListener('click',()=>showSlide(position.slide+1));
 byId('slide-jump').addEventListener('submit',event=>{
   event.preventDefault();
   showSlide(jump.valueAsNumber);
 });
-byId('slide-zoom').addEventListener('change',showZoom);
-byId('retry-slide').addEventListener('click',loadImage);
-image.addEventListener('error',()=>{
-  image.hidden = true;
-  byId('slide-error').hidden = false;
-});
-transcript.addEventListener('toggle',showText);
 scroller.addEventListener('keydown',event=>{
-  if (event.target !== scroller || image.classList.contains('is-zoomed')) return;
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.ctrlKey || event.metaKey || !['+','=','-','0'].includes(event.key)) return;
   event.preventDefault();
-  showSlide(position.slide + (event.key === 'ArrowLeft' ? -1 : 1));
+  const box=scroller.getBoundingClientRect();
+  zoomAt(event.key==='0'?1/magnification:event.key==='-' ? 0.8 : 1.25,box.left+box.width/2,box.top+box.height/2);
 });
 window.addEventListener('popstate',restoreLocation);
 restoreLocation();
-setSlideSidebar(!['cao', 'c2c', 'ds', 'ml', 'ucs503', 'ucs553'].includes(subject) && !matchMedia('(max-width: 900px)').matches);
+setSlideSidebar(!deckGroups.size && !matchMedia('(max-width: 900px)').matches);
+new ResizeObserver(()=>scrollToPage()).observe(scroller);

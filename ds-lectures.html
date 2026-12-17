@@ -14,7 +14,7 @@
 <script defer src="study-backup.js?v=terms1"></script>
 <script defer src="pathway.js?v=1"></script>
 <script defer src="ds-lecture-catalog.js"></script>
-<script defer src="lecture-viewer.js?v=type2"></script>
+<script defer src="lecture-viewer.js?v=scroll1"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=terms1"></script>
@@ -23,6 +23,7 @@
 <script defer src="desk.js?v=type2"></script>
 <link rel="stylesheet" href="account.css?v=1">
 <script defer src="account.js?v=type2"></script>
+<link rel="stylesheet" href="reader.css?v=1">
 </head>
 <body class="lecture-page" data-finder-subject="ucs548" data-subject="ds">
 <a class="skip" href="#lecture-viewer">Skip to slide viewer</a>
@@ -64,35 +65,26 @@
       <div class="hero-meta"><span id="lecture-number"></span><span id="lecture-count"></span></div>
       <h1 id="lecture-title">Lecture slides</h1>
     </div></header>
-    <section id="slide-panel" class="panel slide-panel" aria-labelledby="slides-heading">
+    <section id="slide-panel" class="panel slide-panel continuous-reader" aria-labelledby="slides-heading">
       <h2 id="slides-heading" class="sr">Slide viewer</h2>
       <div class="slide-tools">
-        <button class="secondary" type="button" id="slide-prev">Previous slide</button>
         <span id="slide-status" role="status" aria-live="polite"></span>
-        <button class="secondary" type="button" id="slide-next">Next slide</button>
         <form id="slide-jump">
           <label for="slide-number">Go to</label>
           <input id="slide-number" type="number" inputmode="numeric" min="1" step="1" required>
           <button class="secondary" type="submit">Go</button>
         </form>
-        <label class="slide-zoom" for="slide-zoom">Zoom <select id="slide-zoom"><option value="fit">Fit</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label>
         <button class="secondary" id="fullscreen-pages" type="button" aria-controls="lecture-thumbnails" aria-expanded="true" hidden>Hide slides</button>
         <button class="secondary" id="slide-fullscreen" type="button" aria-pressed="false">Full screen</button>
       </div>
       <div class="fullscreen-workspace">
       <div class="slides-viewport" id="slides-viewport" role="region" aria-label="Lecture slide image" tabindex="0">
-        <img id="lecture-slide" sizes="(max-width: 740px) 94vw, (max-width: 900px) 90vw, 70vw" fetchpriority="high" decoding="async" alt="">
-        <p id="slide-error" role="status" hidden>The slide could not load. <button type="button" class="secondary" id="retry-slide">Retry</button></p>
       </div>
       </div>
-      <details class="lecture-transcript" id="lecture-transcript">
-        <summary>Read slide text</summary>
-        <p id="slide-text" aria-live="polite"></p>
-      </details>
     </section>
     <footer class="lecture-files">
       <p id="lecture-source" class="footnote"></p>
-      <a id="lecture-pdf" class="secondary" target="_blank" rel="noopener"><span id="lecture-pdf-label">Open original slide (PDF)</span> <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+      <a id="lecture-pdf" class="secondary" download>Download PDF</a>
       <a id="lecture-original" class="secondary" download>Download PowerPoint</a>
     </footer>
   </section>
