@@ -171,12 +171,86 @@ scroller.addEventListener('scroll',()=>{
   });
 });
 
+const zoomSelect=byId('slide-zoom');
+const customZoom=new Option();
+customZoom.hidden=true;
+zoomSelect.add(customZoom);
+let magnification=1;
+let pinch;
+let safariScale=1;
+
+// The single image is fitted to both axes. In continuous mode each page
+// occupies a row, with a height limit in the desktop reader.
 function showZoom() {
-  const value = byId('slide-zoom').value;
-  pages.style.width = value === 'fit' ? '100%' : value+'%';
-  image.style.width = value === 'fit' ? '' : value + '%';
-  image.classList.toggle('is-zoomed',value !== 'fit');
-  image.sizes = value === 'fit' && !inFullscreen() ? normalSizes : '1600px';
+  const fit=zoomSelect.value==='fit';
+  magnification=fit ? 1 : Number(zoomSelect.value)/100;
+  image.classList.toggle('is-zoomed',!fit);
+  image.sizes=fit && !inFullscreen() ? normalSizes : '1600px';
+  pages.style.width=magnification*100+'%';
+  pages.style.setProperty('--reader-scale',magnification);
+  image.style.width=fit ? '' : magnification*100+'%';
+  if (!fit && image.naturalWidth) {
+    const style=getComputedStyle(scroller);
+    const width=scroller.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    const height=scroller.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+    const fitted=Math.min(width,height*image.naturalWidth/image.naturalHeight,image.naturalWidth);
+    image.style.width=fitted*magnification+'px';
+    image.style.margin='auto';
+  } else image.style.margin='';
+}
+image.addEventListener('load',()=>{if(!continuous) showZoom()});
+new ResizeObserver(()=>{if(magnification>1) showZoom()}).observe(scroller);
+
+function zoomAt(factor,x,y,oldX=x,oldY=y) {
+  const percent=Math.max(100,Math.min(400,Math.round(100*magnification*factor)));
+  const anchor=continuous ? (document.elementFromPoint(x,y)?.closest('.reader-pages figure') ||
+    pages.children[position.slide-1]) : image;
+  if (!anchor) return;
+  const before=anchor.getBoundingClientRect();
+  if (!before.width || !before.height) return;
+  const value=percent===100?'fit':String(percent);
+  if (![...zoomSelect.options].some(option=>option!==customZoom && option.value===value)) {
+    customZoom.value=value;
+    customZoom.text=percent+'%';
+  }
+  zoomSelect.value=value;
+  zoomSelect.dispatchEvent(new Event('change'));
+  const after=anchor.getBoundingClientRect();
+  // Keep the point between the fingertips stationary as the page reflows.
+  scroller.scrollBy({
+    left:after.left+(oldX-before.left)*after.width/before.width-x,
+    top:after.top+(oldY-before.top)*after.height/before.height-y,
+    behavior:'instant'
+  });
+}
+
+scroller.addEventListener('wheel',event=>{
+  if (!event.ctrlKey || !event.cancelable) return;
+  event.preventDefault();
+  zoomAt(Math.exp(-event.deltaY*0.01),event.clientX,event.clientY);
+},{passive:false});
+
+function touchZoom(event) {
+  if (event.touches.length!==2) {pinch=null;return;}
+  if(event.cancelable) event.preventDefault();
+  const [a,b]=event.touches;
+  const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
+  if (pinch && distance) zoomAt(distance/pinch.distance,x,y,pinch.x,pinch.y);
+  pinch=distance ? {distance,x,y} : null;
+}
+for (const type of ['touchstart','touchmove','touchend','touchcancel']) {
+  scroller.addEventListener(type,touchZoom,{passive:false});
+}
+// Safari trackpads send gesture events instead of ctrl-wheel.
+for (const type of ['gesturestart','gesturechange','gestureend']) {
+  scroller.addEventListener(type,event=>{
+    event.preventDefault();
+    if (!pinch && type==='gesturechange' && event.scale>0) {
+      zoomAt(event.scale/safariScale,event.clientX,event.clientY);
+    }
+    safariScale=type==='gesturechange' ? event.scale : 1;
+  },{passive:false});
 }
 
 function loadImage() {

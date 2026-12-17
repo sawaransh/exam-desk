@@ -24,6 +24,10 @@
     <div class="account-body">
       <strong id="account-email"></strong>
       <p id="account-status" role="status"></p>
+      <div class="font-setting" role="group" aria-label="Appearance">
+        <label for="account-font">Site font</label>
+        <select id="account-font"><option value="dm">DM Sans</option><option value="jakarta">Plus Jakarta Sans</option><option value="source">Source Sans 3</option></select>
+      </div>
       <div id="account-login">
         <p>Sync your checks, stars, remarks, ERM drafts and formula quiz across devices. You can keep studying offline.</p>
         <label id="account-copy" hidden><input type="checkbox">Copy this browser’s guest progress into my account. Existing account notes take priority.</label>
@@ -64,6 +68,8 @@
     }catch{copy.hidden=true;}
   }
   function open(){
+    get('font').value=document.documentElement.dataset.font;
+    get('font').dispatchEvent(new Event('change'));
     if(!modal.open) modal.showModal();
     if(!uid) showGuestChoice();
     init();

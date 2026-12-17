@@ -1,8 +1,12 @@
+@font-face {font-family:'DM Sans';src:url('fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+@font-face {font-family:'Plus Jakarta Sans';src:url('fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face {font-family:'Source Sans 3';src:url('fonts/source-sans-3.woff2') format('woff2');font-weight:200 900;font-display:swap}
 /* Flat surfaces for study. Elevation is reserved for transient layers. */
 :root {
  --on-primary-container:#233986;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
- --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --ui:'DM Sans',system-ui,sans-serif;
+ font-family:var(--ui);
+ --mono:var(--ui);
  --canvas:#f8f9fc; --ink:#20283e; --muted:#606c82; --primary:#4257bf;
  --surface-low:#eff2f8; --surface-high:#e9edf6; --border:#e9ecf3;
  --primary-container:#e8edff; --radius:12px; --elevation:none;
@@ -132,8 +136,6 @@ body .paper-tab {border-radius:10px}
  body:has(#weights[hidden]):has(#erm-saved[hidden]) #workspace {display:flex;flex-direction:column;max-height:100%;overflow:auto}
  #workspace .panel:has(#weights[hidden]) {display:flex;flex-direction:column;min-height:min(365px,55vh)}
  #workspace .panel:has(#weights[hidden]) .table-scroll {overflow:auto}
- #workspace .site-notes {display:flex;gap:12px;justify-content:space-between;margin:0}
- #workspace .site-notes p {margin:7px 0 0;font-size:.72rem}
 }
 .question-stepper,.reader-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:10px 0}
 .question-stepper {font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -201,8 +203,6 @@ body .lecture-files .footnote {font-size:.8rem}
 #workspace>.hero,#workspace>.stats,#workspace>.site-notes {flex-shrink:0}
 #workspace .panel-title {flex-direction:row}
 #workspace .panel-actions {align-items:center}
-#density[aria-pressed=true] {background:var(--primary-container);color:var(--primary)}
-#workspace.dense .description small {display:none}
 #workspace.dense td {padding-block:5px}
 #workspace .mobile-filters {display:none}
 @media(min-width:741px){
@@ -334,4 +334,38 @@ body .top .site-tabs a:is([aria-current=page],[aria-current=true]):after {
  #workspace .question-table tr[data-id] {border:0;border-radius:0}
  #workspace .question-table tr[data-id]+tr {border-top:1px solid var(--border)}
  #workspace .question-table tbody {gap:2px}
+}
+
+:root[data-font=jakarta] {--ui:'Plus Jakarta Sans',system-ui,sans-serif}
+:root[data-font=source] {--ui:'Source Sans 3',system-ui,sans-serif}
+body,button,input,textarea,select {font-family:var(--ui)}
+.font-setting {display:flex;align-items:center;justify-content:space-between;margin:12px 0 20px;gap:10px}
+.font-setting .themed-select {width:min(65%,210px)}
+.font-setting .select-trigger {background:var(--surface-low);font-size:.9rem;width:100%}
+.top .theme-toggle svg {flex:none;display:block}
+body .top .theme-toggle {display:grid;place-items:center;padding:0}
+#workspace .question-table .page-label:empty {display:none}
+#workspace .question-table tr[data-id] {cursor:pointer}
+#workspace .question-table tr[data-id]:hover {background:var(--wash)}
+#workspace .question-table .mark-cell strong {font-variant-numeric:tabular-nums}
+#workspace .question-table .description strong {font-weight:520}
+.paper-picker .paper-tab .tab-name {font-weight:510}
+#workspace .hero-meta .exam-limit {font:inherit;color:var(--muted)}
+#workspace .hero-meta .exam-limit b {font-weight:500}
+@media(max-width:740px){
+ #workspace .paper-summary .hero-meta {grid-row:2}
+}
+#slides-viewport {touch-action:pan-x pan-y;overscroll-behavior:contain;overflow-anchor:none}
+#slides-viewport img {user-select:none;-webkit-user-drag:none}
+
+@media(min-width:901px) and (min-height:540px), (max-width:900px) and (min-height:680px) {
+ .slide-panel:not(.is-expanded).continuous-reader #slides-viewport .reader-pages img {
+   max-height:calc(max(75px, 100cqh - 30px) * var(--reader-scale,1))
+ }
+}
+
+#workspace .results-line:not(:has(span:not(:empty))) {display:none}
+#workspace .panel-actions {margin-left:auto}
+@media(max-width:740px){
+ #workspace .mark-cell strong:after {content:' pts'}
 }

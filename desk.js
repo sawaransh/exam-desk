@@ -29,25 +29,6 @@
 
   const workspace = get('#workspace');
   if (workspace && get('.question-table')) {
-    const density=document.createElement('button');
-    density.type='button';
-    density.id='density';
-    density.className='secondary';
-    density.setAttribute('aria-controls','rows');
-    const compact=on=>{
-      workspace.classList.toggle('dense',on);
-      density.textContent=on?'Show prompts':'Titles only';
-      density.title=on?'Show full questions in the list':'Show just the question titles';
-    };
-    let titlesOnly=true;
-    try {titlesOnly=localStorage.getItem('exam-desk.compact')!=='no';} catch {}
-    compact(titlesOnly);
-    density.onclick=()=>{
-      const next=!workspace.classList.contains('dense');
-      compact(next);
-      try { localStorage.setItem('exam-desk.compact',next?'yes':'no'); } catch {}
-    };
-    get('.panel-actions').prepend(density);
     const filters=document.createElement('button');
     filters.type='button';
     filters.className='secondary mobile-filters';

@@ -163,9 +163,6 @@ function showPaper() {
   const chosen = papers.filter(p => selection.has(p.id));
   const all = chosen.length === papers.length;
   byId('paper-title').textContent = paper?.name || (all ? 'All question papers' : chosen.length ? 'Selected question papers' : 'Choose your papers');
-  byId('paper-code').textContent = [...new Set(chosen.map(p=>p.code))].join(' + ');
-  byId('paper-date').textContent = paper?.date || `${chosen.length} of ${papers.length} papers`;
-  byId('paper-rule').textContent = paper?.rule || (chosen.length ? chosen.map(p=>p.name).join(' · ') : 'Check a paper in the sidebar to see its questions.');
   byId('preview').hidden = !paper;
   const totals = chosen.map(p=>p.max);
   byId('max-marks').textContent = !totals.length ? '—' : paper ? paper.max+' marks' :
@@ -293,20 +290,20 @@ function showRows() {
   byId('saved-count').textContent = saved.size + savedErmCount;
   byId('review').setAttribute('aria-pressed',state.savedOnly);
   const count = matched.length === scoped.length ? matched.length : `${matched.length} of ${scoped.length}`;
-  byId('results').textContent = `${count} ${scoped.length === 1 ? 'question' : 'questions'} · ${total(matched)} listed marks`;
+  byId('results').textContent = matched.length===scoped.length ? '' : `${count} ${scoped.length === 1 ? 'question' : 'questions'}`;
   byId('mode').textContent = state.savedOnly ? 'Saved questions only' : '';
   const multiple = currentSelection().size > 1;
   const mixedCourses = new Set(scoped.map(q=>q.paper.code)).size > 1;
   byId('rows').innerHTML = matched.length ? matched.map(q => {
     const label = questionLabel(q);
     const session = q.paper.name.replace(/^EST · /,'').replace('Summer EST · ','Summer ').replace('December','Dec').replace('July','Jul');
-    const location = [mixedCourses && q.paper.code, multiple && session, pageLabel(q)].filter(Boolean).join(' · ');
+    const location = [mixedCourses && q.paper.code, multiple && session].filter(Boolean).join(' · ');
     const fullLabel = escapeHtml(label+', '+q.paper.code+' '+q.paper.name);
     return `<tr role="row" data-id="${q.id}" class="${done.has(q.id) ? 'is-done' : ''}">
       <td role="cell" class="q-cell"><button type="button" class="question" aria-label="Preview ${fullLabel}">${label}</button><span class="page-label">${escapeHtml(location)}</span></td>
       <td role="cell" class="topics-cell">${q.topics.map(topic => `<button type="button" class="tag" data-topic="${escapeHtml(topic)}" title="Filter by ${escapeHtml(topic)}">${escapeHtml(topic)}</button>`).join('')}</td>
-      <td role="cell" class="description"><strong>${escapeHtml(q.subtopic)}</strong><small>${escapeHtml(q.prompt)}</small></td>
-      <td role="cell" class="mark-cell"><strong>${q.marks} pts</strong><small>${percent(q.marks,q.paper.max)} of exam</small></td>
+      <td role="cell" class="description"><strong>${escapeHtml(q.subtopic)}</strong></td>
+      <td role="cell" class="mark-cell"><strong>${q.marks}</strong></td>
       <td role="cell" class="done-cell"><label><input type="checkbox" class="done-box" aria-label="Mark ${fullLabel} as done" ${done.has(q.id) ? 'checked' : ''}><span class="mobile-only">Done</span></label></td>
       <td role="cell" class="save-cell"><button type="button" class="save" aria-pressed="${saved.has(q.id)}" aria-label="Save ${fullLabel}">${saved.has(q.id) ? '★' : '☆'}</button></td>
     </tr>`;
@@ -506,10 +503,10 @@ function showPage(page, align=false) {
 }
 
 byId('papers').innerHTML = papers.map((p,i) =>
-  (p.group && p.group !== papers[i-1]?.group ? `<h3 class="paper-group">${escapeHtml(p.group)}</h3>` : '') +
+  (p.group && papers.some(other=>other.group!==p.group) && p.group !== papers[i-1]?.group ? `<h3 class="paper-group">${escapeHtml(p.group)}</h3>` : '') +
   `<div class="paper-choice"><label class="paper-check"><input type="checkbox" value="${p.id}" aria-label="Include ${escapeHtml(p.code+' '+p.name)}"></label>
     <button type="button" class="paper-tab" data-paper="${p.id}" aria-label="Show only ${escapeHtml(p.code+' '+p.name)}" title="Show only this paper">
-      <span class="tab-top"><strong>${escapeHtml(p.code)}</strong><small>${escapeHtml(p.priority)}</small></span><span class="tab-name">${escapeHtml(p.name)}</span></button></div>`
+      ${papers.some(other=>other.code!==p.code)?'<span class="tab-top">'+escapeHtml(p.code)+'</span>':''}<span class="tab-name">${escapeHtml(p.name)}</span></button></div>`
 ).join('') + '<label class="all-paper paper-choice"><span class="paper-check"><input type="checkbox" value="all"></span><span class="tab-name">All papers</span></label>';
 
 function changeSelection(ids) {
