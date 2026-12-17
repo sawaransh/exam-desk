@@ -12,7 +12,9 @@
   if (selected && branch && stored()?.branch===branch && stored()?.semester===semester) {
     history.replaceState(null,'','desk.html');
   }
-  const contribution='https://github.com/sawaransh/exam-desk#help-maintain-a-subject';
+  const destination=selected?.branch || branch;
+  const contribution='faq.html'+(destination?'?branch='+encodeURIComponent(destination):'')+
+    (selected?'&semester='+selected.semester:'');
   const arrow='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
   const url=(b,n)=>'desk.html?branch='+encodeURIComponent(b)+(n?'&semester='+n:'');
   const countLabel=n=>n ? n+' subject'+(n===1?'':'s') : 'Coming soon';
@@ -66,7 +68,7 @@
   setup.innerHTML='<a class="step-back" href="'+back+'">'+arrow+backLabel+'</a>'+
     '<section class="choice-panel"><div class="step-progress"></div><h1>'+title+'</h1>'+
     '<p class="step-description"></p><div class="step-options"></div></section>'+
-    '<footer class="desk-footer"><a href="desk.html?all">Browse all subjects</a><a href="'+contribution+'">Contribute material ↗</a></footer>';
+    '<footer class="desk-footer"><a href="desk.html?all">Browse all subjects</a><a href="'+contribution+'">Contributor FAQ →</a></footer>';
   const area=setup.querySelector('.step-options');
   const progress=setup.querySelector('.step-progress');
   const desc=setup.querySelector('.step-description');

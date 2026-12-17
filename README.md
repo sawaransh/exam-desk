@@ -47,6 +47,8 @@ Use **Search** to find a term across questions, slides and diagrams. Your checks
 
 ## Help maintain a subject
 
+**[Contributor FAQ and copy-ready agent prompts](https://sawaransh.github.io/exam-desk/faq.html)** · [ECE starter link](https://sawaransh.github.io/exam-desk/faq.html?branch=ECE) · [Repository instructions](CONTRIBUTING.md)
+
 **Looking for contributors from every year, first through fourth.** Pick one course you know and help keep it current for the next batch. You can contribute without writing code.
 
 - **Collect materials.** Flag missing papers, syllabus changes or updated slides. Only share files you have permission to publish and remove personal details first.
@@ -82,7 +84,7 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost:
 
 ### Publishing and indexing
 
-GitHub Pages publishes the root of `main`. Use relative paths for site assets. When changing course catalogs, questions or diagrams, run `node scripts/build-saved-catalog.cjs` and `node scripts/build-search-index.mjs` from the repository root. Review the generated changes before committing.
+GitHub Pages publishes the root of `main`. Use relative paths for site assets. When changing course catalogs, questions or diagrams, run `node scripts/build-saved-catalog.cjs` and `node scripts/build-search-index.mjs COURSE_ID` from the repository root. Replace `COURSE_ID` with the affected registry ID, for example `uml501`. Omit the ID only for a full rebuild. Review the generated changes before committing.
 
 ### Local progress
 

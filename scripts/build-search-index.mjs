@@ -31,7 +31,13 @@ function slideUrl(viewer,deck,slide) {
   return viewer + '?' + new URLSearchParams({deck,slide});
 }
 
+// With no arguments retain the full rebuild. Validate every ID before writing any file.
+const selected = new Set(process.argv.slice(2).map(id=>id.toLowerCase()));
+for (const id of selected) {
+  if (!Object.hasOwn(registry,id)) throw new Error('Unknown curriculum course ID: '+id);
+}
 for (const course of courses) {
+  if (selected.size && !selected.has(course.code)) continue;
   const index = [];
   const lectureCatalog = fromScript(course.catalog,'lectureCatalog');
   for (const deck of lectureCatalog) {

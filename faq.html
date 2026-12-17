@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fd">
+<title>Contributor FAQ · Exam Desk</title>
+<meta name="description" content="Contribute Thapar lecture slides, exam papers and solutions with Codex or another coding agent. Copy a task-specific prompt, preview your work and submit a draft for review.">
+<meta property="og:title" content="Contribute to Exam Desk">
+<meta property="og:description" content="Choose your course, copy a prompt for your coding agent and submit your material for review.">
+<meta property="og:image" content="https://sawaransh.github.io/exam-desk/docs/showcase/overview.png">
+<link rel="icon" href="icons/exam-desk-favicon.png">
+<link rel="apple-touch-icon" href="icons/exam-desk.png">
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=java1">
+<link rel="stylesheet" href="desk.css?v=terms1">
+<link rel="stylesheet" href="faq.css?v=1">
+<script defer src="curriculum.js?v=1"></script>
+<script defer src="faq.js?v=1"></script>
+<script defer src="dropdowns.js?v=charcoal"></script>
+</head>
+<body id="guide">
+<a href="#builder" class="skip">Skip to the agent prompt</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a4.5 4.5 0 0 0 6.6 0l3.1-3.1a4.7 4.7 0 0 0-6.6-6.6L11 5.4M14 11a4.5 4.5 0 0 0-6.6 0l-3.1 3.1a4.7 4.7 0 0 0 6.6 6.6l2.1-2.1"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M6 8v8m12-7c0 7-12 1-12 7"/></symbol>
+</defs></svg>
+<header class="top home-top">
+  <div class="top-inner">
+    <a class="logo-link" href="./"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
+    <nav aria-label="Contributor guide"><a href="#builder">Agent prompt</a><a href="#questions">FAQ</a><a href="#submit">Submit for review</a></nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span class="theme-symbol" aria-hidden="true"></span></button>
+      <a href="desk.html" class="primary">My desk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#branch"/></svg> Contributor FAQ</div>
+      <h1 id="title">Contribute to Exam Desk</h1>
+      <p>Turn your course material into searchable lectures, exam questions and worked solutions with Codex or another coding agent.</p>
+    </div>
+    <button type="button" id="share" class="secondary"><svg aria-hidden="true"><use href="#link"/></svg><span>Copy guide link</span></button>
+  </section>
+  <ol class="steps">
+    <li><div><strong>Open the project</strong><p>Give your agent a local copy of <a href="https://github.com/sawaransh/exam-desk" target="_blank" rel="noopener">the repository ↗</a> or let it clone one.</p></div></li>
+    <li><div><strong>Attach your files</strong><p>Give the agent the approved files or a local folder. Paste the prompt below.</p></div></li>
+    <li><div><strong>Review the result</strong><p>Check the local preview. Then use the <a href="#submit">submission prompt</a> to request review.</p></div></li>
+  </ol>
+  <section id="builder" aria-label="Build your coding agent prompt">
+    <div class="settings">
+      <h2>What are you adding?</h2>
+      <label>Task
+        <select id="task">
+          <option value="course">Add a new course</option>
+          <option value="lectures">Lectures or syllabus</option>
+          <option value="papers">Exam papers</option>
+          <option value="solutions">Solutions or an answer key</option>
+          <option value="diagrams">Diagram index</option>
+          <option value="shared">Share an existing course</option>
+          <option value="fix">Correct an error</option>
+        </select>
+      </label>
+      <div class="pair">
+        <label>Branch<select id="branch-choice"><option value="">Choose branch</option></select></label>
+        <label>Semester<select id="semester"><option value="">Choose semester</option></select></label>
+      </div>
+      <label id="new-course">Course code and title
+        <input id="code" maxlength="120" placeholder="e.g. UCS503 Software Engineering" autocomplete="off">
+      </label>
+      <label id="existing-course" hidden>Existing course
+        <select id="course"><option value="">Choose a subject</option></select>
+      </label>
+      <p id="hint" role="status"></p>
+      <label><span>Instructions <small>Optional</small></span>
+        <textarea id="notes" rows="3" maxlength="1600" placeholder="Unit order, exam dates, files to use or a correction…" autocomplete="off"></textarea>
+      </label>
+      <p class="muted">This page doesn’t upload files. Your notes and new course title stay out of the shared link.</p>
+    </div>
+    <div class="prompt-panel">
+      <div class="panel-bar">
+        <h2><svg aria-hidden="true"><use href="#terminal"/></svg> Agent prompt</h2>
+        <button class="primary" data-copy="prompt" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+      </div>
+      <pre id="prompt" tabindex="0" aria-label="Full prompt for the coding agent">Choose a task to prepare your instructions.</pre>
+      <div class="panel-foot"><span>Prepares a local preview</span><a href="#questions">Need help?</a></div>
+    </div>
+  </section>
+  <noscript><p>Enable JavaScript to generate prompts or follow the <a href="https://github.com/sawaransh/exam-desk/blob/main/CONTRIBUTING.md">written guide</a>.</p></noscript>
+  <div id="copy-status" role="status" aria-live="polite"></div>
+  <section id="questions" aria-labelledby="faq-title">
+    <div class="section-lead">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>New to the project? Start with the files you already have. Your agent can handle the code.</p>
+      <a href="https://github.com/sawaransh/exam-desk/blob/main/CONTRIBUTING.md">Technical guide ↗</a>
+    </div>
+    <div class="answers">
+      <details id="start"><summary>Do I need to know Git or have repository access?</summary>
+        <p>You can prepare a preview without write access. Open Codex or a coding agent that can edit local files and run commands. Use a separate project folder, attach your materials, then paste the first prompt. If you already have a checkout, open that folder.</p>
+        <p>For submission, sign in to GitHub through your agent or terminal. A collaborator can push a feature branch. Other contributors can use a fork. Never give an agent a password or paste a token into the prompt.</p>
+      </details>
+      <details id="materials"><summary>What should I send with my files?</summary>
+        <p>Include the branch, semester, official course code and title. Number lectures in study order, label units and identify any missing slides. For example, use <code>Unit 2/L07 Filters.pdf</code>. A syllabus or instructor note helps confirm the order and any MST or EST exclusions.</p>
+        <p>For exam papers, include the year, session, regular or summer term and any matching answer key. Send complete, legible scans with diagrams and marking instructions. Describe a correction with the page link, question or slide number and evidence.</p>
+      </details>
+      <details id="permissions"><summary>What can I share publicly?</summary>
+        <p>Use material you have permission to publish. Check speaker notes, annotations and file metadata. Remove student names, roll numbers, marksheets, private links and contact details. Leave out restricted textbooks, confidential exams, account exports and credentials. If in doubt, ask the maintainer before attaching anything.</p>
+      </details>
+      <details id="ece"><summary>How do I add the first course for my branch?</summary>
+        <p>Select <strong>Add a new course</strong>, then the branch and semester. For ECE, use the <a href="faq.html?branch=ECE#builder">ECE prompt</a> and the actual course details from your scheme. The agent should check the registry first. A semester becomes available as soon as a course is assigned.</p>
+        <p>If the branch is missing, include its official code, name and semester in Instructions. If the same course is already listed elsewhere, use <a href="faq.html?task=shared#builder">Share an existing course</a>. Choose the destination branch and semester. Shared courses reuse the same questions, links and progress.</p>
+      </details>
+      <details id="partial"><summary>Can I contribute just slides or one paper?</summary>
+        <p>Yes. Start a new course with its lectures, even if papers are missing. For an existing course, choose the matching task and attach just the update. Without slides for a brand-new subject, coordinate with the maintainer first. The viewer and search index need a lecture catalog. Don’t create fake slides to fill the gap.</p>
+      </details>
+      <details id="quality"><summary>How should solutions and diagrams be checked?</summary>
+        <p>Compare the answer to the supplied model key and lecture slides. Check arithmetic, units, code output and each simulation step. Flag disagreements for review. Clearly distinguish practice answers from official solutions.</p>
+        <p>Use meaningful illustrations, graphs and tables in lecture order. Check that labels are readable, the original slide opens at the right page and a star survives refresh. Omit decorative images.</p>
+      </details>
+      <details id="preview"><summary>How do I check the preview before submitting?</summary>
+        <p>Ask the agent for the local URL. Open the selected branch and semester on a laptop and phone-sized screen. Try a distinctive search term, open a result and compare it to the source. Test question previews, reveal buttons and lecture links where available. Change the theme and reload after saving a star or check.</p>
+        <p>Review the changed files and total size. Look for duplicate material, private data, unrelated course changes and broken previews. Ask the agent to fix issues before using the second prompt.</p>
+      </details>
+      <details id="issues"><summary>What if I can’t run an agent or open a pull request?</summary>
+        <p><a href="https://github.com/sawaransh/exam-desk/issues/new">Open a GitHub issue ↗</a> with the course code, branch, semester, available material and what you need help with. Issues are public. Keep private files, personal information and sign-in details out of them.</p>
+      </details>
+    </div>
+  </section>
+  <section id="submit" aria-labelledby="submit-title">
+    <div class="section-lead">
+      <h2 id="submit-title">Submit for review</h2>
+      <p>After checking the preview and files, paste this second prompt into the same chat. It asks the agent to push a public feature branch and open a draft pull request.</p>
+      <p>A maintainer reviews and merges the change. GitHub Pages then publishes it.</p>
+    </div>
+    <div class="prompt-panel">
+      <div class="panel-bar">
+        <h2><svg aria-hidden="true"><use href="#terminal"/></svg> Draft pull request</h2>
+        <button class="primary" type="button" data-copy="handoff"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy prompt</span></button>
+      </div>
+      <pre id="handoff" tabindex="0" aria-label="Submission prompt">Submit the Exam Desk contribution I reviewed in this chat as a public draft pull request to sawaransh/exam-desk on GitHub.
+
+Verify the target repository, feature branch, diff and staged files. Include only the reviewed course changes and necessary indexes. Stop if there are secrets, unclear publication rights, personal data, unexpected changes, failing checks or unresolved conflicts.
+
+Run the applicable checks in CONTRIBUTING.md. Commit only these changes. Push the feature branch to a verified writable remote or my existing fork. If access or a fork is missing, tell me exactly what is needed and keep the commit local. Never push to main, force-push, merge, deploy, change permissions or share credentials.
+
+Open a draft PR against sawaransh/exam-desk:main. Summarize the branch, semester, course, source coverage, files, size added, tests and anything still needing review. Include relative page links and clean screenshots if available. Keep personal paths and private sources out of the PR. Return the PR URL or explain the blocker.</pre>
+    </div>
+  </section>
+</main>
+<footer><a href="./">Exam Desk</a><a href="https://github.com/sawaransh/exam-desk">GitHub ↗</a><a href="privacy.html">Privacy</a><a href="#builder">Back to prompts ↑</a></footer>
+</body>
+</html>
