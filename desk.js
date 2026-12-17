@@ -66,7 +66,7 @@
     syncFilters();
   }
   const launch = get('.launch');
-  if (!launch) return;
+  if (!launch || get('#subjects').hidden) return;
   const dialog=get('#library');
   const librarySearch=get('#library input');
   let entries=[];
@@ -123,7 +123,7 @@
     const params = new URLSearchParams();
     const match = cards.some(card=>{
       const prefix=card.dataset.course;
-      if (last.page===prefix+'exam-papers.html' && prefix!=='erm-' && bank.get(prefix).papers.some(q=>q[0]===last.question)) {
+      if (last.page===prefix+'exam-papers.html' && prefix!=='erm-' && bank.get(prefix)?.papers.some(q=>q[0]===last.question)) {
         params.set('question',last.question);
         return true;
       }
@@ -132,7 +132,7 @@
         params.set('slide',last.slide);
         return true;
       }
-      return /^erm-question-[1-7]\.html$/.test(last.page);
+      return prefix==='erm-' && /^erm-question-[1-7]\.html$/.test(last.page);
     });
     if (!match) return;
     get('.launch-label').textContent=last.label;
@@ -151,15 +151,15 @@
     const done=flags('done'), cases=flags('ermDone');
     entries=[];
     let count=0,total=0;
-    for (const card of cards) {
-      const prefix=card.dataset.course;
-      const {papers,figures}=bank.get(prefix);
+    // Saved stays global. Progress and resume are scoped to the visible subjects.
+    for (const course of pathway.courses) {
+      const {prefix,code}=course;
+      const {papers,figures}=bank.get(prefix) || {papers:[],figures:[]};
       const ids=papers.map(q=>q[0]);
       const erm=prefix==='erm-';
       const starred=flags(erm?'ermSaved':'saved');
       const marked=erm?cases:done;
       const written=notes(erm?'ermAnswers':'remarks');
-      const code=card.querySelector('.subject-id').textContent;
       for(const [id,label,title] of papers) {
         const note=typeof written[id]==='string'?written[id].trim():'';
         if (!starred.has(id) && !note) continue;
@@ -168,14 +168,19 @@
         entries.push({kind:starred.has(id)?'Questions':'Notes',title,meta,href,note});
       }
       if(figures.length){
-        const pins=flags(prefix?prefix.slice(0,-1)+'DiagramStars':'diagramStars');
+        const pins=flags(diagramField(prefix));
         for(const [id,deck,slide,title] of figures) {
           if(!pins.has(id))continue;
           entries.push({kind:'Diagrams',title,meta:code+' · Diagram · Slide '+slide,
-            href:prefix+'lectures.html?'+new URLSearchParams({deck,slide})});
+            href:course.pages.lectures+'?'+new URLSearchParams({deck,slide})});
         }
       }
 
+      const card=cards.find(item=>item.dataset.course===prefix);
+      if (!card) continue;
+      card.querySelector('.subject-progress').hidden=!ids.length;
+      card.querySelector('progress').hidden=!ids.length;
+      if (!ids.length) continue;
       const completed=ids.filter(id=>(card.dataset.course==='erm-'?cases:done).has(id)).length;
       count+=completed;
       total+=ids.length;
@@ -184,7 +189,8 @@
       card.querySelector('.course-score').textContent=completed+' of '+ids.length+' done';
       card.querySelector('.course-rate').textContent=Math.round(100*completed/ids.length)+'%';
     }
-    get('.total-progress progress').max=total;
+    get('.total-progress').hidden=!total;
+    get('.total-progress progress').max=total || 1;
     get('#desk-total').textContent=count+' of '+total+' questions done';
     get('.total-progress progress').value=count;
     get('#home-saved').textContent=entries.length;

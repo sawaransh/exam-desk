@@ -12,16 +12,18 @@ const plain = html => collapse(html.replace(/<[^>]*>/g,' ').replace(/&(#x[\da-f]
   const number = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2),16) : Number(entity.slice(1));
   return String.fromCodePoint(number);
 }));
-const courses = [
-  {code:'uml501',papers:'ml-papers.js',paperPage:'ml-exam-papers.html',diagrams:'ml-diagram-catalog.js',catalog:'ml-lecture-catalog.js',viewer:'ml-lectures.html',syllabus:'ml-syllabus.html'},
-  {code:'ucs548',papers:'ds-papers.js',paperPage:'ds-exam-papers.html',catalog:'ds-lecture-catalog.js',viewer:'ds-lectures.html'},
-  {code:'utd004',papers:'c2c-papers.js',paperPage:'c2c-exam-papers.html',diagrams:'c2c-diagram-catalog.js',catalog:'c2c-lecture-catalog.js',viewer:'c2c-lectures.html',syllabus:'c2c-syllabus.html'},
-  {code:'ucs420',catalog:'lecture-catalog.js',viewer:'lectures.html',diagrams:'diagram-catalog.js'},
-  {code:'ucs421',catalog:'erm-lecture-catalog.js',viewer:'erm-lectures.html',diagrams:'erm-diagram-catalog.js',syllabus:'erm-syllabus.html'},
-  {code:'ucs503',papers:'ucs503-papers.js',paperPage:'ucs503-exam-papers.html',catalog:'ucs503-lecture-catalog.js',viewer:'ucs503-lectures.html',diagrams:'ucs503-diagram-catalog.js',syllabus:'ucs503-syllabus.html'},
-  {code:'ucs553',papers:'ucs553-papers.js',paperPage:'ucs553-exam-papers.html',catalog:'ucs553-lecture-catalog.js',viewer:'ucs553-lectures.html',diagrams:'ucs553-diagram-catalog.js',syllabus:'ucs553-syllabus.html'},
-  {code:'ucs510',catalog:'cao-lecture-catalog.js',viewer:'cao-lectures.html',diagrams:'cao-diagram-catalog.js',syllabus:'cao-syllabus.html'}
-];
+const {courses:registry} = fromScript('curriculum.js','curriculum');
+const courses = Object.entries(registry).map(([code,course])=>{
+  const p=course.prefix;
+  const paperFile=p+'papers.js';
+  return {
+    code, catalog:p+'lecture-catalog.js', viewer:p+'lectures.html',
+    ...(course.diagrams===false ? {} : {diagrams:p+'diagram-catalog.js'}),
+    ...(course.syllabus===false ? {} : {syllabus:p+'syllabus.html'}),
+    ...(!['ucs420','ucs421','ucs510'].includes(code) && existsSync(paperFile)
+      ? {papers:paperFile,paperPage:course.papers || p+'exam-papers.html'} : {})
+  };
+});
 const folder = 'search-index';
 mkdirSync(folder,{recursive:true});
 

@@ -3,23 +3,12 @@ const pageParams = new URLSearchParams(location.search);
 const openSaved = pageParams.get('view') === 'saved';
 const course = document.body.dataset.finderSubject || 'ucs420';
 const isCao = course === 'ucs510';
-const courseRoutes = {
-  ucs420:{papers:'exam-papers.html',lectures:'lectures.html',label:'Cognitive Computing'},
-  ucs503:{papers:'ucs503-exam-papers.html',lectures:'ucs503-lectures.html',label:'UCS 503',storage:'ucs503'},
-  ucs553:{papers:'ucs553-exam-papers.html',lectures:'ucs553-lectures.html',label:'UCS 553',storage:'ucs553'},
-  ucs510:{papers:'cao-exam-papers.html',lectures:'cao-lectures.html',label:'UCS 510'},
-  ucs548:{papers:'ds-exam-papers.html',lectures:'ds-lectures.html',label:'UCS 548',storage:'ds'},
-  uml501:{papers:'ml-exam-papers.html',lectures:'ml-lectures.html',label:'UML 501',storage:'ml'},
-  utd004:{papers:'c2c-exam-papers.html',lectures:'c2c-lectures.html',label:'UTD 004',storage:'c2c'}
-};
+const courseRoutes = Object.fromEntries(pathway.courses.map(c=>[c.id,{
+  papers:c.pages.papers, lectures:c.pages.lectures,
+  label:c.id==='ucs420' ? c.name : c.code, storage:c.prefix.slice(0,-1)
+}]));
 function questionCourse(id) {
-  if (id.startsWith('ucs503-')) return 'ucs503';
-  if (id.startsWith('ucs553-')) return 'ucs553';
-  if (id.startsWith('cao-')) return 'ucs510';
-  if (id.startsWith('ds-')) return 'ucs548';
-  if (id.startsWith('ml-')) return 'uml501';
-  if (id.startsWith('c2c-')) return 'utd004';
-  return 'ucs420';
+  return pathway.courses.find(c=>c.prefix && id.startsWith(c.prefix))?.id || 'ucs420';
 }
 const state = { topic:'', completion:'', query:'', sort:'number', direction:1, savedOnly:false };
 const viewer = { paper:null, question:null, page:1, scrollPending:false };

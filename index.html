@@ -4,128 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f8fd">
-<meta name="description" content="Choose a subject to open its question practice, lecture slides, and diagrams.">
-<title>Exam Desk</title>
-<script src="theme.js?v=charcoal"></script>
-<link rel="stylesheet" href="style.css?v=ucs503">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
+<title>Exam Desk · Past papers and revision for Thapar students</title>
+<meta name="description" content="Find TIET past papers, worked solutions, lecture slides and diagrams by branch and semester. Free to use, built by Thapar students.">
+<meta property="og:title" content="Exam Desk · Study for your Thapar exams">
+<meta property="og:description" content="Practice past papers, work through each step and jump back to the exact slide.">
+<meta property="og:image" content="https://sawaransh.github.io/exam-desk/docs/showcase/overview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
-<script defer src="study-backup.js?v=java1"></script>
-<script defer src="drive-config.js?v=oauth-live"></script>
-<script defer src="drive-sync.js?v=java1"></script>
-<script defer src="dropdowns.js?v=charcoal"></script>
-<script defer src="finder.js?v=java1"></script>
-<link rel="stylesheet" href="desk.css?v=java1">
-<script defer src="saved-catalog.js?v=java1"></script>
-<script defer src="desk.js?v=accounts1"></script>
+<script src="theme.js?v=charcoal"></script>
+<link rel="stylesheet" href="style.css?v=java1">
+<link rel="stylesheet" href="desk.css?v=terms1">
 <link rel="stylesheet" href="account.css?v=1">
-<script defer src="account.js?v=1"></script>
+<link rel="stylesheet" href="showcase.css?v=1">
+<script defer src="curriculum.js?v=1"></script>
+<script defer src="study-backup.js?v=terms1"></script>
+<script defer src="pathway.js?v=1"></script>
+<script defer src="drive-config.js?v=oauth-live"></script>
+<script defer src="drive-sync.js?v=terms1"></script>
+<script defer src="account.js?v=terms1"></script>
+<script defer src="saved-catalog.js?v=java1"></script>
+<script defer src="showcase.js?v=1"></script>
 </head>
-<body>
-<a class="skip" href="#subjects">Skip to subjects</a>
+<body id="showcase">
+<a class="skip" href="#intro">Skip to overview</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6m-11 4h7m-7 4h4"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10M8 11l4 4 10-11"/></symbol>
+  <symbol id="nodes" viewBox="0 0 24 24"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></symbol>
+</defs></svg>
 <header class="top home-top">
   <div class="top-inner">
-    <a class="logo-link" href="./" aria-label="Exam Desk home" aria-current="page"><img class="logo" src="icons/exam-desk.png" width="34" height="34" alt=""><span class="site-name">Exam Desk</span></a>
-    <div class="header-tools"><button class="finder-open" type="button" data-open-finder aria-label="Search Exam Desk" aria-haspopup="dialog"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd></button><button class="desk-saved" aria-haspopup="dialog" type="button"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2l3.1 6.4 7 .9-5.1 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-.9z"/></svg>Saved <span id="home-saved"></span></button>
-
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span class="theme-symbol" aria-hidden="true"></span></button>
-      <a class="drive-indicator" href="drive-backup.html" data-state="local" aria-label="Drive backup: local only" title="Drive backup: local only">
-        <span class="drive-indicator-icon" aria-hidden="true">☁</span><span class="drive-indicator-label" aria-hidden="true">Local only</span>
-      </a>
+    <a class="logo-link" href="./" aria-label="Exam Desk home"><img class="logo" src="icons/exam-desk.png" width="36" height="36" alt=""><span class="site-name">Exam Desk</span></a>
+    <nav aria-label="Overview"><a href="#tour">How it works</a><a href="#catalog">Subjects</a><a href="#contribute">Contribute</a></nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false"><span class="theme-symbol" aria-hidden="true"></span></button>
+      <a class="drive-indicator" href="drive-backup.html" data-state="local" hidden aria-label="Google Drive backup"><span class="drive-indicator-icon"></span><span class="drive-indicator-label"></span></a>
       <span class="sr" id="drive-announcement" role="status"></span>
+      <a class="primary-cta" href="desk.html" data-start>Get started</a>
     </div>
   </div>
 </header>
-<main id="subjects" tabindex="-1" aria-labelledby="home-title">
-  <div class="desk-heading"><h1 id="home-title">Your subjects</h1>
-    <div class="total-progress"><span id="desk-total"></span><progress aria-label="Total questions completed" value="0" max="266"></progress></div>
+<main>
+  <div class="first-screen">
+    <div class="show-width intro" id="intro">
+      <div class="pitch">
+        <div class="campus"><svg class="line" aria-hidden="true"><use href="#cap"/></svg> Built by Thapar students</div>
+        <h1>Past papers.<br><span>Clear solutions.<svg aria-hidden="true" viewBox="0 0 360 23" preserveAspectRatio="none"><path d="M4 18Q139 -2 355 9Q156 5 61 20" stroke="#f6b835" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></span></h1>
+        <p>Practice TIET exam questions, work through each step and jump straight to the lecture slide that explains it.</p>
+        <div class="calls">
+          <a class="primary-cta" href="desk.html"><span data-start>Get started</span><svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="light-cta" href="#catalog"><svg class="line" aria-hidden="true"><use href="#book"/></svg> Browse subjects</a>
+        </div>
+        <small id="guest-note">Free to use. No sign-in required.</small>
+      </div>
+      <div class="demo-stack">
+        <svg class="rays" aria-hidden="true" viewBox="0 0 60 62" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"><path d="M7 29 13 4m8 34L44 14M32 51l23-6"/></svg>
+        <section class="mini" aria-labelledby="problem">
+          <div class="mini-top"><span class="machine"><svg class="line" aria-hidden="true"><use href="#nodes"/></svg> Machine Learning</span><span>UML 501</span></div>
+          <h2 id="problem">Which class wins with <i>k</i> = 3?</h2>
+          <p>Look at the three points closest to the star.</p>
+          <svg class="plot" role="img" viewBox="0 0 420 176" aria-label="The star is surrounded by three points inside a dashed circle. Two are blue circles for A and one is an orange triangle for B.">
+            <defs>
+              <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="currentColor" stroke-width="1.4" fill="none"/></pattern>
+              <circle id="point" r="6.5" fill="var(--blue)"/>
+              <path id="triangle" d="M0 -8 8 6H-8z" fill="var(--orange)" stroke="var(--orange)" stroke-linejoin="round" stroke-width="2"/>
+            </defs>
+            <rect width="420" height="176" fill="url(#grid)"/>
+            <circle cx="210" cy="88" r="55" stroke="var(--blue)" stroke-width="1.7" stroke-dasharray="5 5" fill="var(--blue)" fill-opacity=".065"/>
+            <g id="connect" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"><path d="M182 62 210 88 178 117M210 88l37 -9"/></g>
+            <use href="#point" x="62" y="101"/><use href="#point" x="99" y="69"/><use href="#point" x="119" y="132"/><use href="#point" x="143" y="41"/><use href="#point" x="136" y="89"/><use href="#point" x="59" y="48"/>
+            <use href="#point" x="182" y="62"/><use href="#point" x="178" y="117"/>
+            <use href="#triangle" x="247" y="79"/><use href="#triangle" x="293" y="108"/><use href="#triangle" x="278" y="36"/><use href="#triangle" x="327" y="59"/><use href="#triangle" x="351" y="136"/><use href="#triangle" x="375" y="92"/><use href="#triangle" x="251" y="144"/>
+            <path d="m210 75 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z" fill="var(--ink)" stroke="var(--surface)" stroke-width="2.1" stroke-linejoin="round"/>
+          </svg>
+          <div class="answers" role="group" aria-label="Choose the nearest-neighbour prediction">
+            <button type="button" data-answer="A"><span></span>Class A</button>
+            <button type="button" data-answer="B"><span></span>Class B</button>
+          </div>
+          <div id="answer" hidden><p role="status"></p><button type="button" id="retry">Try again</button></div>
+          <div class="mini-foot"><span>Try it here</span><a href="ml-lectures.html?deck=ml-04-07&amp;slide=5">View lecture <svg class="line" aria-hidden="true"><use href="#ext"/></svg></a></div>
+        </section>
+      </div>
+    </div>
+    <dl class="show-width facts">
+      <div><dt><svg class="line" aria-hidden="true"><use href="#book"/></svg>Subjects</dt><dd id="course-count">8</dd></div>
+      <div><dt><svg class="line" aria-hidden="true"><use href="#paper"/></svg>Past papers</dt><dd id="paper-count">20</dd></div>
+      <div><dt><svg class="line" aria-hidden="true"><use href="#done"/></svg>Practice questions</dt><dd id="question-count">266</dd></div>
+      <div><dt><svg class="line" aria-hidden="true"><use href="#nodes"/></svg>Indexed visuals</dt><dd id="visual-count">591</dd></div>
+    </dl>
   </div>
-  <ul class="desk-grid">
-    <li class="launch"><div class="orbit" aria-hidden="true"></div>
-      <span class="launch-label">Across all subjects</span>
-      <h2>Find a topic</h2><p>Search slides, questions and diagrams in one place.</p>
-      <button type="button" data-open-finder>Search Exam Desk <svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </li>
-    <li class="subject-card" style="--tone:#6155cc" data-course="">
-     <a class="subject-link" href="exam-papers.html">
-       <span class="subject-id">UCS 420</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M31 51Q8 49 14 31Q9 16 23 15Q28 5 36 13Q45 4 50 16Q62 17 59 30Q65 42 52 48L50 54Q40 60 36 51Q33 55 31 51Z"/><path d="M36 13V51M22 15Q26 23 17 26M50 16Q44 23 55 26M14 32Q24 28 27 38M59 31Q49 29 46 38M36 23L29 27V32M36 41L45 46M36 40L27 46"/><circle cx="28" cy="33" r="3"/><circle cx="46" cy="38" r="3"/></svg>
-       <h2>Cognitive Computing</h2>
-       <span class="subject-progress"><span class="course-score">0 of 65 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="65" aria-label="UCS 420 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li><li class="subject-card" style="--tone:#138578" data-course="erm-">
-     <a class="subject-link" href="erm-question-1.html">
-       <span class="subject-id">UCS 421</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 7L57 15V32Q56 47 36 57Q16 47 15 32V15Z"/><path d="M36 17V44M23 24H49M31 44H41M24 24L18 36H30L24 24M48 24L42 36H54L48 24M18 36Q24 44 30 36M42 36Q48 44 54 36"/></svg>
-       <h2>Ethics and Risk Mitigation in AI</h2>
-       <span class="subject-progress"><span class="course-score">0 of 7 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="7" aria-label="UCS 421 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="erm-question-1.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="erm-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="erm-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li><li class="subject-card" style="--tone:#3168c7" data-course="ucs503-">
-     <a class="subject-link" href="ucs503-exam-papers.html">
-       <span class="subject-id">UCS 503</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="52" height="42" rx="6"/><path d="M10 22H62M16 17h.5m5 0h.5m5 0h.5M27 31L20 37L27 43M45 31L52 37L45 43M39 28L33 46"/></svg>
-       <h2>Software Engineering</h2>
-       <span class="subject-progress"><span class="course-score">0 of 36 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="36" aria-label="UCS 503 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="ucs503-exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="ucs503-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="ucs503-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li>
-    <li class="subject-card" style="--tone:#ba541c" data-course="ucs553-">
-     <a class="subject-link" href="ucs553-lectures.html">
-       <span class="subject-id">UCS 553</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 26h41v12q0 16-16 16h-9Q11 54 11 38z"/><path d="M53 29h4a7 7 0 0 1 0 14h-5M9 59h48M26 20c-10-8 11-9 3-16M38 20c-6-5 8-7 3-12"/></svg>
-       <h2>Enterprise Web Application</h2>
-       <span class="subject-progress"><span class="course-score">0 of 18 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="18" aria-label="UCS 553 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="ucs553-exam-papers.html" title="Practice"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Practice</a><a href="ucs553-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="ucs553-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li><li class="subject-card" style="--tone:#b05a25" data-course="cao-">
-     <a class="subject-link" href="cao-exam-papers.html">
-       <span class="subject-id">UCS 510</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="11" width="42" height="42" rx="6"/><rect x="24" y="20" width="24" height="24" rx="3"/><path d="M23 5v6m9-6v6m9-6v6m9-6v6M23 53v6m9-6v6m9-6v6m9-6v6M9 19h6m-6 9h6m-6 9h6m-6 9h6M57 19h6m-6 9h6m-6 9h6m-6 9h6M31 27h10v10H31Z"/></svg>
-       <h2>Computer Architecture and Organization</h2>
-       <span class="subject-progress"><span class="course-score">0 of 50 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="50" aria-label="UCS 510 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="cao-exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="cao-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="cao-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li><li class="subject-card" style="--tone:#197950" data-course="c2c-">
-     <a class="subject-link" href="c2c-exam-papers.html">
-       <span class="subject-id">UTD 004</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 53H62M15 53V37H25V53M31 53V29H41V53M47 53V22H57V53"/><path d="M12 28L26 17L37 20L54 7M44 7H54V17"/></svg>
-       <h2>Campus 2 Corporate</h2>
-       <span class="subject-progress"><span class="course-score">0 of 30 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="30" aria-label="UTD 004 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="c2c-exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="c2c-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="c2c-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a><a href="c2c-formulas.html" title="Formulas"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 9h11M3 20q5 3 6-5l2-9q1-5 6-3m-3 11 6 7m-6 0 6-7"/></svg>Formulas</a></div>
-    </li><li class="subject-card" style="--tone:#aa4476" data-course="ds-">
-     <a class="subject-link" href="ds-exam-papers.html">
-       <span class="subject-id">UCS 548</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V45C12 57 52 57 52 45V18"/><ellipse cx="32" cy="18" rx="20" ry="9"/><path d="M12 31Q30 46 52 31"/><circle cx="49" cy="39" r="11"/><path d="M57 47L65 56M44 40L48 36L53 39"/></svg>
-       <h2>Data Science</h2>
-       <span class="subject-progress"><span class="course-score">0 of 21 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="21" aria-label="UCS 548 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="ds-exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="ds-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a></div>
-    </li><li class="subject-card" style="--tone:#5357bc" data-course="ml-">
-     <a class="subject-link" href="ml-exam-papers.html">
-       <span class="subject-id">UML 501</span><svg class="art" viewBox="0 0 72 64" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16L36 31L60 14M13 48L36 31L60 48M13 16L36 8L60 14M13 48L36 56L60 48M36 8V56M13 16V48M60 14V48"/><circle cx="13" cy="16" r="6"/><circle cx="13" cy="48" r="6"/><circle cx="36" cy="8" r="5"/><circle cx="36" cy="31" r="8"/><circle cx="36" cy="56" r="5"/><circle cx="60" cy="14" r="6"/><circle cx="60" cy="48" r="6"/></svg>
-       <h2>Machine Learning</h2>
-       <span class="subject-progress"><span class="course-score">0 of 39 done</span><span class="course-rate">0%</span></span>
-       <progress value="0" max="39" aria-label="UML 501 questions completed"></progress>
-     </a>
-     <div class="shortcuts"><a href="ml-exam-papers.html" title="Papers"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h5"/></svg>Papers</a><a href="ml-lectures.html" title="Lectures"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v13H3z M12 17v4m-4 0h8 M10 8l4 2.5-4 2.5z"/></svg>Lectures</a><a href="ml-diagrams.html" title="Diagrams"><svg class="glyph" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4"/></svg>Diagrams</a></div>
-    </li>
-  </ul>
-  <footer class="desk-footer"><a href="#account" data-account>Study account</a><a href="drive-backup.html">Google Drive backup</a><a href="privacy.html">Privacy</a></footer>
+  <section class="show-width feature" id="tour">
+    <div class="feature-list">
+      <small>How it works</small>
+      <h2>From question to answer</h2>
+      <div role="group" aria-label="Select a feature to preview">
+        <button aria-pressed="true" data-tour="papers"><strong>01 &nbsp; Pick a past paper</strong><span>Filter by topic, compare marks and check off questions as you go.</span></button>
+        <button aria-pressed="false" data-tour="walkthrough"><strong>02 &nbsp; Follow the solution</strong><span>Trace the decisions in a program or work through an algorithm one step at a time.</span></button>
+        <button aria-pressed="false" data-tour="diagrams"><strong>03 &nbsp; Revisit the lecture</strong><span>Find a diagram, star it and open the exact slide it came from.</span></button>
+      </div>
+    </div>
+    <a id="tour-link" href="ucs503-exam-papers.html"><img src="docs/showcase/papers.png" alt="The Software Engineering past paper picker" loading="lazy"><span>Open Software Engineering papers ↗</span></a>
+  </section>
+  <section class="show-width feature" id="catalog">
+    <small>Course library</small><h2>Explore the subjects</h2>
+    <p id="availability"></p><div id="catalog-links"></div>
+    <a class="primary-cta" href="desk.html?choose">Choose your branch <svg class="line" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </section>
+  <section class="show-width" id="contribute">
+    <div><h2>Help bring your branch to Exam Desk</h2><p>We’re looking for students from every year to organize slides, share papers and check solutions.</p></div>
+    <a class="light-cta" href="https://github.com/sawaransh/exam-desk#help-maintain-a-subject">Contribute on GitHub <svg class="line" aria-hidden="true"><use href="#ext"/></svg></a>
+  </section>
 </main>
-<dialog id="library" aria-labelledby="library-title" class="site-finder">
- <header class="finder-heading"><h2 id="library-title">Saved</h2><form method="dialog"><button class="secondary">Close</button></form></header>
- <div class="library-tools">
-   <input type="search" aria-label="Search saved items" placeholder="Search saved items or subject codes" autofocus>
-   <div role="group" aria-label="Saved item type">
-    <button class="secondary" data-kind="All" aria-pressed="true">All</button>
-    <button class="secondary" data-kind="Questions" aria-pressed="false">Questions</button>
-    <button class="secondary" data-kind="Diagrams" aria-pressed="false">Diagrams</button>
-    <button class="secondary" data-kind="Notes" aria-pressed="false">Notes &amp; drafts</button>
-   </div>
- </div>
- <p class="finder-status" role="status"></p><ul class="finder-results"></ul>
-</dialog>
-</body></html>
+<footer class="show-width"><span>Exam Desk · An independent student project</span><a href="privacy.html">Privacy</a><a href="drive-backup.html">Drive backup</a></footer>
+</body>
+</html>

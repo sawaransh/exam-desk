@@ -1,5 +1,5 @@
 (() => {
-  const subjects = {ucs420:'UCS 420',ucs421:'UCS 421',ucs503:'UCS 503 · Software Engineering',ucs553:'UCS 553 · Enterprise Web Application',ucs510:'UCS 510',utd004:'UTD 004 · C2C',ucs548:'UCS 548 · Data Science',uml501:'UML 501 · Machine Learning'};
+  const subjects = Object.fromEntries(pathway.courses.map(c=>[c.id,c.code+' · '+c.name]));
   const kinds = {slides:'Slides',questions:'Questions',diagrams:'Diagrams',syllabus:'Syllabus'};
   const indexes = new Map();
   const dialog = document.createElement('dialog');
@@ -14,7 +14,7 @@
       <label class="finder-query">Find a term or topic
         <input type="search" id="finder-query" placeholder="e.g. cache mapping, SHAP, or AC-3" autocomplete="off">
       </label>
-      <label>Subject <select id="finder-subject"><option value="">All subjects</option><option value="ucs420">UCS 420</option><option value="ucs421">UCS 421</option><option value="ucs503">UCS 503 · Software Engineering</option><option value="ucs553">UCS 553 · Enterprise Web Application</option><option value="ucs510">UCS 510</option><option value="utd004">UTD 004 · C2C</option><option value="ucs548">UCS 548 · Data Science</option><option value="uml501">UML 501 · Machine Learning</option></select></label>
+      <label>Subject <select id="finder-subject"><option value="">All subjects</option></select></label>
       <label>Content <select id="finder-kind"><option value="">All content</option><option value="slides">Slides and pages</option><option value="questions">Questions</option><option value="diagrams">Diagrams</option><option value="syllabus">Syllabus</option></select></label>
     </div>
     <p class="finder-status" role="status"></p>
@@ -29,6 +29,9 @@
   const results = dialog.querySelector('.finder-results');
   const more = dialog.querySelector('.finder-more');
   const defaultSubject = document.body.dataset.finderSubject || '';
+  let scoped = [];
+  const term = new Option('My semester','term');
+  for (const [id,label] of Object.entries(subjects)) subject.add(new Option(label,id));
   const batchSize = 25;
   let generation = 0;
   let timer;
@@ -107,7 +110,7 @@
       status.textContent = 'Search slide text, exam questions, diagrams, and syllabus topics.';
       return;
     }
-    const scope = subject.value ? [subject.value] : Object.keys(subjects);
+    const scope = subject.value==='term' ? scoped.map(c=>c.id) : subject.value ? [subject.value] : Object.keys(subjects);
     const type = kind.value;
     status.textContent = 'Searching…';
     const loaded = await Promise.allSettled(scope.map(loadIndex));
@@ -132,7 +135,11 @@
   document.addEventListener('click',event=>{
     const trigger = event.target.closest('[data-open-finder]');
     if (!trigger) return;
-    subject.value = trigger.dataset.finderKind ? defaultSubject : '';
+    scoped = pathway.currentCourses();
+    const useTerm = scoped.length && scoped.length < pathway.courses.length;
+    if (useTerm && !term.isConnected) subject.add(term,0);
+    if (!useTerm) term.remove();
+    subject.value = trigger.dataset.finderKind ? defaultSubject : useTerm ? 'term' : '';
     kind.value = trigger.dataset.finderKind || '';
     dialog.showModal();
     input.focus();

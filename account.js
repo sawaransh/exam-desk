@@ -12,7 +12,7 @@
   function updateTrigger(){
     const useDrive=!uid && drive.dataset.state!=='local';
     drive.hidden=!useDrive;
-    button.hidden=useDrive && !document.getElementById('subjects');
+    button.hidden=useDrive && !document.getElementById('subjects') && !document.getElementById('showcase');
   }
   new MutationObserver(updateTrigger).observe(drive,{attributes:true,attributeFilter:['data-state']});
   updateTrigger();
@@ -165,7 +165,8 @@
       const user=result.user.uid;
       if(!copy.hidden && copy.querySelector('input').checked) localStorage.setItem('exam-desk.user.'+user+'.import','1');
       localStorage.setItem(key,user);
-      location.reload();
+      if (document.getElementById('showcase')) location.replace('desk.html');
+      else location.reload();
     }catch(e){
       status.textContent=({
         'auth/popup-closed-by-user':'Sign-in cancelled. You’re still in guest mode.',

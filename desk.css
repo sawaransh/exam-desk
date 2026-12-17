@@ -392,3 +392,4 @@ body .lecture-files .footnote {font-size:.8rem}
 @media(min-width:981px) {
  .desk-grid .art {width:48px;top:10px}
 }
+.course-menu nav .change-term {display:flex;color:var(--primary);border-top:1px solid var(--border);margin-top:4px;border-radius:0 0 9px 9px}

@@ -44,6 +44,9 @@
     ermSaved:'Saved ERM questions',
     ermDone:'Completed ERM questions'
   };
+  for (const course of pathway.courses) {
+    if (course.pages.diagrams) labels[diagramField(course.prefix)] ??= course.code+' diagram stars';
+  }
   const fields = Object.keys(labels);
   let credentials;
   let connection;

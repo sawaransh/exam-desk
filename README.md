@@ -1,12 +1,12 @@
 # Exam Desk
 
-**[Open the live demo](https://sawaransh.github.io/exam-desk/)** · [Try a solved PYQ](https://sawaransh.github.io/exam-desk/ucs503-exam-papers.html?question=ucs503-may25-4%28a%29) · [Help maintain a subject](#help-maintain-a-subject)
+**[Explore Exam Desk](https://sawaransh.github.io/exam-desk/)** · [Open your desk](https://sawaransh.github.io/exam-desk/desk.html) · [Try a solved PYQ](https://sawaransh.github.io/exam-desk/ucs503-exam-papers.html?question=ucs503-may25-4%28a%29) · [Help maintain a subject](#help-maintain-a-subject)
 
 Exam Desk is a free, student-built revision site for Thapar students. Pick a past paper, try a question, then jump from the worked solution to the exact lecture slide that explains it. You can start without signing in.
 
 **8 subjects** · **20 previous-year papers** · **266 questions and subparts** · **591 indexed diagrams, charts and tables**
 
-[![Exam Desk dashboard with seven subjects, individual progress bars and shortcuts to papers, lectures and diagrams](docs/showcase/home.png)](https://sawaransh.github.io/exam-desk/)
+[![Exam Desk dashboard with eight subjects, individual progress bars and shortcuts to papers, lectures and diagrams](docs/showcase/home.png)](https://sawaransh.github.io/exam-desk/)
 
 ## App showcase
 
@@ -29,6 +29,8 @@ Exam Desk is a free, student-built revision site for Thapar students. Pick a pas
 </details>
 
 ## Find your subject
+
+Choose **Get started → COPC → Semester 5** for the current eight subjects. ECE is ready for contributions. Your branch and semester stay in this browser under your guest or signed-in profile. Use the selector beside **Your subjects** to switch. **Saved** and **All subjects** remain available across semesters.
 
 | Course | Start studying |
 | --- | --- |
@@ -54,6 +56,22 @@ Use **Search** to find a term across questions, slides and diagrams. Your checks
 [Volunteer for a course](https://github.com/sawaransh/exam-desk/issues/new?title=Subject%20maintainer%20%7C%20Course%20code&body=Year%20of%20study%3A%20%0ACourse%20code%3A%20%0AI%20can%20help%20with%3A%20) or [report a correction](https://github.com/sawaransh/exam-desk/issues/new). GitHub issues are public. Your year, subject and what you can help with are enough.
 
 Exam Desk is an independent student project. Some solutions are practice answers. Where a model answer key is available, look for the source link in the solution.
+
+### Add a subject to another branch
+
+Edit [curriculum.js](curriculum.js). Each subject has one ID, one set of files and one set of progress keys. Assignments under `branches` only reference those IDs. For example, if a future ECE semester shares Machine Learning, its branch entry could look like this. This is an example, not an active assignment.
+
+```js
+ECE: {
+  name: 'Electronics and Communication Engineering',
+  terms: { 5: ['uml501'] }
+}
+```
+
+1. For an existing course, add its ID to the appropriate semester list in display order. Use an empty `terms` object for a branch awaiting uploads. No page duplication or index rebuild is needed for a new assignment.
+2. For a new course, register its lowercase ID and unique file prefix ending in a hyphen in `courses`, then assign the ID to a semester. Every course needs its own lectures page, lecture catalog and slide text. Use `papers: false`, `diagrams: false` or `syllabus: false` for unavailable sections. Keep the original prefixes and question IDs stable. See `ucs548` for a course without diagrams or a syllabus.
+3. Use the existing subject pages as templates for new content. Set `data-finder-subject` to the new course ID. Include the shared navigation scripts in the same order. The dashboard, section switcher and finder all use the registry. Use the prefix plus a hyphen-free local identifier or question slug for each new question ID. The switcher, diagram stars and backup fields use the prefix automatically. A custom paper format may need its own renderer.
+4. Rebuild indexes after adding material as described below. Run `node scripts/check-curriculum.cjs` to catch unknown course IDs, duplicate assignments, missing pages and duplicate prefixes. Test the branch picker, the semester total and direct slide links before publishing.
 
 ## Run locally
 

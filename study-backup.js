@@ -151,6 +151,11 @@ const guestDataKeys = {
   ermDone: 'cognitive-exam-desk.erm-done.v1'
 };
 
+// Preserve legacy fields and their order in existing backup snapshots.
+for (const {prefix,diagrams} of Object.values(curriculum.courses)) {
+  if (diagrams!==false) guestDataKeys[diagramField(prefix)] ??= 'cognitive-exam-desk.'+prefix+'diagram-stars.v1';
+}
+
 const studyDataKeys = Object.fromEntries(Object.entries(guestDataKeys).map(([field,key])=>[field,studyProfile.prefix+key]));
 
 const studyProgress = (() => {
