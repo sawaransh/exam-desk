@@ -1,0 +1,16 @@
+.lecture-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 8px;max-width:100%;flex-shrink:0}
+.lecture-actions .preview-button {gap:8px;min-height:40px;padding:9px 14px;white-space:normal;font-size:.86rem}
+.lecture-actions button:disabled {opacity:.88;cursor:progress}
+#course-zip-cancel[hidden],#course-zip-status:empty {display:none}
+#course-zip-status {font-size:.81rem;flex-basis:100%;text-align:right;overflow-wrap:anywhere}
+#course-zip-status a {color:inherit;text-decoration:underline}
+@media(max-width:960px){
+  .erm-syllabus .erm-hero {align-items:flex-start;flex-direction:column}
+  .lecture-actions {justify-content:flex-start}
+  #course-zip-status {text-align:left}
+  .lecture-actions a.secondary {padding-inline:4px;white-space:normal}
+}
+@media(max-width:530px){
+  .lecture-actions>a.secondary {flex-basis:100%;justify-content:flex-start;min-height:32px}
+  .lecture-actions .preview-button {padding-inline:10px}
+}

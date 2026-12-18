@@ -31,7 +31,20 @@ for (const [id,course] of Object.entries(courses)) {
   assert(saved.some(c=>c.prefix===p),'Rebuild saved catalog for '+id);
   const resources=[p+'lectures.html',p+'lecture-catalog.js','search-index/'+id+'.json'];
   if (course.papers!==false) resources.push(course.papers || p+'exam-papers.html');
-  if (course.syllabus!==false) resources.push(p+'syllabus.html');
+  if (course.syllabus!==false) {
+    resources.push(p+'syllabus.html','course-zip.js','course-zip-worker.js','course-zip.css');
+    const syllabus=read(p+'syllabus.html');
+    assert(syllabus.includes('id="course-zip"') && syllabus.includes('src="course-zip.js') &&
+      syllabus.includes('src="'+p+'lecture-catalog.js'),id+' is missing its lecture download');
+    const viewer=read(p+'lectures.html');
+    const decks=vm.runInNewContext(read(p+'lecture-catalog.js')+'\nlectureCatalog');
+    assert(decks.length,id+' needs lecture materials');
+    for (const deck of decks) {
+      resources.push(id==='ucs421' ? 'erm-assets/'+deck.filename : 'lecture-pdfs/'+deck.id+'.pdf');
+      const ext=deck.filename.match(/\.pptx?$/i);
+      if (ext && viewer.includes('id="lecture-original"')) resources.push('lecture-originals/'+deck.id+ext[0].toLowerCase());
+    }
+  }
   if (course.diagrams!==false) resources.push(p+'diagrams.html',p+'diagram-catalog.js');
   if (course.formulas) resources.push(p+'formulas.html');
   for (const file of resources) {

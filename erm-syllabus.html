@@ -11,17 +11,20 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icons/exam-desk-favicon.png">
 <link rel="apple-touch-icon" href="icons/exam-desk.png">
 
-<script defer src="curriculum.js?v=mst26"></script>
+<script defer src="curriculum.js?v=course1"></script>
 <script defer src="study-backup.js?v=terms1"></script>
 <script defer src="pathway.js?v=1"></script>
 <script defer src="drive-config.js?v=oauth-live"></script>
 <script defer src="drive-sync.js?v=terms1"></script>
 <script defer src="dropdowns.js?v=charcoal"></script>
-<script defer src="finder.js?v=mst26"></script>
+<script defer src="finder.js?v=course1"></script>
 <link rel="stylesheet" href="desk.css?v=type2">
 <script defer src="desk.js?v=type2"></script>
 <link rel="stylesheet" href="account.css?v=1">
 <script defer src="account.js?v=type2"></script>
+<script defer src="erm-lecture-catalog.js?v=course1"></script>
+<link rel="stylesheet" href="course-zip.css?v=1">
+<script defer src="course-zip.js?v=1"></script>
 </head>
 <body data-finder-subject="ucs421">
 <a class="skip" href="#erm-main">Skip to syllabus</a>
@@ -45,7 +48,15 @@
       <h1 id="erm-syllabus-title">Ethics and Risk Mitigation syllabus</h1>
       <p>Per the instructor, only Units 1–4 are in the exam syllabus. The official PDF lists eight modules.</p>
     </div>
-    <a class="secondary" href="erm-assets/syllabus.pdf" target="_blank" rel="noopener">Open syllabus PDF <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+    <div class="lecture-actions">
+      <a class="secondary" href="erm-assets/syllabus.pdf" target="_blank" rel="noopener">Open syllabus PDF <span aria-hidden="true">↗</span><span class="sr"> (new tab)</span></a>
+      <button type="button" class="preview-button" id="course-zip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>Download lectures (.zip)</span>
+      </button>
+      <button type="button" class="secondary" id="course-zip-cancel" hidden>Cancel</button>
+      <span id="course-zip-status" role="status"></span>
+    </div>
   </header>
   <section class="panel erm-question" aria-labelledby="exam-units">
     <h2 id="exam-units">Units in scope</h2>

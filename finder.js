@@ -48,7 +48,7 @@
 
   function loadIndex(code) {
     if (!indexes.has(code)) {
-      const version = code === 'ucs553' ? 'mst26' : code === 'ucs503' ? 'ucs503-papers' : code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
+      const version = code === 'ucs548' ? 'ds-syllabus' : code === 'ucs553' ? 'mst26' : code === 'ucs503' ? 'ucs503-papers' : code === 'uml501' ? 'uml501-syllabus-split' : 'ds-c2c-solutions';
       const pending = fetch(`search-index/${code}.json?v=${version}`).then(response=>{
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json();

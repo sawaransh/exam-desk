@@ -21,7 +21,7 @@ const curriculum = {
     ucs553: {name:'Enterprise Web Application', prefix:'ucs553-', tone:'#ba541c'},
     ucs510: {name:'Computer Architecture and Organization', prefix:'cao-', tone:'#b05a25'},
     utd004: {name:'Campus 2 Corporate', prefix:'c2c-', tone:'#197950', formulas:true},
-    ucs548: {name:'Data Science', prefix:'ds-', tone:'#aa4476', diagrams:false, syllabus:false},
+    ucs548: {name:'Data Science', prefix:'ds-', tone:'#aa4476', diagrams:false},
     uml501: {name:'Machine Learning', prefix:'ml-', tone:'#5357bc'}
   }
 };

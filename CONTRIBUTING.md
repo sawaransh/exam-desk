@@ -47,6 +47,8 @@ Special cases include UCS420's `data.js` and `solutions.js`, UCS421's individual
 
 ## Build and verify
 
+**Lecture downloads.** Copy the syllabus download controls and scripts from UCS503, using the new subject’s lecture catalog. The ZIP follows catalog order and groups, with one PDF per entry and the PowerPoint originals exposed by the viewer. Test the ZIP after editing lectures. Verify the extracted contents against the catalog and include any new kinds of supplementary material in [course-zip.js](course-zip.js).
+
 Run from the repository root. For material changes, rebuild the saved catalog and only the affected search indexes. Here `uml501` is an example registry ID.
 
 ```sh
