@@ -10,7 +10,9 @@ const curriculum = {
     },
     ECE: {
       name: 'Electronics and Communication Engineering',
-      terms: {}
+      terms: {
+        3: ['uec311', 'uec612', 'uec313', 'uma035']
+      }
     }
   },
   semesterCount: 8,
@@ -22,7 +24,11 @@ const curriculum = {
     ucs510: {name:'Computer Architecture and Organization', prefix:'cao-', tone:'#b05a25'},
     utd004: {name:'Campus 2 Corporate', prefix:'c2c-', tone:'#197950', formulas:true},
     ucs548: {name:'Data Science', prefix:'ds-', tone:'#aa4476', diagrams:false},
-    uml501: {name:'Machine Learning', prefix:'ml-', tone:'#5357bc'}
+    uml501: {name:'Machine Learning', prefix:'ml-', tone:'#5357bc'},
+    uec311: {name:'Circuit Analysis and Synthesis', prefix:'uec311-', tone:'#147d8a', start:'syllabus', papers:false, lectures:false, diagrams:false, syllabus:'ece-s3-syllabus.html#uec311'},
+    uec612: {name:'Digital System Design', prefix:'uec612-', tone:'#5c62bd', start:'syllabus', papers:false, lectures:false, diagrams:false, syllabus:'ece-s3-syllabus.html#uec612'},
+    uec313: {name:'Engineering Materials', prefix:'uec313-', tone:'#a15d32', start:'syllabus', papers:false, lectures:false, diagrams:false, syllabus:'ece-s3-syllabus.html#uec313'},
+    uma035: {name:'Optimization Techniques', prefix:'uma035-', tone:'#25815c', start:'syllabus', papers:false, lectures:false, diagrams:false, syllabus:'ece-s3-syllabus.html#uma035'}
   }
 };
 
