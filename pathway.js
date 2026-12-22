@@ -8,11 +8,11 @@ const pathway = (() => {
       papers:course.papers===false ? null : course.papers || p+'exam-papers.html',
       lectures:course.lectures===false ? null : p+'lectures.html',
       diagrams:course.diagrams===false ? null : p+'diagrams.html',
-      syllabus:course.syllabus===false ? null : course.syllabus || p+'syllabus.html',
+      syllabus:course.syllabus===false ? null : p+'syllabus.html',
       formulas:course.formulas ? p+'formulas.html' : null
     };
     const code=id.toUpperCase().replace(/(\D)(\d)/,'$1 $2');
-    return {...course,id,code,pages,href:pages[course.start] || pages.papers || pages.lectures || pages.diagrams || pages.syllabus};
+    return {...course,id,code,pages,href:pages[course.start] || pages.papers || pages.lectures};
   });
   const byId = new Map(courses.map(course=>[course.id,course]));
   function valid(branch,semester) {
